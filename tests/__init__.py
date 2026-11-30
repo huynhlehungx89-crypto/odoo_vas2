@@ -1,73 +1,79 @@
 # -*- coding: utf-8 -*-
-from . import test_vas_move
-from . import test_vas_move_list_filter
-from . import test_vas_cutoff
-from . import test_vas_opening_balance
-from . import test_vas_account_ledger
-from . import test_vas_trial_balance
-from . import test_vas_report_framework
-from . import test_vas_report_framework_p2
-from . import test_vas_report_framework_l74
-from . import test_vas_report_framework_l75
-from . import test_w1_ban
-from . import test_w1_r02_cogs
-from . import test_w2_mua
-from . import test_w3_tien
-from . import test_w4_bienthe
-from . import test_w5_tk_dong
-from . import test_w5_kho_sx
-from . import test_w6_chiphi_tamung
-from . import test_w7_vay_von
-from . import test_w8_asset
-from . import test_w9_payroll
-from . import test_pos
-from . import test_return_scrap_provision
-from . import test_w95_period
-from . import test_w10_closing_foundation
-from . import test_w10_closing_entry
-from . import test_w10_closing_layer_b
-from . import test_w10_closing_manual_cit
-from . import test_w10_period_gate
-from . import test_w10_leaf_rules
-from . import test_w10_closing_proposal_order
-from . import test_w11_b01a
-from . import test_w11_b01a_snapshot
-from . import test_w11_counterpart_aggregate
-from . import test_w11_b02
-from . import test_w11_b03
-from . import test_b03_final_probe
-from . import test_w11_b09
-from . import test_w11_b09_manual
-from . import test_w11_note_b09
-from . import test_prepaid_invoice_n1
-from . import test_post_w4_fixes
-from . import test_w12_costing_1a
-from . import test_w12_costing_1b
-from . import test_w12_costing_2
-from . import test_w12_costing_3
-from . import test_w12_costing_4
-from . import test_w12_costing_5
-from . import test_w12_costing_6
-from . import test_vas_ops_hub
-from . import test_vas_ops_hub_l76
-from . import test_vas_dashboard_l77
-from . import test_vas_costing_m5_l78
-from . import test_vas_debt_aging_l79
-from . import test_vas_ops_l80
-from .fixtures.tt133 import test_landed_freight
-from .fixtures.tt133 import test_landed_import_tax
-from .fixtures.tt133 import test_import_vat
-from .fixtures.tt133 import test_goods_in_transit
-from .fixtures.tt133 import test_cancel_handling
-from .fixtures.tt133 import test_purchase_return_stock
-from .fixtures.tt133 import test_forex_realized
-from .fixtures.gtgt import test_gtgt_chang0
-from .fixtures.gtgt import test_gtgt_chang1a
-from .fixtures.gtgt import test_gtgt_chang1a2
-from .fixtures.gtgt import test_gtgt_chang2
-from .fixtures.gtgt import test_gtgt_chang3
-from .fixtures.gtgt import test_gtgt_chang4
-from .fixtures.gtgt import test_gtgt_chang5
-from .fixtures.gtgt import test_gtgt_chang6
-from .fixtures.gtgt import test_gtgt_chang7
-from .fixtures.gtgt import test_gtgt_ui_menus
+from . import (
+    test_b03_final_probe,
+    test_pos,
+    test_post_w4_fixes,
+    test_prepaid_invoice_n1,
+    test_return_scrap_provision,
+    test_vas_account_ledger,
+    test_vas_costing_m5_l78,
+    test_vas_cutoff,
+    test_vas_dashboard_l77,
+    test_vas_debt_aging_l79,
+    test_vas_move,
+    test_vas_move_list_filter,
+    test_vas_opening_balance,
+    test_vas_ops_hub,
+    test_vas_ops_hub_l76,
+    test_vas_ops_l80,
+    test_vas_report_framework,
+    test_vas_report_framework_l74,
+    test_vas_report_framework_l75,
+    test_vas_report_framework_p2,
+    test_vas_trial_balance,
+    test_w1_ban,
+    test_w1_r02_cogs,
+    test_w2_mua,
+    test_w3_tien,
+    test_w4_bienthe,
+    test_w5_kho_sx,
+    test_w5_tk_dong,
+    test_w6_chiphi_tamung,
+    test_w7_vay_von,
+    test_w8_asset,
+    test_w9_payroll,
+    test_w10_closing_entry,
+    test_w10_closing_foundation,
+    test_w10_closing_layer_b,
+    test_w10_closing_manual_cit,
+    test_w10_closing_proposal_order,
+    test_w10_leaf_rules,
+    test_w10_period_gate,
+    test_w11_b01a,
+    test_w11_b01a_snapshot,
+    test_w11_b02,
+    test_w11_b03,
+    test_w11_b09,
+    test_w11_b09_manual,
+    test_w11_counterpart_aggregate,
+    test_w11_note_b09,
+    test_w12_costing_1a,
+    test_w12_costing_1b,
+    test_w12_costing_2,
+    test_w12_costing_3,
+    test_w12_costing_4,
+    test_w12_costing_5,
+    test_w12_costing_6,
+    test_w95_period,
+)
+from .fixtures.gtgt import (
+    test_gtgt_chang0,
+    test_gtgt_chang1a,
+    test_gtgt_chang1a2,
+    test_gtgt_chang2,
+    test_gtgt_chang3,
+    test_gtgt_chang4,
+    test_gtgt_chang5,
+    test_gtgt_chang6,
+    test_gtgt_chang7,
+    test_gtgt_ui_menus,
+)
+from .fixtures.tt133 import (
+    test_cancel_handling,
+    test_forex_realized,
+    test_goods_in_transit,
+    test_import_vat,
+    test_landed_freight,
+    test_landed_import_tax,
+    test_purchase_return_stock,
+)

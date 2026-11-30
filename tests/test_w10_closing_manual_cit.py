@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """W10 chặng 4 — dòng nhập tay + CIT + kế thừa khi đảo."""
 
-from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare, float_is_zero
 
 

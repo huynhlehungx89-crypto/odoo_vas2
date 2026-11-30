@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """W10 chặng 5 — gate đóng kỳ P&L (A1=C) + đảo V09 DELTA."""
 
-from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare
 
 

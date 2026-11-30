@@ -4,8 +4,7 @@
 from collections import defaultdict
 
 from odoo import Command, fields
-from odoo.tests import tagged, TransactionCase
-from odoo.tools import float_compare
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_fix")

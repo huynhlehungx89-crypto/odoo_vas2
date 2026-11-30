@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from pathlib import Path
-from _gen_gtgt_indicators import TT89, TT80, emit
+
+from _gen_gtgt_indicators import TT80, TT89, emit
 
 header = '''<?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">

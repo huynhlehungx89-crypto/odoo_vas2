@@ -5,9 +5,7 @@ Hệ thống gợi ý, kế toán xác nhận. Đường một chiều qua 154.
 Không hard-depend mrp.
 """
 
-from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
-from odoo.tools.float_utils import float_compare, float_is_zero
+from odoo import api, fields, models
 
 TREATMENT_TYPES = [
     ("pending", "Chờ xác minh"),

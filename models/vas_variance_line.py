@@ -2,7 +2,6 @@
 """Dòng vượt / tiết kiệm (cấp A) và phương án xử lý (cấp B)."""
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools.float_utils import float_compare
 
 from .vas_variance import TREATMENT_TYPES
 

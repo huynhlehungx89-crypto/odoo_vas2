@@ -2,10 +2,9 @@
 """Pha 1 — Hợp đồng get_report_data + regression F01 (số y hệt wizard cũ)."""
 
 from odoo import fields
-from odoo.tests import tagged, TransactionCase
-from odoo.tools import float_compare
-
 from odoo.addons.odoo_vas2.models.vas_trial_balance import F01_COLUMNS
+from odoo.tests import TransactionCase, tagged
+from odoo.tools import float_compare
 
 
 @tagged("odoo_vas2", "odoo_vas2_report_framework")

@@ -287,14 +287,7 @@ class VasReportLine(models.Model):
                                     "hệ thống (seed module)."
                                 )
                             )
-                        if field == "force_zero_currency_id":
-                            old_cmp = old.id if old else False
-                            new_cmp = (
-                                new_val.id
-                                if hasattr(new_val, "id")
-                                else (new_val or False)
-                            )
-                        elif field == "regime_id":
+                        if field == "force_zero_currency_id" or field == "regime_id":
                             old_cmp = old.id if old else False
                             new_cmp = (
                                 new_val.id

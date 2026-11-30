@@ -19,7 +19,7 @@ import io
 import json
 from collections import defaultdict
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_round
 from odoo.tools.safe_eval import safe_eval
@@ -216,7 +216,7 @@ class VasReportEngine(models.AbstractModel):
         """Sinh XLSX từ đúng cây columns + lines của hợp đồng."""
         try:
             from openpyxl import Workbook
-            from openpyxl.styles import Font, Border, Side, Alignment, PatternFill
+            from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
         except ImportError as err:
             raise UserError(_("Thiếu openpyxl — không xuất Excel được.")) from err
 

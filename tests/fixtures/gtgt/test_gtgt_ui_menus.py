@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Lượt giao diện — gộp menu thuế. Không đụng máy tính chỉ tiêu."""
 
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_gtgt_ui")

@@ -4,13 +4,12 @@
 from calendar import monthrange
 from datetime import date
 
-from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare
-
 from odoo.addons.odoo_vas2.models.res_company import (
     W11_BCTC_CIT_AMOUNT,
 )
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.float_utils import float_compare
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_w10")

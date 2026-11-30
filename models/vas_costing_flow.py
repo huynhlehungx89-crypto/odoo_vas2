@@ -1,9 +1,6 @@
 # -*- coding: utf-8 -*-
 """W12 Chặng 3 — dở dang đầu/cuối kỳ, phiên bản kết quả, duyệt, dấu vân tay."""
 
-import hashlib
-import json
-from datetime import datetime
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError

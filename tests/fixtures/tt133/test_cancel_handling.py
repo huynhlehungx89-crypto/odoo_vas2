@@ -6,9 +6,9 @@ Kho / landed / fingerprint: ngoài phạm vi (task riêng).
 
 from collections import defaultdict
 
-from odoo import Command, fields
+from odoo import Command
 from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 
 DATE = "2099-03-15"
 DATE_APR = "2099-04-10"
@@ -622,7 +622,7 @@ class TestTt133CancelHandling(TransactionCase):
             decl2.action_cancel()
         self.assertIn("Hủy khoản nộp", str(err.exception))
         self.assertEqual(decl2.accrual_move_id.state, "posted")
-        print(f"\n=== C09 cancel ok + paid raise ===\n")
+        print("\n=== C09 cancel ok + paid raise ===\n")
 
     # ------------------------------------------------------------------
     # R01–R03 hủy → xác nhận lại

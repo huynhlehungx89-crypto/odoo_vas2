@@ -2,15 +2,14 @@
 """Chặng 3 — tờ khai 01/GTGT lần đầu."""
 
 from odoo import Command
+from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import (
+    AS_OF,
+    DATE,
+    TestGtgtChang2Deduction,
+)
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tools import float_compare
-
-from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import (
-    TestGtgtChang2Deduction,
-    DATE,
-    AS_OF,
-)
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_gtgt_c3")

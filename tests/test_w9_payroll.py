@@ -3,9 +3,8 @@
 
 from datetime import date
 
-from odoo import Command, fields
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare
+from odoo import Command
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_w9")
@@ -995,7 +994,6 @@ class TestPayrollMapFlagUnit(TransactionCase):
         """B4 test 6 (khóa kỳ): move cờ KHÔNG phải lương → message NGUYÊN
         VĂN khuôn cũ, KHÔNG có đoạn 'Bộ phận cần khai map TK chi phí lương'.
         """
-        from odoo import Command
         from odoo.exceptions import UserError
 
         self.env["vas.journal"]._connecta_seed_tt133_journals()

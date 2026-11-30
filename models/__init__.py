@@ -2,6 +2,7 @@
 # res_company phải nạp trước vas_account_map_review: Odoo chạy _auto_init/init lần
 # lượt theo thứ tự model, mà view SQL của màn rà soát đọc res_company.vas_regime_id.
 from . import res_company
+from . import vas_demo_seed
 from . import vas_regime
 from . import vas_account
 from . import vas_closing_rule

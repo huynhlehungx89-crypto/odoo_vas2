@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Chặng 7 — phương pháp trực tiếp: nhóm ngành · PP tính thuế · tờ 03/04."""
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import float_compare, float_is_zero, float_round
+from odoo.tools import float_compare, float_round
 
 
 class VasGtgtDirectIndustry(models.Model):

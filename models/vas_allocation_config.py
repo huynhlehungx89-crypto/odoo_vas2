@@ -4,7 +4,6 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_compare
 
-
 ALLOCATION_CRITERIA = [
     ('named', 'Đích danh'),
     ('material_value', 'Theo tiền nguyên vật liệu thực dùng'),

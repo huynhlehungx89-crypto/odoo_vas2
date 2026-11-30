@@ -2,9 +2,8 @@
 """List bút toán: mặc định ẩn cặp đã đảo; tắt filter thì hiện đủ; số dư không đổi."""
 
 from odoo import fields
-from odoo.tests import tagged, TransactionCase
-
 from odoo.addons.odoo_vas2.models.vas_move import VasMove
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_list_filter")

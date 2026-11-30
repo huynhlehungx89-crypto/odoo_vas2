@@ -1,12 +1,45 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "Connecta VAS",
+    "name": "Connecta VAS — Vietnam Accounting Standards (TT133)",
+    "summary": "Complete Vietnamese Accounting Standards (VAS / Circular 133) engine: auto-sync, VAT 01/GTGT, costing, fixed assets, and B01a/B02/B03/B09 financial statements.",
+    "description": """
+Connecta VAS — Vietnamese Accounting Standards (Circular 133) for Odoo 19
+=======================================================================
+
+A complete, production-ready Vietnamese Accounting Standards (VAS) accounting
+and statutory reporting suite built natively for Odoo 19.
+
+Key Highlights:
+- Dual-book VAS engine with automatic real-time & scheduled synchronization from
+  Odoo Sales, Purchases, Inventory, Landed Costs, Expenses, POS, and Payroll.
+- Full Circular 133 (TT133) Chart of Accounts, journals, fiscal years, periods,
+  opening balances, and automated period-end closing rules.
+- Vietnamese VAT (Thuế GTGT): 01/GTGT declarations, purchase/sales VAT listings,
+  Resolution 204 VAT reduction annex, input VAT deduction checks, direct method,
+  and import VAT tracking.
+- Production Costing & Allocation: cost items, cost objects, WIP opening/closing,
+  multi-step allocation runs, variance analysis, and approval workflow.
+- Fixed Assets (Circular 45 / TT45) depreciation schedules, Loans & interest
+  accrual, Inventory provisions, Debt aging & offsetting, Capital in kind.
+- Statutory Financial Statements & Ledgers: Trial Balance, General & Account
+  Ledgers, Balance Sheet (B01a-DNN), Income Statement (B02-DNN), Cash Flow
+  Statement (B03-DNN), and Financial Statement Notes (B09-DNN) with immutable
+  snapshots and PDF/print export.
+- Multi-company ready with dedicated role-based access control (VAS User,
+  VAS Manager, Costing Approver).
+    """,
     "version": "19.0.1.102.0",
     "post_init_hook": "post_init_hook",
-    "category": "Accounting",
+    "category": "Accounting/Accounting",
     "author": "Connecta Solutions",
     "website": "https://connecta.vn",
-    "license": "OEEL-1",
+    "support": "support@connecta.vn",
+    "license": "OPL-1",
+    "price": 300.00,
+    "currency": "USD",
+    "images": [
+        "static/description/banner.png",
+    ],
     "depends": [
         "base",
         "base_setup",
@@ -27,6 +60,7 @@
         "web",
     ],
     "data": [
+        "security/vas_security.xml",
         "security/vas_import_vat_security.xml",
         "security/vas_costing_security.xml",
         "security/vas_multi_company_security.xml",
@@ -58,8 +92,6 @@
         "data/vas_rule_tt133_payroll.xml",
         "data/vas_rule_tt133_pos.xml",
         "data/vas_sync_cron.xml",
-        "data/vas_w10_click_demo.xml",
-        "data/vas_w11_bctc_demo.xml",
         "data/vas_cost_item_seed.xml",
         "data/vas_cost_object_matrix.xml",
         "data/vas_variance_data.xml",
@@ -107,6 +139,10 @@
         "views/account_move_views.xml",
         "views/hr_expense_views.xml",
         "views/res_config_settings_views.xml",
+    ],
+    "demo": [
+        "data/vas_w10_click_demo.xml",
+        "data/vas_w11_bctc_demo.xml",
     ],
     "assets": {
         "web.assets_backend": [

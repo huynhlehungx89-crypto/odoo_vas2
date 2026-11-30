@@ -31,7 +31,7 @@ from collections import defaultdict
 
 from odoo import Command, fields
 from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 
 DATE = "2099-07-15"
 

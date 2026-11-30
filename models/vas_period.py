@@ -3,7 +3,6 @@ import logging
 from datetime import datetime, time
 
 from dateutil.relativedelta import relativedelta
-
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import date_utils

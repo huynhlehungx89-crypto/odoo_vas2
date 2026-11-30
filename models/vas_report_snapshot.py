@@ -3,16 +3,15 @@
 
 import json
 
-from odoo import api, fields, models, _
-from odoo.exceptions import UserError
-from odoo.tools.float_utils import float_is_zero, float_round
-
+from odoo import _, api, fields, models
 from odoo.addons.odoo_vas2.models.vas_b09_entry import B09_ENTRY_CODES
 from odoo.addons.odoo_vas2.models.vas_b09_meta import B09_DETAIL_SUM_CHECKS
 from odoo.addons.odoo_vas2.models.vas_report_line import (
     B09_FILL_KIND_SELECTION,
     B09_TABLE_STATUS_SELECTION,
 )
+from odoo.exceptions import UserError
+from odoo.tools.float_utils import float_is_zero, float_round
 
 B09_VALUE_SOURCE_SELECTION = [
     ("machine_ledger", "Máy — từ sổ"),

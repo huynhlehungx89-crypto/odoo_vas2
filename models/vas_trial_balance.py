@@ -4,7 +4,7 @@
 Hợp đồng khung: get_report_data(options). Số liệu qua vas.books.mixin — không đổi công thức.
 """
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_is_zero, float_round
 

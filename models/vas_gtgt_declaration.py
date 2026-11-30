@@ -5,9 +5,9 @@ import re
 from calendar import monthrange
 from datetime import date
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools import float_compare, float_is_zero, float_round
+from odoo.tools import float_compare, float_round
 
 _TOKEN_RE = re.compile(r"\[([0-9]+[a-z]?)\]")
 
@@ -152,13 +152,21 @@ class VasGtgtDeclaration(models.Model):
         string="Bảng kê mua vào",
     )
     sale_listing_line_ids = fields.One2many(
-        related="sale_listing_id.line_ids",
+        "vas.gtgt.listing.line",
+        compute="_compute_listing_lines",
         string="Dòng bảng kê bán ra",
     )
     purchase_listing_line_ids = fields.One2many(
-        related="purchase_listing_id.line_ids",
+        "vas.gtgt.listing.line",
+        compute="_compute_listing_lines",
         string="Dòng bảng kê mua vào",
     )
+
+    @api.depends("sale_listing_id", "purchase_listing_id")
+    def _compute_listing_lines(self):
+        for decl in self:
+            decl.sale_listing_line_ids = decl.sale_listing_id.line_ids
+            decl.purchase_listing_line_ids = decl.purchase_listing_id.line_ids
     show_input_tax_tab = fields.Boolean(
         related="company_id.vas_has_exempt_sales",
         string="Hiện thẻ phân loại thuế đầu vào",

@@ -4,8 +4,8 @@
 Odoo 19 removed ``stock.valuation.layer``; valued amount is ``stock.move.value``.
 """
 
-from odoo import Command, fields
-from odoo.tests import tagged, TransactionCase
+from odoo import fields
+from odoo.tests import TransactionCase, tagged
 from odoo.tools import float_compare
 
 

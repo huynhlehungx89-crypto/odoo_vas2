@@ -2,14 +2,12 @@
 """Pha 2 — rollup cha–con F01 + retrofit sổ chi tiết qua hợp đồng."""
 
 from odoo import fields
-from odoo.tests import tagged, TransactionCase
-from odoo.tools import float_compare
-
 from odoo.addons.odoo_vas2.models.vas_account_ledger import (
     LEDGER_COLUMNS_S12,
     LEDGER_COLUMNS_S19,
 )
-from odoo.addons.odoo_vas2.models.vas_trial_balance import F01_COLUMNS
+from odoo.tests import TransactionCase, tagged
+from odoo.tools import float_compare
 
 
 @tagged("odoo_vas2", "odoo_vas2_report_framework")

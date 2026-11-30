@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Probe B03 on W11 — chạy qua --test-tags=odoo_vas2_b03_probe."""
 
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare
 
 

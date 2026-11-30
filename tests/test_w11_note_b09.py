@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 """B03-4 — cột Thuyết minh B01a/B02 trỏ mã mục B09 ổn định."""
 
-from odoo.tests import tagged, TransactionCase
-
 from odoo.addons.odoo_vas2.tests.test_w11_b09 import B09_FROM_B01A, B09_FROM_B02
+from odoo.tests import TransactionCase, tagged
 
 # B09_FROM_* : mã B09 → mã nguồn B01a/B02. Đảo lại cho cột thuyết minh.
 NOTE_B01A = {src: b09 for b09, src in B09_FROM_B01A.items()}

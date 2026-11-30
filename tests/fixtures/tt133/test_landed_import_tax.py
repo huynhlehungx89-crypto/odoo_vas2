@@ -11,7 +11,7 @@ Nhánh 151 / GTGT NK 33312 / R24 — ngoài phạm vi.
 from collections import defaultdict
 
 from odoo import Command, fields
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools import float_compare
 
 DATE = "2099-09-10"

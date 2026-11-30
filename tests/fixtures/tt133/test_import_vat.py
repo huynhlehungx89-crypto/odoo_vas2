@@ -12,7 +12,7 @@ Ngoài phạm vi: nộp ngoài Odoo, nhánh 151, R24.
 from collections import defaultdict
 
 from odoo import Command, fields
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools import float_compare
 
 DATE = "2099-10-05"

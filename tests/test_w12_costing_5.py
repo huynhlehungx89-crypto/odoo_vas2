@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
 """W12 Chặng 5 — ghi ngay giá tạm (NVL) + ghi bù 155/632."""
 
-from datetime import datetime
 
 from odoo import Command
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_w12_5")

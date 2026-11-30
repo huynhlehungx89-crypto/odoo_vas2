@@ -3,7 +3,7 @@
 
 from odoo import fields
 from odoo.exceptions import AccessError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_ops")

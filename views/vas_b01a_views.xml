@@ -311,5 +311,5 @@
               parent="menu_vas_catalog_root"
               action="action_vas_report_line"
               sequence="40"
-              groups="base.group_system"/>
+              groups="odoo_vas2.group_vas_manager"/>
 </odoo>

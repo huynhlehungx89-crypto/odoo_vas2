@@ -2,7 +2,7 @@
 """W12 Chặng 1A — khoản mục, đối tượng, kỳ tính giá thành."""
 
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_w12_1a")

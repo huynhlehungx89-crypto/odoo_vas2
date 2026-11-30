@@ -72,10 +72,7 @@ class VasRule(models.Model):
     active = fields.Boolean(default=True)
     line_ids = fields.One2many('vas.rule.line', 'rule_id', string='Dòng quy tắc', copy=True)
 
-    _sql_constraints = [
-        (
-            'vas_rule_regime_code_uniq',
-            'unique(regime_id, code)',
-            'Rule code must be unique per regime.',
-        ),
-    ]
+    _vas_rule_regime_code_uniq = models.Constraint(
+        'unique(regime_id, code)',
+        'Rule code must be unique per regime.',
+    )

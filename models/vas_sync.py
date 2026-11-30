@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 
-from odoo import Command, api, fields, models, _
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_compare, float_is_zero
 from odoo.tools.safe_eval import safe_eval
@@ -133,7 +133,8 @@ class VasSync(models.AbstractModel):
         companies = self.env['res.company'].search([('vas_regime_id', '!=', False)])
         for company in companies:
             try:
-                self.sync_company(company)
+                with self.env.cr.savepoint():
+                    self.sync_company(company)
             except Exception:
                 _logger.exception('VAS sync failed for company %s', company.display_name)
 
@@ -163,62 +164,62 @@ class VasSync(models.AbstractModel):
             date_from = cutoff
         # Sổ ghi các move chưa có giá trị / cờ landed, gom suốt lượt đồng bộ rồi
         # tổng kết một lần ở cuối — cùng đường cảnh báo với nhóm chưa khai ánh xạ.
-        self = self.with_context(
+        sync = self.with_context(
             vas_unvalued=[], vas_landed_flags=[], vas_period_missing=[],
         )
         # Cancel-handling TRƯỚC tạo mới: đảo JE nguồn đã chết → mở _already_synced.
-        cancel_stats = self._sync_cancel_regressions(company)
+        cancel_stats = sync._sync_cancel_regressions(company)
         # W9.5 §8.3: thử ghi lại nháp thiếu kỳ TRƯỚC khi sync nguồn mới.
-        retry_stats = self._retry_period_missing_drafts(company, date_from, date_to)
+        retry_stats = sync._retry_period_missing_drafts(company, date_from, date_to)
         # W3 first so R17/R18 skip transfers / advances / discounts handled elsewhere
         stats = {
             'cancel_regression': cancel_stats,
             'period_missing_retry': retry_stats,
-            'cash_transfer': self._sync_cash_transfers(company, date_from, date_to),
-            'deposit': self._sync_deposits(company, date_from, date_to),
+            'cash_transfer': sync._sync_cash_transfers(company, date_from, date_to),
+            'deposit': sync._sync_deposits(company, date_from, date_to),
             # W7 vay & vốn — nhãn payment / misc trước R17/R18
-            'loan_capital': self._sync_loan_and_capital(company, date_from, date_to),
-            'advance_employee': self._sync_advances_employee(company, date_from, date_to),
-            'advance_refund': self._sync_advance_refunds(company, date_from, date_to),
-            'advance_settlement': self._sync_advance_settlements(company, date_from, date_to),
-            'employee_debt_payment': self._sync_employee_debt_payments(
+            'loan_capital': sync._sync_loan_and_capital(company, date_from, date_to),
+            'advance_employee': sync._sync_advances_employee(company, date_from, date_to),
+            'advance_refund': sync._sync_advance_refunds(company, date_from, date_to),
+            'advance_settlement': sync._sync_advance_settlements(company, date_from, date_to),
+            'employee_debt_payment': sync._sync_employee_debt_payments(
                 company, date_from, date_to),
-            'payment_discount': self._sync_payment_discounts(company, date_from, date_to),
-            'sale_invoice': self._sync_sale_invoices(company, date_from, date_to),
-            'sale_delivery': self._sync_sale_deliveries(company, date_from, date_to),
-            'sale_refund': self._sync_sale_refunds(company, date_from, date_to),
-            'sale_return_stock': self._sync_sale_return_stocks(company, date_from, date_to),
-            'payment_in': self._sync_payments_in(company, date_from, date_to),
+            'payment_discount': sync._sync_payment_discounts(company, date_from, date_to),
+            'sale_invoice': sync._sync_sale_invoices(company, date_from, date_to),
+            'sale_delivery': sync._sync_sale_deliveries(company, date_from, date_to),
+            'sale_refund': sync._sync_sale_refunds(company, date_from, date_to),
+            'sale_return_stock': sync._sync_sale_return_stocks(company, date_from, date_to),
+            'payment_in': sync._sync_payments_in(company, date_from, date_to),
             # R10 trước R06: khi HĐ + nhập cùng lượt, treo 151 trước rồi R06 Có 151.
-            'goods_in_transit': self._sync_goods_in_transit(company, date_from, date_to),
-            'purchase_receipt': self._sync_purchase_receipts(company, date_from, date_to),
-            'purchase_invoice': self._sync_purchase_invoices(company, date_from, date_to),
-            'purchase_service': self._sync_purchase_services(company, date_from, date_to),
-            'purchase_prepaid': self._sync_purchase_prepaid(company, date_from, date_to),
-            'purchase_landed_tax': self._sync_purchase_landed_tax(company, date_from, date_to),
-            'purchase_price_adjust': self._sync_purchase_price_adjusts(company, date_from, date_to),
-            'purchase_refund': self._sync_purchase_refunds(company, date_from, date_to),
-            'purchase_return_stock': self._sync_purchase_return_stocks(company, date_from, date_to),
-            'stock_issue_production': self._sync_production_issues(company, date_from, date_to),
-            'stock_scrap': self._sync_stock_scraps(company, date_from, date_to),
-            'landed_cost_adjust': self._sync_landed_cost_adjusts(company, date_from, date_to),
+            'goods_in_transit': sync._sync_goods_in_transit(company, date_from, date_to),
+            'purchase_receipt': sync._sync_purchase_receipts(company, date_from, date_to),
+            'purchase_invoice': sync._sync_purchase_invoices(company, date_from, date_to),
+            'purchase_service': sync._sync_purchase_services(company, date_from, date_to),
+            'purchase_prepaid': sync._sync_purchase_prepaid(company, date_from, date_to),
+            'purchase_landed_tax': sync._sync_purchase_landed_tax(company, date_from, date_to),
+            'purchase_price_adjust': sync._sync_purchase_price_adjusts(company, date_from, date_to),
+            'purchase_refund': sync._sync_purchase_refunds(company, date_from, date_to),
+            'purchase_return_stock': sync._sync_purchase_return_stocks(company, date_from, date_to),
+            'stock_issue_production': sync._sync_production_issues(company, date_from, date_to),
+            'stock_scrap': sync._sync_stock_scraps(company, date_from, date_to),
+            'landed_cost_adjust': sync._sync_landed_cost_adjusts(company, date_from, date_to),
             # R27 trước R18: payment nhãn import_vat_payment → 33312/112;
             # R18 chỉ bắt payment không nhãn (tránh Nợ 331/Có 112 trùng).
-            'import_vat_payment': self._sync_import_vat_payments(
+            'import_vat_payment': sync._sync_import_vat_payments(
                 company, date_from, date_to),
-            'payment_out': self._sync_payments_out(company, date_from, date_to),
+            'payment_out': sync._sync_payments_out(company, date_from, date_to),
             # R24 sau payment in/out: cần AML tiền + reconcile + EXCH đã có.
-            'forex_realized': self._sync_forex_realized(company, date_from, date_to),
+            'forex_realized': sync._sync_forex_realized(company, date_from, date_to),
             # W9 — lương (soft: im nếu không có hr.payslip)
-            'payroll': self._sync_payroll(company, date_from, date_to),
-            'pos': self._sync_pos(company, date_from, date_to),
+            'payroll': sync._sync_payroll(company, date_from, date_to),
+            'pos': sync._sync_pos(company, date_from, date_to),
         }
-        stats['landed_orphan'] = self._flag_orphan_landed_bills(company, date_from, date_to)
-        stats['default_account'] = self._default_account_summary(company, date_from, date_to)
-        stats['period_missing'] = self._period_missing_summary(company, date_from, date_to)
+        stats['landed_orphan'] = sync._flag_orphan_landed_bills(company, date_from, date_to)
+        stats['default_account'] = sync._default_account_summary(company, date_from, date_to)
+        stats['period_missing'] = sync._period_missing_summary(company, date_from, date_to)
         # 1A: bổ sung tax_id trên sổ cũ — không đổi số tiền / không sinh bút toán.
-        stats['tax_backfill'] = self.backfill_line_tax_ids(company, date_from, date_to)
-        stats['direct_industry_backfill'] = self.backfill_direct_industry(
+        stats['tax_backfill'] = sync.backfill_line_tax_ids(company, date_from, date_to)
+        stats['direct_industry_backfill'] = sync.backfill_direct_industry(
             company, date_from, date_to,
         )
         # Chặng 2: máy tự kiểm điều kiện khấu trừ đầu vào (không đổi số tiền sổ).
@@ -2126,9 +2127,7 @@ class VasSync(models.AbstractModel):
         Mỗi bucket: tax (recordset), status, warning, amls, untaxed, tax, total.
         Không mặc định thuế suất khi không khớp.
         """
-        if event_type == 'purchase_invoice':
-            amls = self._goods_lines(invoice)
-        elif event_type == 'goods_in_transit':
+        if event_type == 'purchase_invoice' or event_type == 'goods_in_transit':
             amls = self._goods_lines(invoice)
         elif event_type == 'purchase_service':
             amls = self._service_lines(invoice)
@@ -4006,17 +4005,17 @@ class VasSync(models.AbstractModel):
         cost_fallbacks = []
         notes = []
         allow_zero = event_type in ('sale_return_stock', 'stock_scrap')
-        self = self.with_context(
+        sync = self.with_context(
             vas_amount_fallbacks=fallbacks,
             vas_return_cost_notes=notes,
             vas_allow_zero_amount=allow_zero,
         )
-        partner = self._source_partner(record)
+        partner = sync._source_partner(record)
         for rline in rule.line_ids.sorted(lambda l: (l.sequence, l.id)):
-            amount = self._resolve_amount(rline.amount_selector, record, event_type)
+            amount = sync._resolve_amount(rline.amount_selector, record, event_type)
             if float_is_zero(amount or 0.0, precision_digits=2) and not allow_zero:
                 continue
-            for account, part, split_cost_item in self._account_splits(
+            for account, part, split_cost_item in sync._account_splits(
                 rline, record, company, amount, fallbacks, event_type,
                 cost_fallbacks,
             ):
@@ -4037,7 +4036,7 @@ class VasSync(models.AbstractModel):
                     'partner_id': partner.id if partner else False,
                     'currency_id': company.currency_id.id,
                     'tax_status': 'none',
-                    **self._pos_session_line_vals(record),
+                    **sync._pos_session_line_vals(record),
                 }
                 if rline.side == 'debit':
                     vals['debit'] = part
@@ -4051,11 +4050,11 @@ class VasSync(models.AbstractModel):
                 seq += 10
 
         if not line_commands:
-            self._note_unvalued(record, rule)
+            sync._note_unvalued(record, rule)
             return self.env['vas.move']
 
-        journal = self._resolve_journal(event_type, record, company)
-        date = self._source_date(record)
+        journal = sync._resolve_journal(event_type, record, company)
+        date = sync._source_date(record)
         move = self.env['vas.move'].create({
             'date': date,
             'journal_id': journal.id,
@@ -4068,13 +4067,13 @@ class VasSync(models.AbstractModel):
             'company_id': company.id,
             'currency_id': company.currency_id.id,
             'line_ids': line_commands,
-            **self._merge_move_flag_vals(
-                self._default_account_flag_vals(fallbacks),
-                self._unclassified_cost_flag_vals(cost_fallbacks),
+            **sync._merge_move_flag_vals(
+                sync._default_account_flag_vals(fallbacks),
+                sync._unclassified_cost_flag_vals(cost_fallbacks),
                 {'narration': '\n'.join(notes)} if notes else {},
             ),
         })
-        return self._post_or_flag_period_missing(move)
+        return sync._post_or_flag_period_missing(move)
 
     def _post_or_flag_period_missing(self, move):
         """§8.3: missing/closed → giữ nháp + cờ, KHÔNG nổ lô; open → post.
@@ -4401,9 +4400,7 @@ class VasSync(models.AbstractModel):
             return [(record.product_id, 1.0)] if record.product_id else []
         if record._name == 'account.move':
             field = 'price_total' if amount_selector == 'total' else 'price_subtotal'
-            if event_type == 'purchase_invoice':
-                lines = self._goods_lines(record)
-            elif event_type == 'goods_in_transit':
+            if event_type == 'purchase_invoice' or event_type == 'goods_in_transit':
                 lines = self._goods_lines(record)
             elif event_type == 'purchase_service':
                 lines = self._service_lines(record)

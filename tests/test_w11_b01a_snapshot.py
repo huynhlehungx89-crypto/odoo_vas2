@@ -2,15 +2,13 @@
 """W11 — bản B01a đã lập (snapshot): không tính lại, stale, đã nộp, chi tiết, benchmark."""
 
 import time
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 from odoo import fields
-from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare, float_is_zero
-
-
 from odoo.addons.odoo_vas2.tests.common_vas_query_count import VasQueryCounter
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.float_utils import float_compare
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_w11")

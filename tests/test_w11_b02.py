@@ -1,9 +1,6 @@
 # -*- coding: utf-8 -*-
 """W11 — B02 KQKD: seed, số W11 (có TC/khác/thuế), lưới G2, mã 23."""
 
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare, float_round
-
 from odoo.addons.odoo_vas2.models.res_company import (
     W11_BCTC_CIT_AMOUNT,
     W11_BCTC_EXPECT_ADMIN,
@@ -16,6 +13,8 @@ from odoo.addons.odoo_vas2.models.res_company import (
     W11_BCTC_OTHER_INCOME,
 )
 from odoo.addons.odoo_vas2.tests.common_vas_query_count import VasQueryCounter
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.float_utils import float_compare, float_round
 
 # Mã B02 theo thiết kế §2 (PDF tr.34–37) — kiểm chéo hai chiều
 B02_DESIGN_CODES = [

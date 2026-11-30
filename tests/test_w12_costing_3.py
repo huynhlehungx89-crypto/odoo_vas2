@@ -3,8 +3,7 @@
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_is_zero
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_w12_3")
@@ -577,6 +576,7 @@ class TestW12CostingStage3(TransactionCase):
     def test_b1_3_lock_order_code_present(self):
         """Bằng chứng kỹ thuật: có khóa FOR UPDATE theo id tăng dần."""
         import inspect
+
         from odoo.addons.odoo_vas2.models.vas_allocation_run import VasAllocationRun
 
         src = inspect.getsource(VasAllocationRun._lock_source_rows)

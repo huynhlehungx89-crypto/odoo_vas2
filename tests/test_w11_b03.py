@@ -1,10 +1,6 @@
 # -*- coding: utf-8 -*-
 """W11 — B03 LCTT gián tiếp: seed, 01/60/70, stage2 03–08/10–14."""
 
-from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare, float_round
-
 from odoo.addons.odoo_vas2.models.res_company import (
     W11_BCTC_CIT_AMOUNT,
     W11_BCTC_EXPECT_CASH,
@@ -16,6 +12,9 @@ from odoo.addons.odoo_vas2.models.vas_cash_flow_activity import (
     VAS_OP_DEFAULT_CASH_FLOW,
 )
 from odoo.addons.odoo_vas2.tests.common_vas_query_count import VasQueryCounter
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.float_utils import float_compare, float_round
 
 B03_DESIGN_CODES = [
     "01",
@@ -115,11 +114,11 @@ class TestW11B03Seed(TransactionCase):
         self.assertEqual(by_code["09"].amount_source, "total")
         self.assertEqual(
             set(by_code["09"].child_line_ids.mapped("code")),
-            set("10 11 12 13 14 15 16 17 18".split()),
+            set(["10", "11", "12", "13", "14", "15", "16", "17", "18"]),
         )
         self.assertEqual(
             set(by_code["02"].child_line_ids.mapped("code")),
-            set("03 04 05 06 07 08".split()),
+            set(["03", "04", "05", "06", "07", "08"]),
         )
         self.assertEqual(by_code["03"].name, "Khấu hao TSCĐ và BĐSĐT")
         for code in B03_STAGE2_CODES:
@@ -262,7 +261,7 @@ class TestW11B03Snapshot(TransactionCase):
 
         # 09 = Σ 10…18 (gồm 15–18 stage3)
         expect_09 = float_round(
-            sum(by.get(c, 0.0) for c in "10 11 12 13 14 15 16 17 18".split()),
+            sum(by.get(c, 0.0) for c in ["10", "11", "12", "13", "14", "15", "16", "17", "18"]),
             2,
         )
         self.assertEqual(float_compare(by["09"], expect_09, 2), 0, by["09"])
@@ -716,7 +715,7 @@ class TestW11B03Snapshot(TransactionCase):
 
         snap = Snap.generate_b03(company, p01, p12, hide_reversed=True)
         by = {l.code: l.amount_closing for l in snap.line_ids}
-        print("B03_WC_FIX", {k: by[k] for k in "10 11 12 13 14".split()})
+        print("B03_WC_FIX", {k: by[k] for k in ["10", "11", "12", "13", "14"]})
         self.assertEqual(float_compare(by["11"], -10_000_000, 2), 0, by["11"])
         # 131/331: phần dư Nợ nằm trong 10, dư Có trong 12 — cộng hai phía không rơi
         self.assertLessEqual(by["10"], d131 + d331)  # 10 còn TK khác (âm hơn)

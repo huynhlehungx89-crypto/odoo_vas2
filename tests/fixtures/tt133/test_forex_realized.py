@@ -8,7 +8,7 @@ Assert R24 riêng + E2E NET (gốc payment + chênh forex).
 from collections import defaultdict
 
 from odoo import Command
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare
 
 INV_DATE = "2099-08-10"

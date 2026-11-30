@@ -3,10 +3,6 @@
 
 import json
 
-from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare
-
 from odoo.addons.odoo_vas2.models.res_company import (
     W11_BCTC_EXPECT_BS,
     W11_BCTC_EXPECT_PNL60,
@@ -19,6 +15,9 @@ from odoo.addons.odoo_vas2.models.vas_b09_entry import (
     SUGGESTION_PREFIX,
 )
 from odoo.addons.odoo_vas2.tests.common_vas_query_count import VasQueryCounter
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.float_utils import float_compare
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_w11")

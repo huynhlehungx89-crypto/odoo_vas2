@@ -2,10 +2,9 @@
 """Chặng 6 — khai bổ sung 01/KHBS · giải trình · canh hạn trả chậm · rà soát mục đích · quyết toán năm."""
 from calendar import monthrange
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, float_is_zero, float_round
-
 
 # --- Khuyến nghị kỳ điều chỉnh (TT 89 PL II điểm 3 + NĐ 252 Điều 12 k.6) ---
 ADJUST_DECREASE_CARRY = 'discovery_37'       # giảm [43] → [37] kỳ phát hiện

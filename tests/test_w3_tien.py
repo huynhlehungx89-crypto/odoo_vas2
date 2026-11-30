@@ -7,8 +7,8 @@ R22 (bù trừ) đã chuyển sang ``vas.debt.offset`` — xem test_post_w4_fixe
 
 from collections import defaultdict
 
-from odoo import Command, fields
-from odoo.tests import tagged, TransactionCase
+from odoo import Command
+from odoo.tests import TransactionCase, tagged
 from odoo.tools import float_compare
 
 

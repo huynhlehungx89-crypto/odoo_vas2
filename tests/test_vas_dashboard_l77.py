@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Dashboard l77 — số khớp F01 cùng kỳ; menu Tổng quan."""
 
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare
 
 

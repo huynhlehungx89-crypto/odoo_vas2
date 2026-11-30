@@ -9,8 +9,6 @@ from odoo import _, api, fields, models, tools
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.float_utils import float_compare, float_is_zero
 
-from .vas_costing_flow import GROUP_A_TYPES
-
 
 class VasCostingPeriod(models.Model):
     _name = "vas.costing.period"

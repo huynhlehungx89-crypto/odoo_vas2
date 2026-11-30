@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """Danh mục mẫu / phiên bản / chỉ tiêu / đăng ký tờ khai GTGT — dữ liệu thắng mã."""
-from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo import api, fields, models
 
 
 class VasGtgtFormType(models.Model):

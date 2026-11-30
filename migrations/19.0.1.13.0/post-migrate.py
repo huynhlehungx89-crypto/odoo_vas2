@@ -6,7 +6,6 @@ khi bọc noupdate đã đè parent về Invoicing rỗng → menu biến mất 
 """
 
 from odoo import SUPERUSER_ID, api
-
 from odoo.addons.odoo_vas2.hooks import _reparent_vn_operations_menu
 
 

@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """POS adapter — đọc pos.order / pos.session, ghi vas.move. Soft depend."""
-from odoo import Command, fields, models, _
+from odoo import Command, _, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_compare, float_is_zero, float_round
+
 
 class VasSyncPos(models.AbstractModel):
     _inherit = 'vas.sync'

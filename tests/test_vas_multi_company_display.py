@@ -2,7 +2,7 @@
 """Cách ly hiển thị đa công ty — ir.rule trên move/journal/FY/map."""
 
 from odoo import Command
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_multi_company")

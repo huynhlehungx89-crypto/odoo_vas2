@@ -2,7 +2,7 @@
 """W11 — khung chỉ tiêu BCTC + B01a-DNN (công ty thử riêng, không lẫn demo)."""
 
 from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare, float_is_zero
 
 

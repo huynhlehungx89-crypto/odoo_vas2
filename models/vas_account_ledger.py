@@ -5,9 +5,9 @@ import base64
 import io
 from collections import defaultdict
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools.float_utils import float_compare, float_is_zero, float_round
+from odoo.tools.float_utils import float_is_zero, float_round
 
 from .vas_books_mixin import PARTNER_ALL
 
@@ -570,7 +570,7 @@ class VasAccountLedgerWizard(models.TransientModel):
     def _render_xlsx(self):
         try:
             from openpyxl import Workbook
-            from openpyxl.styles import Alignment, Font, Border, Side
+            from openpyxl.styles import Alignment, Border, Font, Side
         except ImportError as err:
             raise UserError(_("Thiếu openpyxl — không xuất Excel được.")) from err
 

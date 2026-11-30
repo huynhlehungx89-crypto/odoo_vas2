@@ -266,7 +266,7 @@
     </record>
 
     <!-- ========== Menus ========== -->
-    <menuitem id="menu_odoo_vas2_root" name="Connecta VAS" sequence="45"/>
+    <menuitem id="menu_odoo_vas2_root" name="Connecta VAS" web_icon="odoo_vas2,static/description/icon.png" sequence="45"/>
 
     <menuitem id="menu_vas_config" name="Cấu hình" parent="menu_odoo_vas2_root" sequence="90"/>
 

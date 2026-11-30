@@ -1,1 +1,9 @@
+# Debug & temporary scripts/dumps
+/_*.py
+!__init__.py
+!__manifest__.py
+/_*.txt
+
+# Python bytecode
 __pycache__/
+*.py[cod]

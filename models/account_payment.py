@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
-
 from odoo.addons.odoo_vas2.models.vas_cash_flow_activity import (
     VAS_OP_DEFAULT_CASH_FLOW,
 )
+from odoo.exceptions import ValidationError
 
 
 class AccountPayment(models.Model):
+    _name = 'account.payment'
     _inherit = ['account.payment', 'vas.cash.flow.activity.mixin']
 
     vas_operation_type = fields.Selection(

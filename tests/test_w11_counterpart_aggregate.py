@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
 """Khung phát sinh đối ứng — gom cặp SQL, khớp sổ chi tiết, cảnh báo N×N."""
 
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare, float_round
-
 from odoo.addons.odoo_vas2.tests.common_vas_query_count import VasQueryCounter
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.float_utils import float_compare, float_round
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_w11")

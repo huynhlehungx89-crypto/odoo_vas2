@@ -4,10 +4,6 @@
 import json
 
 from odoo import fields
-from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare, float_round
-
 from odoo.addons.odoo_vas2.models.res_company import (
     W11_BCTC_A28_ADVANCE,
     W11_BCTC_A28_CIP,
@@ -30,6 +26,9 @@ from odoo.addons.odoo_vas2.models.res_company import (
     W11_BCTC_OTHER_EXPENSE,
     W11_BCTC_OTHER_INCOME,
 )
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.float_utils import float_compare, float_round
 
 # 28 dòng loại (A) — đo số sau seed A28
 B09_A28_CODES = (

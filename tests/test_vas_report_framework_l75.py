@@ -2,8 +2,7 @@
 """Lượt 75 — rà soát khung + sáu khuyết điểm màn xem (sửa ở khung)."""
 
 from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.safe_eval import safe_eval
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_report_framework", "odoo_vas2_l75")

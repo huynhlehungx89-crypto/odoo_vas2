@@ -4,10 +4,9 @@
 from datetime import date
 
 from odoo import fields
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare, float_is_zero
-
 from odoo.addons.odoo_vas2.models.vas_debt_aging import AGING_BUCKET_KEYS
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.float_utils import float_compare, float_is_zero
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_l79")

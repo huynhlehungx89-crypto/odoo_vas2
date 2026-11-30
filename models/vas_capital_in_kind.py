@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """W7 V06 — góp vốn bằng hiện vật (chứng từ VAS, không đọc JE Odoo)."""
-from odoo import _, api, fields, models, Command
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_is_zero
 

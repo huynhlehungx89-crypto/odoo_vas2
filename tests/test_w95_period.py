@@ -5,7 +5,7 @@ import logging
 from datetime import date
 
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 
 _logger = logging.getLogger(__name__)
 
@@ -275,28 +275,26 @@ class TestW95PeriodFence(TransactionCase):
                 "state": "open",
             }
         )
-        with self.assertRaises(ValidationError):
-            with self.env.cr.savepoint():
-                Period.create(
-                    {
-                        "name": "B-partial",
-                        "date_start": "2088-01-15",
-                        "date_end": "2088-02-15",
-                        "fiscalyear_id": fy.id,
-                        "state": "open",
-                    }
-                )
-        with self.assertRaises(ValidationError):
-            with self.env.cr.savepoint():
-                Period.create(
-                    {
-                        "name": "Big-contain",
-                        "date_start": "2087-12-01",
-                        "date_end": "2088-02-28",
-                        "fiscalyear_id": fy.id,
-                        "state": "open",
-                    }
-                )
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            Period.create(
+                {
+                    "name": "B-partial",
+                    "date_start": "2088-01-15",
+                    "date_end": "2088-02-15",
+                    "fiscalyear_id": fy.id,
+                    "state": "open",
+                }
+            )
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            Period.create(
+                {
+                    "name": "Big-contain",
+                    "date_start": "2087-12-01",
+                    "date_end": "2088-02-28",
+                    "fiscalyear_id": fy.id,
+                    "state": "open",
+                }
+            )
         exact = Period.create(
             {
                 "name": "A-exact-dup",

@@ -19,6 +19,7 @@ class VasAssetGroup(models.Model):
     max_years = fields.Float(string='Thời gian KH tối đa (năm)')
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ('code_uniq', 'unique(code)', 'Mã nhóm TSCĐ phải duy nhất.'),
-    ]
+    _code_uniq = models.Constraint(
+        'unique(code)',
+        'Mã nhóm TSCĐ phải duy nhất.',
+    )

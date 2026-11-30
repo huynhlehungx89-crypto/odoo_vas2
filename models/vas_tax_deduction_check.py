@@ -2,7 +2,7 @@
 """Máy tự kiểm điều kiện khấu trừ GTGT đầu vào trên dòng sổ VAS."""
 from collections import defaultdict
 
-from odoo import api, fields, models, _
+from odoo import api, fields, models
 from odoo.tools import float_compare, float_is_zero, float_round
 
 
@@ -209,9 +209,7 @@ class VasMoveLine(models.Model):
 
             # Mục đích mặc định khi công ty không bán hàng không chịu thuế.
             purpose = line.use_purpose
-            if not company.vas_has_exempt_sales:
-                purpose = 'taxable_only'
-            elif purpose == 'unset' and not company.vas_has_exempt_sales:
+            if not company.vas_has_exempt_sales or purpose == 'unset' and not company.vas_has_exempt_sales:
                 purpose = 'taxable_only'
 
             tax_amt = line.debit
@@ -283,9 +281,7 @@ class VasMoveLine(models.Model):
             # deny_excess: đã tính tỷ lệ 1,6 tỷ ở trên; pass/wait_due: giữ nguyên
 
             # --- Mục đích sử dụng / phân bổ ---
-            if purpose == 'exempt_only':
-                deductible = 0.0
-            elif purpose == 'unset' and company.vas_has_exempt_sales:
+            if purpose == 'exempt_only' or purpose == 'unset' and company.vas_has_exempt_sales:
                 deductible = 0.0
             elif purpose == 'mixed' and company.vas_has_exempt_sales:
                 if company.id not in ratio_by_company:

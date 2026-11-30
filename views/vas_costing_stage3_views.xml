@@ -10,7 +10,7 @@
                 <button name="action_receive_allocation" type="object" string="Nhận kết quả phân bổ" invisible="state != 'draft'"/>
                 <button name="action_compute_costing" type="object" string="Tính giá thành" class="btn-primary" invisible="state not in ('draft', 'computed')"/>
                 <button name="action_submit_approval" type="object" string="Gửi duyệt" invisible="state != 'computed'"/>
-                <button name="action_approve" type="object" string="Duyệt" class="btn-primary" invisible="state != 'pending_approval'" groups="odoo_vas2.group_vas_costing_approver,base.group_system"/>
+                <button name="action_approve" type="object" string="Duyệt" class="btn-primary" invisible="state != 'pending_approval'" groups="odoo_vas2.group_vas_costing_approver,odoo_vas2.group_vas_manager"/>
                 <button name="action_reject" type="object" string="Từ chối" invisible="state != 'pending_approval'"/>
                 <button name="action_confirm_defer_unconfigured" type="object" string="Xác nhận để lại kỳ sau" invisible="state not in ('draft', 'computed')"/>
                 <button name="action_post_provisional_fg" type="object" string="Ghi tạm thành phẩm" class="btn-primary" invisible="state in ('posted', 'locked') or posting_mode != 'immediate'"/>

@@ -2,16 +2,15 @@
 """Chặng 4 — bảng kê hóa đơn + đối chiếu sổ / tờ khai."""
 
 from odoo import Command
-from odoo.tests import tagged
-from odoo.tools import float_compare
-
+from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import (
+    AS_OF,
+    DATE,
+)
 from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang3 import (
     TestGtgtChang3Declaration,
 )
-from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import (
-    DATE,
-    AS_OF,
-)
+from odoo.tests import tagged
+from odoo.tools import float_compare
 
 SEP = "2026-09-10"
 

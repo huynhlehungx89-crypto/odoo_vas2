@@ -13,7 +13,7 @@ Ngoài phạm vi (không giả phủ): thuế NK 3333, GTGT NK 33312, TK 151, R2
 from collections import defaultdict
 
 from odoo import Command, fields
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools import float_compare
 
 DATE = "2099-08-15"

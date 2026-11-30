@@ -2,17 +2,15 @@
 """Chặng 6 — khai bổ sung · [37]/[38] · trả chậm · khóa kỳ · tổng hợp năm."""
 
 import logging
-
 from datetime import date
 
-from odoo.exceptions import UserError
-from odoo.tests import tagged
-from odoo.tools import float_compare
-
+from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import AS_OF
 from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang3 import (
     TestGtgtChang3Declaration,
 )
-from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import AS_OF
+from odoo.exceptions import UserError
+from odoo.tests import tagged
+from odoo.tools import float_compare
 
 _logger = logging.getLogger(__name__)
 

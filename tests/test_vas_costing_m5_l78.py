@@ -2,8 +2,8 @@
 """M5 — kết quả kỳ tính giá thành (chỉ đọc kết quả đã lưu)."""
 
 from odoo import Command
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare, float_is_zero
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.float_utils import float_compare
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_l78")

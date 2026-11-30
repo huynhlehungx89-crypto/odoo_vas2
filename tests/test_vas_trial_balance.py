@@ -2,7 +2,7 @@
 """F01-DNN Bảng cân đối số phát sinh — nghiệm thu A–E."""
 
 from odoo import fields
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools import float_compare
 
 

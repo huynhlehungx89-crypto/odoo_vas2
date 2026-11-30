@@ -3,7 +3,6 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
-
 WAREHOUSE_STEP_MODES = [
     ('one', 'Một bước'),
     ('two', 'Hai bước'),

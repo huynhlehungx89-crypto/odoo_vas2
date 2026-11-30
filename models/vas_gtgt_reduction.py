@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Giảm thuế GTGT NQ 204/2025 — danh mục không giảm (dữ liệu) + phụ lục Mẫu 01 PL III."""
-from odoo import api, fields, models, _
-from odoo.tools import float_compare, float_round
+from odoo import _, api, fields, models
+from odoo.tools import float_compare
 
 
 class VasGtgtReductionExclusion(models.Model):

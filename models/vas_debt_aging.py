@@ -12,7 +12,6 @@ from collections import defaultdict
 from odoo import _, api, fields, models
 from odoo.tools.float_utils import float_is_zero, float_round
 
-
 AGING_BUCKET_KEYS = (
     'not_due',
     'd1_30',

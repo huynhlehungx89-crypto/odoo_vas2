@@ -2,7 +2,7 @@
 """L80 — ops khấu hao/vay/thuế + nút thông minh số dư TK."""
 
 from odoo import fields
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare
 
 

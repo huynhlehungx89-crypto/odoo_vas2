@@ -21,7 +21,7 @@ from unittest.mock import patch
 
 from odoo import Command, fields
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools import float_compare
 
 SYNC_LOGGER = "odoo.addons.odoo_vas2.models.vas_sync"

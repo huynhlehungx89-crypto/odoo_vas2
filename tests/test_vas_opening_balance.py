@@ -5,7 +5,7 @@ import base64
 
 from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools import float_compare
 
 

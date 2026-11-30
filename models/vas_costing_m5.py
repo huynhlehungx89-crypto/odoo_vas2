@@ -14,22 +14,22 @@ class VasCostingPeriodM5(models.Model):
 
     # Cột list — Float (không Monetary): False → ô trống, tránh 0 giả khi chưa tính.
     m5_opening_wip = fields.Float(
-        string="Dở dang đầu kỳ",
+        string="Dở dang đầu kỳ (M5)",
         digits=(16, 2),
         compute="_compute_m5_list_amounts",
     )
     m5_period_incurred = fields.Float(
-        string="Phát sinh trong kỳ",
+        string="Phát sinh trong kỳ (M5)",
         digits=(16, 2),
         compute="_compute_m5_list_amounts",
     )
     m5_cost_reduction = fields.Float(
-        string="Khoản giảm giá thành",
+        string="Khoản giảm giá thành (M5)",
         digits=(16, 2),
         compute="_compute_m5_list_amounts",
     )
     m5_closing_wip = fields.Float(
-        string="Dở dang cuối kỳ",
+        string="Dở dang cuối kỳ (M5)",
         digits=(16, 2),
         compute="_compute_m5_list_amounts",
     )

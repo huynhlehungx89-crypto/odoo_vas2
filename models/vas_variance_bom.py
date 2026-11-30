@@ -2,7 +2,7 @@
 """Gợi ý vượt định mức từ BOM — phụ thuộc mềm mrp."""
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-from odoo.tools.float_utils import float_compare, float_is_zero, float_round
+from odoo.tools.float_utils import float_compare, float_is_zero
 
 
 class VasVarianceBomHelper(models.AbstractModel):

@@ -6,9 +6,9 @@ import math
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools.float_utils import float_compare, float_is_zero, float_round
+from odoo.tools.float_utils import float_compare, float_is_zero
 
-from .vas_allocation_config import ALLOCATION_CRITERIA, ALLOCATION_SCOPES
+from .vas_allocation_config import ALLOCATION_SCOPES
 
 
 class VasAllocationRun(models.Model):

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-from odoo import Command, api, fields, models, _
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare
 

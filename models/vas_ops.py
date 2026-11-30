@@ -2,7 +2,7 @@
 """Hub / lưu đồ nghiệp vụ — chỉ điều hướng UI, không đụng sổ."""
 import logging
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError
 
 _logger = logging.getLogger(__name__)

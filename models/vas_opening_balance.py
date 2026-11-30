@@ -3,7 +3,7 @@ import base64
 import csv
 import io
 
-from odoo import Command, api, fields, models, _
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_compare, float_is_zero
 

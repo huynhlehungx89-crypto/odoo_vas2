@@ -3,7 +3,7 @@
 import logging
 from datetime import timedelta
 
-from odoo import _, api, fields, models, Command
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_compare, float_is_zero, float_round
 
@@ -104,13 +104,10 @@ class VasLoan(models.Model):
         string='Giải ngân trả thẳng NCC',
     )
 
-    _sql_constraints = [
-        (
-            'code_company_uniq',
-            'unique(code, company_id)',
-            'Mã thẻ vay phải duy nhất trong công ty.',
-        ),
-    ]
+    _code_company_uniq = models.Constraint(
+        'unique(code, company_id)',
+        'Mã thẻ vay phải duy nhất trong công ty.',
+    )
 
     @api.depends('principal')
     def _compute_outstanding_principal(self):
@@ -730,10 +727,7 @@ class VasLoanLine(models.Model):
     currency_id = fields.Many2one(related='loan_id.currency_id')
     company_id = fields.Many2one(related='loan_id.company_id', store=True)
 
-    _sql_constraints = [
-        (
-            'loan_period_uniq',
-            'unique(loan_id, period_id)',
-            'Mỗi kỳ chỉ một dòng lãi trên một thẻ vay.',
-        ),
-    ]
+    _loan_period_uniq = models.Constraint(
+        'unique(loan_id, period_id)',
+        'Mỗi kỳ chỉ một dòng lãi trên một thẻ vay.',
+    )

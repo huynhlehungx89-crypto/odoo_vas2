@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Báo cáo thử khung VAS — chỉ dùng trong ca kiểm, không menu, không gieo sẵn."""
-from odoo import api, models, _
+from odoo import _, api, models
 
 
 class VasReportDummyWizard(models.TransientModel):

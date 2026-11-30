@@ -2,10 +2,9 @@
 """Sổ chi tiết TK — nghiệm thu A–E (TT133 S19/S12)."""
 
 from odoo import fields
-from odoo.tests import tagged, TransactionCase
-from odoo.tools import float_compare
-
 from odoo.addons.odoo_vas2.models.vas_move import VasMove
+from odoo.tests import TransactionCase, tagged
+from odoo.tools import float_compare
 
 
 @tagged("odoo_vas2", "odoo_vas2_ledger")

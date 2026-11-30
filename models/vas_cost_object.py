@@ -398,7 +398,7 @@ class VasCostObject(models.Model):
                 or self.source_model
                 or self.source_res_id
             ):
-                super(VasCostObject, self).write({
+                super().write({
                     'source_status': 'none',
                     'source_label_snapshot': False,
                     'source_model': False,
@@ -417,7 +417,7 @@ class VasCostObject(models.Model):
 
         if self.source_model not in self.env:
             # Module nguồn bị gỡ — không sai im lặng: đánh orphan, giữ snapshot.
-            super(VasCostObject, self).write({'source_status': 'orphan'})
+            super().write({'source_status': 'orphan'})
             return
 
         record = self.env[self.source_model].browse(
@@ -458,7 +458,7 @@ class VasCostObject(models.Model):
         vals = {'source_status': 'alive'}
         if refresh_snapshot:
             vals['source_label_snapshot'] = self._build_source_label(record)
-        super(VasCostObject, self).write(vals)
+        super().write(vals)
 
     # ---- cha–con --------------------------------------------------------
 

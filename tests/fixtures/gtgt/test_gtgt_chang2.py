@@ -2,12 +2,11 @@
 """Chặng 2 — điều kiện khấu trừ thuế đầu vào."""
 
 from odoo import Command
-from odoo.tests import tagged
-from odoo.tools import float_compare
-
 from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang1a import (
     TestGtgtChang1A,
 )
+from odoo.tests import tagged
+from odoo.tools import float_compare
 
 DATE = "2026-08-10"
 DUE_LATER = "2026-09-20"

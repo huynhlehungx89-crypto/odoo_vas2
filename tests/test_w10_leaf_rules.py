@@ -2,7 +2,7 @@
 """W10 P4 — seed rule lá 511x + P3 lưới an toàn TK không rule phủ."""
 
 from odoo.exceptions import ValidationError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare, float_is_zero
 
 

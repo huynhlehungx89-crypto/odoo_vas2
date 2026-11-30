@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Hub l76 — bốn nhóm Tài sản / Thuế / Vay / Vốn."""
 
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_ops", "odoo_vas2_l76")

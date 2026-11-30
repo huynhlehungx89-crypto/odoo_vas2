@@ -13,7 +13,7 @@ Ngoài phạm vi: M03 cuối kỳ, kiểm kê 611/631, R24.
 from collections import defaultdict
 
 from odoo import Command, fields
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools import float_compare
 
 DATE_BILL = "2099-11-05"
@@ -303,9 +303,7 @@ class TestTt133GoodsInTransit(TransactionCase):
         picking.button_validate()
         receipt = picking.move_ids.filtered(lambda m: m.state == "done")[:1]
         receipt.write({"date": fields.Datetime.to_datetime(recv_date)})
-        if float_compare(receipt.value or 0.0, 0.0, precision_digits=2) == 0:
-            receipt.value = value * QTY
-        elif (
+        if float_compare(receipt.value or 0.0, 0.0, precision_digits=2) == 0 or (
             float_compare(abs(receipt.value or 0.0), value * QTY, precision_digits=2)
             != 0
         ):

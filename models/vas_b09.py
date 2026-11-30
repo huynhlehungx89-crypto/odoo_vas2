@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Wizard lập B09 → lưu vas.report.snapshot (từ bản B01a/B02 đã lập)."""
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 

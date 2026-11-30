@@ -4,17 +4,15 @@
 from datetime import date
 
 from odoo import fields
-from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare
-
 from odoo.addons.odoo_vas2.models.vas_asset_schedule import (
-    build_straight_line,
     build_declining,
     build_prepaid_equal,
+    build_straight_line,
     build_units_period_amount,
     units_rate,
 )
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_w8")

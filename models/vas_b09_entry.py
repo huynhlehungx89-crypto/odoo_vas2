@@ -7,6 +7,7 @@ cho lần lập sau (xem docs/nguon/_w11_bctc_design.md §6.4).
 """
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+
 # (a) Đoạn văn
 B09_TEXT_CODES = tuple(
     ['I.%s' % i for i in range(1, 7)]
@@ -114,13 +115,10 @@ class VasB09Entry(models.Model):
         'vas.b09.entry.row', 'entry_id', string='Dòng bảng', copy=True,
     )
 
-    _sql_constraints = [
-        (
-            'vas_b09_entry_uniq',
-            'unique(company_id, period_from_id, period_to_id, code)',
-            'Đã có nội dung B09 cho công ty / kỳ / mã dòng này.',
-        ),
-    ]
+    _vas_b09_entry_uniq = models.Constraint(
+        'unique(company_id, period_from_id, period_to_id, code)',
+        'Đã có nội dung B09 cho công ty / kỳ / mã dòng này.',
+    )
 
     @api.depends('code', 'company_id.display_name')
     def _compute_display_name(self):

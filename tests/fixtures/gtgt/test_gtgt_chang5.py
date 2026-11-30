@@ -2,16 +2,15 @@
 """Chặng 5 — giảm thuế GTGT theo NQ 204 / NĐ 174."""
 
 from odoo import Command
-from odoo.tests import tagged
-from odoo.tools import float_compare
-
+from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import (
+    AS_OF,
+    DATE,
+)
 from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang4 import (
     TestGtgtChang4Listing,
 )
-from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import (
-    DATE,
-    AS_OF,
-)
+from odoo.tests import tagged
+from odoo.tools import float_compare
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_gtgt_c5")

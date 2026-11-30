@@ -1,20 +1,17 @@
 # -*- coding: utf-8 -*-
 import calendar
 import logging
-from datetime import date
 
 from dateutil.relativedelta import relativedelta
-
-from odoo import _, api, fields, models, Command
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
-from odoo.tools.float_utils import float_compare, float_is_zero
+from odoo.tools.float_utils import float_is_zero
 
 from .vas_asset_schedule import (
-    build_straight_line,
     build_declining,
     build_prepaid_equal,
+    build_straight_line,
     build_units_period_amount,
-    units_rate,
 )
 
 _logger = logging.getLogger(__name__)
@@ -131,13 +128,10 @@ class VasAsset(models.Model):
     )
     warning_note = fields.Text(string='Cảnh báo', copy=False)
 
-    _sql_constraints = [
-        (
-            'code_company_uniq',
-            'unique(code, company_id)',
-            'Mã thẻ tài sản phải duy nhất trong công ty.',
-        ),
-    ]
+    _code_company_uniq = models.Constraint(
+        'unique(code, company_id)',
+        'Mã thẻ tài sản phải duy nhất trong công ty.',
+    )
 
     def init(self):
         """Gỡ FK leftover khi odoo_asset_id từng là M2o account.asset; 0 → NULL."""
@@ -854,10 +848,7 @@ class VasAssetLine(models.Model):
         related='asset_id.company_id', store=True, index=True,
     )
 
-    _sql_constraints = [
-        (
-            'asset_period_uniq',
-            'unique(asset_id, period_id)',
-            'Mỗi thẻ chỉ một dòng lịch cho một kỳ.',
-        ),
-    ]
+    _asset_period_uniq = models.Constraint(
+        'unique(asset_id, period_id)',
+        'Mỗi thẻ chỉ một dòng lịch cho một kỳ.',
+    )

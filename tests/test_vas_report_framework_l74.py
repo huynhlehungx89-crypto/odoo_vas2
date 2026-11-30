@@ -3,11 +3,10 @@
 
 import base64
 
-from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.safe_eval import safe_eval
-
 from odoo.addons.odoo_vas2.models.vas_report_engine import FS_CLIENT_XMLIDS
+from odoo.exceptions import UserError
+from odoo.tests import TransactionCase, tagged
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged("odoo_vas2", "odoo_vas2_report_framework", "odoo_vas2_l74")

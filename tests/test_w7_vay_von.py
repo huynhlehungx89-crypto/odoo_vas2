@@ -3,10 +3,9 @@
 
 from datetime import date
 
-from odoo import fields, Command
+from odoo import Command
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests import tagged, TransactionCase
-from odoo.tools.float_utils import float_compare
+from odoo.tests import TransactionCase, tagged
 
 
 @tagged("odoo_vas2", "odoo_vas2_w7")

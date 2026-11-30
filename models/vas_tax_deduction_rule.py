@@ -55,13 +55,10 @@ class VasTaxDeductionRule(models.Model):
     )
     note = fields.Text(string='Ghi chú nguồn')
 
-    _sql_constraints = [
-        (
-            'vas_tax_deduction_rule_code_uniq',
-            'unique(code)',
-            'Mã điều kiện khấu trừ phải duy nhất.',
-        ),
-    ]
+    _vas_tax_deduction_rule_code_uniq = models.Constraint(
+        'unique(code)',
+        'Mã điều kiện khấu trừ phải duy nhất.',
+    )
 
     @api.model
     def find_active(self, check_kind, on_date):

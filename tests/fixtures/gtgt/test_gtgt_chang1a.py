@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
 """Chặng 1A — thuế suất lên sổ VAS (danh mục + engine + backfill)."""
 
-from odoo import fields
-from odoo.tests import tagged
-
 from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang0 import (
     TestGtgtChang0SeedAndMeasure,
 )
+from odoo.tests import tagged
 
 
 @tagged("post_install", "-at_install", "odoo_vas2", "odoo_vas2_gtgt_1a")

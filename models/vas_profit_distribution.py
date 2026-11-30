@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """W7 — phân phối lợi nhuận / trích quỹ (R30, V10+V11-2)."""
-from odoo import _, api, fields, models, Command
-from odoo.exceptions import UserError, ValidationError
-from odoo.tools.float_utils import float_compare, float_is_zero, float_round
+from odoo import Command, _, api, fields, models
+from odoo.exceptions import UserError
+from odoo.tools.float_utils import float_is_zero, float_round
 
 
 class VasProfitDistribution(models.Model):

@@ -2,15 +2,15 @@
 """Chặng 7 — phương pháp trực tiếp mẫu 03/04."""
 
 import logging
-from odoo import Command
-from odoo.exceptions import UserError
-from odoo.tests import tagged
-from odoo.tools import float_compare
 
+from odoo import Command
+from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import AS_OF
 from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang3 import (
     TestGtgtChang3Declaration,
 )
-from odoo.addons.odoo_vas2.tests.fixtures.gtgt.test_gtgt_chang2 import AS_OF
+from odoo.exceptions import UserError
+from odoo.tests import tagged
+from odoo.tools import float_compare
 
 _logger = logging.getLogger(__name__)
 

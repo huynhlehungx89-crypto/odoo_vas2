@@ -5,7 +5,7 @@ from datetime import datetime
 
 from odoo import Command, fields
 from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare
 
 

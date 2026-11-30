@@ -1,0 +1,22 @@
+target-version = "py312"
+line-length = 120
+exclude = ["migrations/*/__pycache__"]
+
+[lint]
+select = ["E", "F", "W", "B", "I", "UP", "SIM", "PERF"]
+ignore = [
+    "UP009",  # coding header — giữ theo style Odoo
+    "UP031",  # % formatting — Odoo dùng cho _() và logger
+    "UP032",
+    "RUF012", # _sql_constraints / selection class attrs
+]
+
+[lint.per-file-ignores]
+"__manifest__.py" = ["B018"]
+"__init__.py" = ["F401", "I001"]
+"tests/**" = ["F841"]
+
+[lint.isort]
+known-first-party = ["odoo_vas2"]
+known-third-party = ["odoo"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]

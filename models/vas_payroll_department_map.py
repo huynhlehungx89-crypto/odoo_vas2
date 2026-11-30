@@ -32,13 +32,10 @@ class VasPayrollDepartmentMap(models.Model):
         help='W12: chỉ nhận khoản mục lá (không nút tổng hợp, không CPD).',
     )
 
-    _sql_constraints = [
-        (
-            'dept_company_uniq',
-            'unique(department_id, company_id)',
-            'Mỗi bộ phận chỉ map một TK chi phí trong công ty.',
-        ),
-    ]
+    _dept_company_uniq = models.Constraint(
+        'unique(department_id, company_id)',
+        'Mỗi bộ phận chỉ map một TK chi phí trong công ty.',
+    )
 
     @api.constrains('cost_item_id')
     def _check_cost_item_leaf_not_cpd(self):

@@ -2,7 +2,7 @@
 """W10 chặng 1 — nền dữ liệu: ending_balance_policy, vas.closing.rule, hàm số dư."""
 
 from odoo.exceptions import UserError
-from odoo.tests import tagged, TransactionCase
+from odoo.tests import TransactionCase, tagged
 from odoo.tools.float_utils import float_compare
 
 TT200_FORBIDDEN = (

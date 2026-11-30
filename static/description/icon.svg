@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <rect width="256" height="256" rx="48" fill="#18181B"/>
+  <!-- Architectural grid hairlines -->
+  <line x1="48" y1="196" x2="208" y2="196" stroke="#27272A" stroke-width="2"/>
+  <!-- Left stroke of V (Debit) -->
+  <polygon points="56,64 88,64 128,162 112,196" fill="#F8FAFC"/>
+  <!-- Right stroke of V (Credit) in restrained Emerald Teal -->
+  <polygon points="168,64 200,64 144,196 112,196" fill="#0F766E"/>
+  <!-- Precision ledger balance bar -->
+  <rect x="88" y="206" width="80" height="8" rx="4" fill="#F8FAFC"/>
+</svg>
