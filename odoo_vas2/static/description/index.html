@@ -4,542 +4,706 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hướng dẫn sử dụng Connecta VAS — Thông tư 133 trên Odoo 20</title>
+</head>
+<body>
 <style>
-  :root {
-    --ink: #12211e;
-    --muted: #3d524e;
-    --line: #d5e0dd;
-    --paper: #eef3f2;
-    --card: #ffffff;
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+  body { margin: 0; background: #f8fafc; }
+  .vas-guide {
+    --ink: #1e293b;
+    --muted: #445568;
+    --line: #e2e8f0;
+    --canvas: #f8fafc;
+    --surface: #ffffff;
     --teal: #0f5c56;
-    --teal-soft: #e5f2f0;
+    --teal-deep: #142821;
+    --teal-soft: #e7f3f1;
     --amber: #8a3b12;
-    --amber-soft: #f8eee6;
-    --sidebar: #14221f;
-    --sidebar-text: #d6e4e1;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
+    --amber-soft: #f8f1ea;
+    --amber-line: #e4c3ae;
     margin: 0;
     color: var(--ink);
-    background: var(--paper);
-    font: 17px/1.65 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--canvas);
+    font-family: "Be Vietnam Pro", "Segoe UI", "Noto Sans", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
   }
-  a { color: var(--teal); }
-  .layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
-  nav {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow: auto;
-    background: var(--sidebar);
-    color: var(--sidebar-text);
-    padding: 28px 18px 40px;
+  .vas-guide * { box-sizing: border-box; }
+  .vas-guide a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .vas-guide a:hover { color: #0a3f3b; }
+  .vas-guide a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .vas-guide .vas-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .vas-guide .vas-hero {
+    background: var(--teal-deep);
+    color: #f8fafc;
+    padding: 72px 0 64px;
   }
-  nav .brand { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #8fbbb4; margin: 0 8px 6px; }
-  nav h1 { font-size: 20px; line-height: 1.3; margin: 0 8px 18px; color: #fff; font-weight: 650; }
-  nav a {
-    display: block;
-    color: var(--sidebar-text);
-    text-decoration: none;
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 14px;
+  .vas-guide .vas-hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 48px;
+    align-items: end;
   }
-  nav a:hover, nav a:focus { background: #1e3330; color: #fff; }
-  nav .group { margin: 16px 8px 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #7aa39c; }
-  main { padding: 48px 56px 96px; max-width: 980px; }
-  header.hero { margin-bottom: 36px; }
-  header.hero p.kicker {
-    margin: 0 0 8px;
-    color: var(--teal);
+  .vas-guide .vas-kicker {
+    margin: 0 0 12px;
     font-size: 13px;
-    letter-spacing: .14em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9ec9c3;
+  }
+  .vas-guide h1 {
+    margin: 0 0 16px;
+    font-size: 44px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+  .vas-guide .vas-lead {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #d5e4e1;
+  }
+  .vas-guide .vas-hero-side {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(255,255,255,0.18);
+  }
+  .vas-guide .vas-hero-side li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    color: #f8fafc;
+    font-weight: 500;
+  }
+  .vas-guide .vas-section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  .vas-guide .vas-section:nth-child(even) { background: var(--surface); }
+  .vas-guide h2 {
+    margin: 0 0 16px;
+    font-size: 28px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .vas-guide h3 {
+    margin: 28px 0 8px;
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .vas-guide p { margin: 0 0 14px; max-width: 75ch; }
+  .vas-guide .vas-index {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .vas-guide .vas-index a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+  .vas-guide .vas-index a:hover { color: var(--teal); }
+  .vas-guide .vas-num {
+    display: inline-block;
+    width: 2rem;
+    color: var(--teal);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .vas-guide .vas-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 8px 0 18px;
+  }
+  .vas-guide .vas-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .vas-guide .vas-panel h3 { margin-top: 0; }
+  .vas-guide .vas-panel p:last-child { margin-bottom: 0; }
+  .vas-guide .vas-note, .vas-guide .vas-warn {
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin: 18px 0 0;
+    max-width: 75ch;
+  }
+  .vas-guide .vas-note { background: var(--teal-soft); border: 1px solid #b7d6d1; }
+  .vas-guide .vas-warn { background: var(--amber-soft); border: 1px solid var(--amber-line); }
+  .vas-guide .vas-note strong, .vas-guide .vas-warn strong { display: block; margin-bottom: 4px; }
+  .vas-guide ul, .vas-guide ol { margin: 0 0 16px; padding-left: 1.25rem; max-width: 75ch; }
+  .vas-guide li { margin: 0 0 8px; }
+  .vas-guide ol.vas-steps { list-style: none; padding-left: 0; counter-reset: vasstep; }
+  .vas-guide ol.vas-steps > li {
+    counter-increment: vasstep;
+    display: block;
+    position: relative;
+    padding: 4px 0 4px 48px;
+    min-height: 36px;
+    margin: 0 0 12px;
+  }
+  .vas-guide ol.vas-steps > li strong { display: inline; font-weight: 700; }
+  .vas-guide ol.vas-steps > li::before {
+    content: counter(vasstep);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-weight: 700;
+    line-height: 36px;
+    text-align: center;
+  }
+  .vas-guide table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 18px;
+    background: var(--surface);
+    font-size: 16px;
+  }
+  .vas-guide th, .vas-guide td {
+    text-align: left;
+    vertical-align: top;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .vas-guide th {
+    background: var(--teal-soft);
+    color: var(--teal-deep);
+    font-size: 13px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     font-weight: 700;
   }
-  h1.doc { font-size: 40px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
-  .lead { font-size: 19px; color: var(--muted); margin: 0 0 18px; }
-  h2 { font-size: 28px; margin: 56px 0 12px; letter-spacing: -0.02em; scroll-margin-top: 20px; }
-  h3 { font-size: 20px; margin: 28px 0 8px; }
-  p { margin: 0 0 14px; }
-  ol.steps, ul { margin: 0 0 16px; padding-left: 1.25rem; }
-  li { margin: 0 0 8px; }
-  code, .path {
-    font-family: "Cascadia Mono", "Segoe UI Mono", Consolas, monospace;
-    font-size: .92em;
-    background: #e4eeec;
+  .vas-guide code {
+    font-family: "Segoe UI Mono", Consolas, monospace;
+    font-size: 0.92em;
+    background: #e8eef3;
     padding: 1px 6px;
     border-radius: 4px;
   }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; background: var(--card); }
-  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-  th { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-  .note, .warn {
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin: 16px 0 20px;
+  .vas-guide .vas-foot {
+    padding: 28px 0 48px;
+    color: var(--muted);
+    font-size: 14px;
   }
-  .note { background: var(--teal-soft); border: 1px solid #b7d6d1; }
-  .warn { background: var(--amber-soft); border: 1px solid #e4c3ae; }
-  .note strong, .warn strong { display: block; margin-bottom: 4px; }
-  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 20px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .card h3 { margin-top: 0; }
-  footer { margin-top: 64px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
-  @media (max-width: 900px) {
-    .layout { display: block; }
-    nav { position: relative; height: auto; max-height: 42vh; }
-    main { padding: 28px 18px 64px; }
-    h1.doc { font-size: 32px; }
-    .card-grid { grid-template-columns: 1fr; }
+  @media (max-width: 800px) {
+    .vas-guide h1 { font-size: 32px; }
+    .vas-guide .vas-hero { padding: 40px 0 32px; }
+    .vas-guide .vas-hero-grid, .vas-guide .vas-split, .vas-guide .vas-index { grid-template-columns: 1fr; }
+    .vas-guide .vas-section { padding: 36px 0; }
+    .vas-guide .vas-wrap { padding: 0 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vas-guide a { transition: none; }
   }
   @media print {
-    nav { display: none; }
-    .layout { display: block; }
-    main { max-width: none; padding: 0; }
-    body { background: #fff; }
-    a { color: inherit; text-decoration: none; }
+    .vas-guide { background: #fff; }
+    .vas-guide .vas-hero { background: #fff; color: #1e293b; padding: 0 0 16px; }
+    .vas-guide h1, .vas-guide .vas-lead, .vas-guide .vas-kicker, .vas-guide .vas-hero-side li { color: #1e293b; }
   }
 </style>
-</head>
-<body>
-<div class="layout">
-<nav>
-  <p class="brand">Connecta VAS</p>
-  <h1>Hướng dẫn kế toán Thông tư 133</h1>
-  <a href="#doc">Đầu trang</a>
-  <p class="group">Nắm việc</p>
-  <a href="#la-gi">Module làm gì</a>
-  <a href="#hai-so">Hai lớp sổ</a>
-  <a href="#quyen">Phân quyền</a>
-  <a href="#bat-dau">Bắt đầu lần đầu</a>
-  <a href="#menu">Bản đồ menu</a>
-  <p class="group">Hàng ngày</p>
-  <a href="#thiet-lap">Thiết lập công ty</a>
-  <a href="#danh-muc">Danh mục và số dư</a>
-  <a href="#anh-xa">Ánh xạ và quy tắc</a>
-  <a href="#dong-bo">Đồng bộ chứng từ</a>
-  <a href="#nghiep-vu">Nghiệp vụ VAS</a>
-  <a href="#nghiep-vu-vn">Nghiệp vụ VN</a>
-  <p class="group">Cuối kỳ</p>
-  <a href="#so">Sổ và F01</a>
-  <a href="#ket-chuyen">Kết chuyển</a>
-  <a href="#thue">Thuế GTGT</a>
-  <a href="#gia-thanh">Giá thành</a>
-  <a href="#tai-san">Tài sản, vay, vốn</a>
-  <a href="#bctc">Báo cáo tài chính</a>
-  <a href="#mau">Dữ liệu mẫu</a>
-  <a href="#thu-tu">Thứ tự cuối tháng</a>
-  <a href="#loi">Khi màn hình trống</a>
-</nav>
-<main>
-<header class="hero" id="doc">
-  <p class="kicker">Odoo 20 · Thông tư 133/2016/TT-BTC</p>
-  <h1 class="doc">Hướng dẫn sử dụng Connecta VAS</h1>
-  <p class="lead">Tài liệu cho kế toán viên Việt Nam. Đọc theo đúng tên menu trên phần mềm. Mỗi mục nói việc cần làm, bấm vào đâu, và kết quả đúng là gì.</p>
-</header>
 
-<section id="la-gi">
-  <h2>1. Module này làm gì</h2>
-  <p>Connecta VAS là sổ kế toán Việt Nam chạy song song với kế toán gốc của Odoo. Odoo vẫn ghi hóa đơn, phiếu kho, thanh toán, chi phí. Module này chuyển các chứng từ đó thành bút toán theo hệ thống tài khoản Thông tư 133, rồi lập sổ, tờ khai thuế GTGT và báo cáo tài chính doanh nghiệp nhỏ.</p>
-  <p>Bộ báo cáo theo mẫu doanh nghiệp nhỏ:</p>
-  <ul>
-    <li><strong>B01a-DNN</strong> — Bảng cân đối kế toán.</li>
-    <li><strong>B02-DNN</strong> — Báo cáo kết quả hoạt động kinh doanh.</li>
-    <li><strong>B03-DNN</strong> — Báo cáo lưu chuyển tiền tệ.</li>
-    <li><strong>B09-DNN</strong> — Bản thuyết minh báo cáo tài chính.</li>
-    <li><strong>F01</strong> — Bảng cân đối số phát sinh.</li>
-    <li><strong>01/GTGT</strong> — Tờ khai thuế giá trị gia tăng, kèm bảng kê mua vào, bán ra và phụ lục giảm thuế theo Nghị quyết 204 khi doanh nghiệp thuộc diện.</li>
-  </ul>
-  <div class="note">
-    <strong>Phạm vi chế độ</strong>
-    Module đóng gói danh mục tài khoản, sổ nhật ký và quy tắc kết chuyển của Thông tư 133. Doanh nghiệp áp dụng Thông tư 200 cần rà lại chế độ và danh mục trước khi ghi sổ thật.
+<div class="vas-guide">
+<section class="oe_container vas-hero" id="doc">
+  <div class="vas-wrap vas-hero-grid">
+    <div>
+      <p class="vas-kicker">Odoo 20 · Thông tư 133/2016/TT-BTC</p>
+      <h1>Hướng dẫn sử dụng Connecta VAS</h1>
+      <p class="vas-lead">Tài liệu cho kế toán viên Việt Nam. Đọc theo đúng tên menu trên phần mềm. Mỗi mục nói việc cần làm, bấm vào đâu, và kết quả đúng là gì.</p>
+    </div>
+    <ul class="vas-hero-side">
+      <li>B01a — Bảng cân đối kế toán</li>
+      <li>B02 — Kết quả kinh doanh</li>
+      <li>B03 — Lưu chuyển tiền tệ</li>
+      <li>B09 — Thuyết minh</li>
+      <li>F01 — Cân đối số phát sinh</li>
+      <li>01/GTGT — Tờ khai thuế</li>
+    </ul>
   </div>
 </section>
 
-<section id="hai-so">
-  <h2>2. Hai lớp sổ, đừng nhầm</h2>
-  <div class="card-grid">
-    <div class="card">
-      <h3>Sổ vận hành của Odoo</h3>
-      <p>Hóa đơn bán, hóa đơn mua, phiếu kho, thanh toán, chi phí. Nằm trong app Kế toán của Odoo. Đây là chứng từ gốc.</p>
-    </div>
-    <div class="card">
-      <h3>Sổ VAS</h3>
-      <p>Bút toán <span class="path">vas.move</span>, tài khoản VAS, sổ nhật ký VAS, kết chuyển, tờ khai và BCTC. Menu <strong>Connecta VAS</strong>. Báo cáo pháp lý lấy số từ lớp này.</p>
+<section class="oe_container vas-section" id="muc-luc">
+  <div class="vas-wrap">
+    <h2>Mục lục</h2>
+    <ol class="vas-index">
+      <li><a href="#la-gi"><span class="vas-num">01</span>Module làm gì</a></li>
+      <li><a href="#hai-so"><span class="vas-num">02</span>Hai lớp sổ</a></li>
+      <li><a href="#quyen"><span class="vas-num">03</span>Phân quyền</a></li>
+      <li><a href="#bat-dau"><span class="vas-num">04</span>Bắt đầu lần đầu</a></li>
+      <li><a href="#menu"><span class="vas-num">05</span>Bản đồ menu</a></li>
+      <li><a href="#thiet-lap"><span class="vas-num">06</span>Thiết lập công ty</a></li>
+      <li><a href="#danh-muc"><span class="vas-num">07</span>Danh mục và số dư</a></li>
+      <li><a href="#anh-xa"><span class="vas-num">08</span>Ánh xạ và quy tắc</a></li>
+      <li><a href="#dong-bo"><span class="vas-num">09</span>Đồng bộ chứng từ</a></li>
+      <li><a href="#nghiep-vu"><span class="vas-num">10</span>Nghiệp vụ VAS</a></li>
+      <li><a href="#nghiep-vu-vn"><span class="vas-num">11</span>Nghiệp vụ VN</a></li>
+      <li><a href="#so"><span class="vas-num">12</span>Sổ và F01</a></li>
+      <li><a href="#ket-chuyen"><span class="vas-num">13</span>Kết chuyển</a></li>
+      <li><a href="#thue"><span class="vas-num">14</span>Thuế GTGT</a></li>
+      <li><a href="#gia-thanh"><span class="vas-num">15</span>Giá thành</a></li>
+      <li><a href="#tai-san"><span class="vas-num">16</span>Tài sản, vay, vốn</a></li>
+      <li><a href="#bctc"><span class="vas-num">17</span>Báo cáo tài chính</a></li>
+      <li><a href="#mau"><span class="vas-num">18</span>Dữ liệu mẫu</a></li>
+      <li><a href="#thu-tu"><span class="vas-num">19</span>Cuối tháng, cuối năm</a></li>
+      <li><a href="#loi"><span class="vas-num">20</span>Khi màn hình trống</a></li>
+    </ol>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="la-gi">
+  <div class="vas-wrap">
+    <h2>1. Module này làm gì</h2>
+    <p>Connecta VAS là sổ kế toán Việt Nam chạy song song với kế toán gốc của Odoo. Odoo vẫn ghi hóa đơn, phiếu kho, thanh toán, chi phí. Module này chuyển các chứng từ đó thành bút toán theo hệ thống tài khoản Thông tư 133, rồi lập sổ, tờ khai thuế GTGT và báo cáo tài chính doanh nghiệp nhỏ.</p>
+    <p>Bộ báo cáo theo mẫu doanh nghiệp nhỏ:</p>
+    <ul>
+      <li><strong>B01a-DNN</strong> — Bảng cân đối kế toán.</li>
+      <li><strong>B02-DNN</strong> — Báo cáo kết quả hoạt động kinh doanh.</li>
+      <li><strong>B03-DNN</strong> — Báo cáo lưu chuyển tiền tệ.</li>
+      <li><strong>B09-DNN</strong> — Bản thuyết minh báo cáo tài chính.</li>
+      <li><strong>F01</strong> — Bảng cân đối số phát sinh.</li>
+      <li><strong>01/GTGT</strong> — Tờ khai thuế giá trị gia tăng, kèm bảng kê mua vào, bán ra và phụ lục giảm thuế theo Nghị quyết 204 khi doanh nghiệp thuộc diện.</li>
+    </ul>
+    <div class="vas-note">
+      <strong>Phạm vi chế độ</strong>
+      Module đóng gói danh mục tài khoản, sổ nhật ký và quy tắc kết chuyển của Thông tư 133. Doanh nghiệp áp dụng Thông tư 200 cần rà lại chế độ và danh mục trước khi ghi sổ thật.
     </div>
   </div>
-  <p>Hóa đơn đã vào sổ Odoo chưa tự hiện trên B01a. Phải đồng bộ sang bút toán VAS. Ngày trên chứng từ phải từ <strong>Ngày bắt đầu ghi sổ</strong> trở đi. Chứng từ cũ hơn mốc đó bị bỏ qua.</p>
-  <p>Mỗi bút toán VAS có trạng thái <strong>Nháp</strong>, <strong>Đã ghi sổ</strong> hoặc <strong>Đã đảo</strong>. Chỉ bút toán đã ghi sổ đi vào sổ cái và báo cáo. Bút toán sai thì dùng <strong>Đảo bút toán</strong>, không xóa chứng từ đã ghi.</p>
 </section>
 
-<section id="quyen">
-  <h2>3. Ai được vào</h2>
-  <p>Vào <strong>Cài đặt → Người dùng</strong>, mở user, phần quyền <strong>Kế toán VAS</strong>.</p>
-  <table>
-    <thead><tr><th>Nhóm</th><th>Được làm</th></tr></thead>
-    <tbody>
-      <tr><td>Kế toán VAS</td><td>Xem danh mục, ghi bút toán, đồng bộ, lập sổ và tờ khai. Kèm quyền kế toán viên của Odoo.</td></tr>
-      <tr><td>Quản trị Kế toán VAS</td><td>Sửa chế độ, quy tắc, khóa cấu hình, duyệt phần quản trị. Tài khoản quản trị hệ thống được gán nhóm này khi cài module.</td></tr>
-      <tr><td>Người duyệt giá thành</td><td>Duyệt kỳ tính giá thành khi doanh nghiệp bật quy trình duyệt.</td></tr>
-    </tbody>
-  </table>
-  <p>Dữ liệu tách theo công ty. User phải được phép vào đúng công ty trên thanh công ty góc phải. Đổi công ty là đổi toàn bộ sổ đang xem.</p>
-</section>
-
-<section id="bat-dau">
-  <h2>4. Bắt đầu lần đầu</h2>
-  <ol class="steps">
-    <li>Cài module <strong>Connecta VAS</strong> từ danh sách Ứng dụng. Cần các module Kế toán, Kho, Bán hàng, Mua hàng, Chi phí.</li>
-    <li>Gán nhóm <strong>Kế toán VAS</strong> cho người làm sổ.</li>
-    <li>Chọn đúng công ty làm việc.</li>
-    <li>Mở <strong>Connecta VAS → Cấu hình → Thiết lập</strong>. Chọn chế độ kế toán và khai ngày bắt đầu ghi sổ. Lưu.</li>
-    <li>Mở <strong>Cấu hình → Năm tài chính</strong> và <strong>Kỳ kế toán</strong>. Tạo năm, sinh các kỳ tháng. Kỳ đang dùng phải ở trạng thái mở.</li>
-    <li>Mở <strong>Danh mục &amp; Số dư đầu kỳ → Sổ nhật ký</strong>. Mỗi công ty cần đủ sổ BH, MH, THU, NH, KHO, LUONG, TH, KC, MOSO. Nếu danh sách trống, nhờ quản trị chạy tạo sổ cho công ty hoặc nạp dữ liệu mẫu để xem cách sổ được dựng.</li>
-    <li>Nhập số dư đầu kỳ trước ngày bắt đầu ghi sổ, xác nhận khi tổng nợ bằng tổng có.</li>
-    <li>Khai ánh xạ tài khoản cho nhóm hàng hóa, dịch vụ đang bán và đang mua.</li>
-    <li>Bấm <strong>Đồng bộ ngay</strong> cho khoảng ngày đã phát sinh chứng từ.</li>
-    <li>Mở sổ chi tiết và F01. Khi cân, mới lập tờ khai và báo cáo.</li>
-  </ol>
-  <div class="warn">
-    <strong>Làm trên dữ liệu thật</strong>
-    Ngày bắt đầu ghi sổ chỉ khai một lần, trước lần đồng bộ đầu. Đổi mốc sau khi đã có bút toán sẽ làm lệch số đầu kỳ và số phát sinh. Dữ liệu mẫu ở mục 16 dùng để học, không trộn vào công ty đang hạch toán thật.
+<section class="oe_container vas-section" id="hai-so">
+  <div class="vas-wrap">
+    <h2>2. Hai lớp sổ, đừng nhầm</h2>
+    <div class="vas-split">
+      <div class="vas-panel">
+        <h3>Sổ vận hành của Odoo</h3>
+        <p>Hóa đơn bán, hóa đơn mua, phiếu kho, thanh toán, chi phí. Nằm trong app Kế toán của Odoo. Đây là chứng từ gốc.</p>
+      </div>
+      <div class="vas-panel">
+        <h3>Sổ VAS</h3>
+        <p>Bút toán <code>vas.move</code>, tài khoản VAS, sổ nhật ký VAS, kết chuyển, tờ khai và BCTC. Menu <strong>Connecta VAS</strong>. Báo cáo pháp lý lấy số từ lớp này.</p>
+      </div>
+    </div>
+    <p>Hóa đơn đã vào sổ Odoo chưa tự hiện trên B01a. Phải đồng bộ sang bút toán VAS. Ngày trên chứng từ phải từ <strong>Ngày bắt đầu ghi sổ</strong> trở đi. Chứng từ cũ hơn mốc đó bị bỏ qua.</p>
+    <p>Mỗi bút toán VAS có trạng thái <strong>Nháp</strong>, <strong>Đã ghi sổ</strong> hoặc <strong>Đã đảo</strong>. Chỉ bút toán đã ghi sổ đi vào sổ cái và báo cáo. Bút toán sai thì dùng <strong>Đảo bút toán</strong>, không xóa chứng từ đã ghi.</p>
   </div>
 </section>
 
-<section id="menu">
-  <h2>5. Bản đồ menu</h2>
-  <p>App nằm ở menu gốc <strong>Connecta VAS</strong>.</p>
-  <table>
-    <thead><tr><th>Menu</th><th>Dùng khi</th></tr></thead>
-    <tbody>
-      <tr><td>Tổng quan</td><td>Xem nhanh doanh thu, chi phí, tiền, cơ cấu giá thành theo kỳ.</td></tr>
-      <tr><td>Nghiệp vụ</td><td>Lối vào theo quy trình: tiền, mua, bán, kho, tổng hợp, giá thành, thuế, vay, vốn. Có thêm danh sách <strong>Bút toán</strong> và <strong>Kết chuyển</strong>.</td></tr>
-      <tr><td>Sổ &amp; Báo cáo</td><td>Sổ chi tiết, F01, B01a, B02, B03, B09 và các bản đã lập.</td></tr>
-      <tr><td>Danh mục &amp; Số dư đầu kỳ</td><td>Tài khoản, sổ nhật ký, số dư đầu kỳ, điều kiện khấu trừ, chỉ tiêu báo cáo.</td></tr>
-      <tr><td>Cấu hình</td><td>Thiết lập công ty, chế độ, năm, kỳ, quy tắc định khoản, quy tắc kết chuyển, ánh xạ, đăng ký tờ khai.</td></tr>
-    </tbody>
-  </table>
-  <p>Trên app Kế toán của Odoo còn menu <strong>Nghiệp vụ VN</strong>: chuyển quỹ, ký quỹ, tạm ứng, trả nợ người lao động, nộp thuế nhập khẩu, trả lãi và trả gốc vay. Phiếu này ghi trên thanh toán Odoo, sau đó đồng bộ sang sổ VAS.</p>
-</section>
-
-<section id="thiet-lap">
-  <h2>6. Thiết lập công ty</h2>
-  <p>Đường dẫn: <strong>Connecta VAS → Cấu hình → Thiết lập</strong>. Các ô dưới đây theo từng công ty.</p>
-  <table>
-    <thead><tr><th>Ô</th><th>Cách chọn</th></tr></thead>
-    <tbody>
-      <tr><td>Chế độ kế toán</td><td>Thông tư 133. Mọi bút toán của công ty đóng dấu chế độ này.</td></tr>
-      <tr><td>Ngày bắt đầu ghi sổ</td><td>Mốc cắt. Chỉ chứng từ có ngày từ mốc này trở đi mới được đồng bộ.</td></tr>
-      <tr><td>Theo dõi hàng đi đường (TK 151)</td><td>Bật khi hóa đơn mua về trước, hàng về sau. Hóa đơn chưa nhập kho: Nợ 151 / Có 331. Khi phiếu nhập hoàn thành: Nợ 156 / Có 151. Tắt thì 156 chỉ ghi lúc nhận hàng.</td></tr>
-      <tr><td>Bóc tách khấu hao trong hàng tồn kho</td><td>Chính sách của doanh nghiệp, phải thuyết minh trên B09. Mặc định tắt. Khi bật, nhập số khấu hao đang nằm trong tồn kho cuối kỳ.</td></tr>
-      <tr><td>Có bán hàng không chịu thuế GTGT</td><td>Tắt: thuế đầu vào coi là dùng cho hoạt động chịu thuế. Bật: phải phân loại mục đích từng dòng thuế và phân bổ phần dùng chung.</td></tr>
-      <tr><td>TK quỹ nộp tiền quầy</td><td>Bên Nợ khi kết ca tiền mặt POS. Để trống thì hệ thống dùng 1111 và gắn cờ mặc định. Cờ này chặn khóa kỳ cho đến khi kế toán chọn tài khoản thật.</td></tr>
-      <tr><td>TK tạm rút/nộp két POS</td><td>Đối ứng phiếu rút hoặc nộp giữa ca. Để trống thì dùng 1388. Không dùng 131.</td></tr>
-      <tr><td>TK đối ứng hủy hàng</td><td>Bên Nợ phiếu hủy. Để trống thì dùng 811 và gắn cờ mặc định, chặn khóa kỳ. Phần mềm không tự chọn 632, 154 hay 138.</td></tr>
-    </tbody>
-  </table>
-  <p>Nút <strong>Đồng bộ ngay</strong> quét hóa đơn, xuất kho bán và thu tiền rồi sinh bút toán VAS theo quy tắc. Nút <strong>Nạp dữ liệu mẫu</strong> tạo hai công ty học, nói kỹ ở mục 16.</p>
-</section>
-
-<section id="danh-muc">
-  <h2>7. Danh mục và số dư đầu kỳ</h2>
-  <h3>Chế độ, năm, kỳ</h3>
-  <p><strong>Cấu hình → Chế độ kế toán</strong> xem chế độ đã cài. <strong>Năm tài chính</strong> khai từ ngày, đến ngày, trạng thái mở. <strong>Kỳ kế toán</strong> là từng tháng trong năm. Khóa kỳ khi đã kết chuyển, đã đối chiếu sổ và không còn sửa chứng từ trong kỳ.</p>
-  <h3>Tài khoản</h3>
-  <p><strong>Danh mục &amp; Số dư đầu kỳ → Danh mục tài khoản</strong> là hệ thống tài khoản VAS, không phải tài khoản kế toán gốc của Odoo. Tài khoản cha dùng để nhóm. Bút toán ghi vào tài khoản lá, ví dụ 5111 thay vì ghi thẳng vào 511 khi doanh nghiệp theo dõi chi tiết.</p>
-  <h3>Sổ nhật ký</h3>
-  <table>
-    <thead><tr><th>Mã</th><th>Tên</th><th>Việc</th></tr></thead>
-    <tbody>
-      <tr><td>BH</td><td>Sổ nhật ký bán hàng</td><td>Doanh thu, giảm trừ, thuế đầu ra từ bán hàng.</td></tr>
-      <tr><td>MH</td><td>Sổ nhật ký mua hàng</td><td>Mua hàng, thuế đầu vào.</td></tr>
-      <tr><td>THU</td><td>Sổ quỹ tiền mặt 111</td><td>Thu, chi tiền mặt.</td></tr>
-      <tr><td>NH</td><td>Sổ tiền gửi ngân hàng 112</td><td>Thu, chi qua ngân hàng.</td></tr>
-      <tr><td>KHO</td><td>Sổ nhật ký kho</td><td>Nhập, xuất, chuyển kho.</td></tr>
-      <tr><td>LUONG</td><td>Sổ nhật ký lương</td><td>Lương và các khoản theo lương khi có phân hệ lương.</td></tr>
-      <tr><td>TH</td><td>Sổ nhật ký chung</td><td>Bút toán tổng hợp, bút toán tay.</td></tr>
-      <tr><td>KC</td><td>Sổ kết chuyển cuối kỳ</td><td>Bút toán kết chuyển doanh thu, chi phí.</td></tr>
-      <tr><td>MOSO</td><td>Sổ mở sổ</td><td>Số dư đầu kỳ.</td></tr>
-    </tbody>
-  </table>
-  <h3>Số dư đầu kỳ</h3>
-  <ol class="steps">
-    <li>Vào <strong>Danh mục &amp; Số dư đầu kỳ → Số dư đầu kỳ</strong>, tạo bộ số dư. Ngày là ngày mở sổ, trước hoặc bằng ngày bắt đầu ghi sổ.</li>
-    <li>Nhập từng dòng: tài khoản, đối tác nếu là 131 hoặc 331, số dư nợ hoặc số dư có. Có thể bấm <strong>Import Excel/CSV</strong> khi phiếu còn nháp.</li>
-    <li>Xem <strong>Chênh lệch</strong>. Chỉ xác nhận khi chênh lệch bằng 0.</li>
-    <li>Bấm <strong>Xác nhận</strong>. Hệ thống ghi một bút toán mở sổ trên sổ MOSO.</li>
-  </ol>
-  <p>Muốn sửa sau khi đã xác nhận: bấm <strong>Mở lại</strong>. Phần mềm đảo bút toán mở sổ cũ và trả bộ số dư về nháp.</p>
-</section>
-
-<section id="anh-xa">
-  <h2>8. Ánh xạ tài khoản và quy tắc định khoản</h2>
-  <h3>Ánh xạ theo hàng hóa</h3>
-  <p><strong>Cấu hình → Ánh xạ tài khoản → Sản phẩm &amp; nhóm sản phẩm</strong>. Mỗi nhóm hàng khai tài khoản doanh thu, giá vốn, kho, thuế tương ứng trên danh mục VAS. Khi đồng bộ hóa đơn, dòng hàng lấy tài khoản từ ánh xạ này.</p>
-  <p><strong>Rà soát cấu hình</strong> liệt kê nhóm sản phẩm đang có hàng nhưng chưa khai ánh xạ. Bộ lọc mặc định chỉ hiện nhóm còn thiếu. Bỏ lọc để xem cả nhóm đã khai.</p>
-  <h3>Quy tắc định khoản</h3>
-  <p><strong>Cấu hình → Quy tắc định khoản</strong>. Mỗi quy tắc gắn một loại sự kiện, ví dụ hóa đơn bán, phiếu xuất, thanh toán, và một điều kiện. Các dòng quy tắc chỉ tài khoản nợ, tài khoản có và cách lấy số tiền.</p>
-  <p>Thứ tự quy tắc có ý nghĩa: quy tắc đứng trước được xét trước. Tắt quy tắc bằng cách bỏ active, đừng xóa quy tắc chuẩn nếu chưa có quy tắc thay.</p>
-  <h3>Quy tắc kết chuyển</h3>
-  <p><strong>Cấu hình → Quy tắc kết chuyển</strong> đã có bộ Thông tư 133: kết chuyển doanh thu, giá vốn, chi phí vào xác định kết quả. Sửa khi doanh nghiệp thêm tài khoản chi tiết. Phiếu kết chuyển cuối kỳ đọc đúng danh sách này.</p>
-</section>
-
-<section id="dong-bo">
-  <h2>9. Đồng bộ chứng từ từ Odoo sang sổ VAS</h2>
-  <p>Nguồn thường gặp: hóa đơn bán, hóa đơn mua, phiếu xuất kho bán, phiếu nhập kho mua, thanh toán, chi phí, chi phí mua hàng phân bổ, và khi có cài thêm thì cả POS và bảng lương.</p>
-  <ol class="steps">
-    <li>Trên Odoo, chứng từ nguồn phải đã vào sổ. Hóa đơn nháp không đồng bộ.</li>
-    <li>Ngày chứng từ phải từ ngày bắt đầu ghi sổ trở đi, và kỳ VAS của ngày đó đang mở.</li>
-    <li>Vào <strong>Nghiệp vụ → Bút toán</strong>, bấm <strong>Đồng bộ ngay</strong> trên đầu danh sách, hoặc bấm nút cùng tên trong Thiết lập.</li>
-    <li>Mở bút toán mới. Cột <strong>Tham chiếu nguồn</strong> trỏ về hóa đơn hoặc phiếu kho. Diễn giải và số tiền phải khớp chứng từ gốc.</li>
-    <li>Bút toán đồng bộ thường đã ghi sổ. Nếu một dòng còn nháp, mở phiếu và bấm <strong>Ghi sổ</strong> sau khi sửa cho cân.</li>
-  </ol>
-  <p>Hủy hoặc đảo chứng từ gốc thì lần đồng bộ sau tạo bút toán đảo bên VAS. Không sửa tay số tiền trên bút toán đã đồng bộ nếu chứng từ gốc vẫn còn: lần đồng bộ sau sẽ lệch. Sửa chứng từ gốc, rồi đồng bộ lại.</p>
-  <p>Bút toán tay dùng khi việc không có chứng từ Odoo: mở <strong>Bút toán</strong>, tạo mới, chọn sổ TH, ngày, diễn giải, hai dòng nợ và có. Tổng nợ bằng tổng có thì bấm <strong>Ghi sổ</strong>.</p>
-</section>
-
-<section id="nghiep-vu">
-  <h2>10. Làm việc theo menu Nghiệp vụ</h2>
-  <p><strong>Nghiệp vụ → Tất cả nghiệp vụ</strong> là bàn tổng: từng ô là một quy trình, bấm vào để mở đúng màn hình. Các menu con là lối tắt.</p>
-  <table>
-    <thead><tr><th>Menu</th><th>Việc kế toán làm ở đây</th></tr></thead>
-    <tbody>
-      <tr><td>Tiền mặt</td><td>Thu, chi quỹ 111. Đối chiếu với sổ THU và sổ quỹ.</td></tr>
-      <tr><td>Tiền gửi</td><td>Thu, chi 112. Đối chiếu sổ phụ ngân hàng với sổ NH.</td></tr>
-      <tr><td>Mua hàng</td><td>Hóa đơn mua, nhập kho, thuế đầu vào, hàng đi đường 151 nếu đã bật.</td></tr>
-      <tr><td>Bán hàng</td><td>Hóa đơn bán, giá vốn, thuế đầu ra, giảm trừ doanh thu.</td></tr>
-      <tr><td>Kho</td><td>Nhập, xuất, chuyển, hủy hàng. Hủy hàng đi vào tài khoản đã khai ở Thiết lập.</td></tr>
-      <tr><td>Tổng hợp</td><td>Bút toán khác, chi phí trả trước, bù trừ công nợ, và bước sang kết chuyển.</td></tr>
-      <tr><td>Sản xuất &amp; Giá thành</td><td>Khoản mục, đối tượng tập hợp, kỳ tính giá, phân bổ, dở dang.</td></tr>
-      <tr><td>Thuế</td><td>Tờ khai 01/GTGT, bảng kê, phân loại thuế đầu vào.</td></tr>
-      <tr><td>Vay</td><td>Khế ước, lãi dự chi, trả lãi, trả gốc.</td></tr>
-      <tr><td>Vốn</td><td>Góp vốn, góp vốn bằng hiện vật, phân phối lợi nhuận và các quỹ.</td></tr>
-    </tbody>
-  </table>
-  <h3>Một vòng bán hàng</h3>
-  <ol class="steps">
-    <li>Xác nhận đơn và xuất kho trên Odoo. Phiếu xuất hoàn thành thì giá vốn có căn cứ.</li>
-    <li>Xuất hóa đơn và vào sổ hóa đơn.</li>
-    <li>Thu tiền, vào sổ thanh toán.</li>
-    <li>Đồng bộ VAS.</li>
-    <li>Trên sổ chi tiết, kiểm tra 131, 511, 33311, 632, 156 và 111 hoặc 112. Số thuế đầu ra khớp tiền thuế trên hóa đơn.</li>
-  </ol>
-  <h3>Một vòng mua hàng</h3>
-  <ol class="steps">
-    <li>Nhận hóa đơn nhà cung cấp. Nếu hàng chưa về và đã bật theo dõi 151, bút toán đi qua 151.</li>
-    <li>Xác nhận phiếu nhập khi hàng về. Bút toán chuyển 151 sang 156, hoặc ghi thẳng 156 nếu không theo dõi hàng đi đường.</li>
-    <li>Nếu có chi phí vận chuyển, bảo hiểm, thuế nhập khẩu: ghi landed cost trên Odoo, khai thêm <strong>Landed cost — thuế phải nộp</strong> khi khoản đó là thuế phải nộp chứ không phải chi phí cộng vào giá.</li>
-    <li>Đồng bộ, rồi đối chiếu 331, 1331, 156.</li>
-  </ol>
-  <h3>Chi phí trả trước trên hóa đơn mua</h3>
-  <p>Trên hóa đơn mua của Odoo, dòng hàng có ô <strong>Chi phí trả trước</strong> và <strong>Số tháng phân bổ</strong>. Bật khi khoản phải đưa vào 242 rồi phân bổ dần, ví dụ bảo hiểm, thuê nhà trả trước. Sau khi đồng bộ, theo dõi trên <strong>Nghiệp vụ → Tài sản / Phân bổ</strong>.</p>
-</section>
-
-<section id="nghiep-vu-vn">
-  <h2>11. Nghiệp vụ VN trên app Kế toán</h2>
-  <p>Menu <strong>Nghiệp vụ VN</strong> nằm trong Kế toán Odoo, không nằm trong Connecta VAS. Mỗi mục là một danh sách phiếu thu hoặc phiếu chi đã gắn nhãn nghiệp vụ. Tạo phiếu, chọn đối tác, số tiền, nhật ký tiền, rồi vào sổ. Sau đó đồng bộ sang VAS.</p>
-  <table>
-    <thead><tr><th>Phiếu</th><th>Nội dung</th></tr></thead>
-    <tbody>
-      <tr><td>Chuyển quỹ nội bộ</td><td>Tiền mặt sang ngân hàng hoặc ngược lại. Không phát sinh doanh thu, chi phí.</td></tr>
-      <tr><td>Ký quỹ mang đi</td><td>Đặt cọc, ký quỹ chi ra.</td></tr>
-      <tr><td>Nhận ký quỹ, ký cược</td><td>Nhận đặt cọc của khách hoặc đối tác.</td></tr>
-      <tr><td>Tạm ứng nhân viên</td><td>Chi tạm ứng, theo dõi trên 141.</td></tr>
-      <tr><td>Hoàn tạm ứng</td><td>Nhân viên nộp lại tiền thừa.</td></tr>
-      <tr><td>Trả nợ người lao động</td><td>Chi trả các khoản phải trả người lao động.</td></tr>
-      <tr><td>Nộp GTGT hàng nhập khẩu</td><td>Nộp thuế GTGT hàng nhập đã kê khai.</td></tr>
-      <tr><td>Trả lãi vay</td><td>Chi tiền lãi. Khác với bút toán dự chi lãi cuối kỳ.</td></tr>
-      <tr><td>Trả gốc vay</td><td>Nợ 341 / Có 111 hoặc 112.</td></tr>
-    </tbody>
-  </table>
-  <p>Chi phí nhân viên trên phân hệ Chi phí có thêm thông tin tạm ứng VAS. Quyết toán tạm ứng gắn phiếu chi phí với khoản đã ứng, tránh ghi hai lần.</p>
-</section>
-
-<section id="so">
-  <h2>12. Sổ chi tiết và bảng cân đối số phát sinh</h2>
-  <h3>Sổ chi tiết tài khoản</h3>
-  <p><strong>Sổ &amp; Báo cáo → Sổ chi tiết tài khoản</strong>. Chọn tài khoản, từ ngày, đến ngày. Có thể ẩn bút toán đã đảo. Dòng đầu là số dư đầu, giữa là phát sinh, cuối là số dư cuối. Bấm một dòng để mở bút toán.</p>
-  <p>In PDF hoặc xuất Excel từ màn sổ khi cần lưu hồ sơ. Sổ chi tiết là chỗ đối chiếu khi một chỉ tiêu báo cáo nhìn lạ: mở đúng tài khoản, đúng kỳ, cộng lại.</p>
-  <h3>F01</h3>
-  <p><strong>Sổ &amp; Báo cáo → Bảng cân đối số phát sinh (F01)</strong>. Chọn kỳ. Bốn cột số dư đầu, phát sinh nợ, phát sinh có, số dư cuối phải cân: tổng nợ bằng tổng có ở cả số dư và phát sinh. F01 lệch thì chưa lập BCTC.</p>
-  <p>Nguyên nhân lệch hay gặp: bút toán nháp chưa ghi, đồng bộ thiếu một vế, số dư đầu kỳ chưa xác nhận, hoặc kỳ bị trộn chứng từ của công ty khác. Kiểm tra thanh công ty trước khi tìm lệch trong sổ.</p>
-</section>
-
-<section id="ket-chuyen">
-  <h2>13. Kết chuyển cuối kỳ</h2>
-  <p>Kết chuyển đưa doanh thu và chi phí sang tài khoản xác định kết quả, theo quy tắc Thông tư 133. Làm sau khi F01 đã cân và các bút toán khấu hao, phân bổ, giá thành, lãi vay của kỳ đã ghi sổ.</p>
-  <ol class="steps">
-    <li>Vào <strong>Nghiệp vụ → Kết chuyển</strong>, tạo phiếu.</li>
-    <li>Chọn <strong>Kết chuyển đến ngày</strong>, thường là ngày cuối tháng. Cuối năm thì bật thêm cờ kết chuyển năm.</li>
-    <li>Điền diễn giải, ngày hạch toán, ngày chứng từ.</li>
-    <li>Bấm <strong>Lấy dữ liệu</strong>. Các dòng hiện theo quy tắc kết chuyển: tài khoản nguồn, tài khoản đích, số tiền.</li>
-    <li>Đọc cảnh báo trên phiếu. Sửa sổ nếu một tài khoản doanh thu hoặc chi phí chưa có quy tắc.</li>
-    <li>Bấm <strong>Ghi sổ</strong>. Bút toán nằm trên sổ KC.</li>
-  </ol>
-  <p>Phiếu đã ghi muốn hủy: bấm <strong>Đảo</strong>. Thao tác đảo cả chứng từ trong lô và hủy phiếu. Phiếu đang sẵn sàng nhưng chưa ghi thì dùng <strong>Hủy (về nháp)</strong>.</p>
-  <p>Sau kết chuyển, mở lại F01. Các tài khoản loại 5, 6, 7, 8 trong kỳ phải hết số dư, trừ tài khoản doanh nghiệp chủ đích để lại. Lợi nhuận trong kỳ nằm ở tài khoản xác định kết quả, chờ phân phối nếu là cuối năm.</p>
-</section>
-
-<section id="thue">
-  <h2>14. Thuế GTGT</h2>
-  <h3>Chuẩn bị</h3>
-  <ol class="steps">
-    <li><strong>Cấu hình → Đăng ký tờ khai sử dụng</strong>: kỳ kê khai tháng hoặc quý, mẫu đang dùng.</li>
-    <li><strong>Cấu hình → Phương pháp tính thuế GTGT</strong>: khấu trừ hoặc trực tiếp trên doanh thu. Doanh nghiệp nhỏ theo Thông tư 133 vẫn phải khớp với đăng ký thuế thật.</li>
-    <li>Nếu có hàng hóa thuộc diện giảm thuế: kiểm tra <strong>Danh mục không được giảm (NQ 204)</strong> và cờ trên sản phẩm.</li>
-    <li>Nếu có bán hàng không chịu thuế: bật ô tương ứng ở Thiết lập, rồi phân loại từng dòng thuế đầu vào.</li>
-  </ol>
-  <h3>Phân loại thuế đầu vào</h3>
-  <p>Trong tờ khai, tab <strong>Phân loại thuế đầu vào</strong>, hoặc danh sách điều kiện khấu trừ. Mỗi dòng thuế có kết quả <strong>ĐẠT</strong>, <strong>KHÔNG ĐẠT</strong> hoặc <strong>CHỜ ĐẾN HẠN</strong>. Dòng chưa đủ điều kiện khấu trừ không đưa vào chỉ tiêu được khấu trừ của kỳ.</p>
-  <p>Điều kiện nằm ở <strong>Danh mục → Điều kiện khấu trừ</strong>: ngưỡng tiền, căn cứ so sánh, ngày hiệu lực. Sửa mục đích hàng loạt bằng hành động <strong>Sửa mục đích hàng loạt</strong> trên danh sách dòng thuế.</p>
-  <h3>Lập tờ khai 01/GTGT</h3>
-  <p>Menu <strong>Nghiệp vụ → Thuế → Tờ khai 01/GTGT</strong>.</p>
-  <ol class="steps">
-    <li>Tạo tờ khai, chọn kỳ từ ngày đến ngày đúng kỳ kê khai.</li>
-    <li>Bấm <strong>Lập lại số</strong>. Chỉ tiêu trên mặt tờ khai được tính từ sổ VAS.</li>
-    <li>Mở tab <strong>Bảng kê bán ra</strong> và <strong>Bảng kê mua vào</strong>. Đối chiếu từng hóa đơn với chứng từ gốc: ký hiệu, số, ngày, tên người mua hoặc người bán, doanh thu chưa thuế, tiền thuế.</li>
-    <li>Tab <strong>Phụ lục giảm thuế NQ 204</strong> khi kỳ có hàng được giảm.</li>
-    <li>Khi số đã khớp, bấm <strong>Đánh dấu đã lập</strong>.</li>
-    <li>Sau khi nộp cho cơ quan thuế, bấm <strong>Đã nộp</strong>. Khi có chấp nhận, bấm <strong>CQT chấp nhận</strong>.</li>
-  </ol>
-  <p>Tờ khai đã nộp muốn điều chỉnh: bấm <strong>Khai bổ sung</strong>. Tờ bổ sung có tab giải trình 01-1/KHBS. Dùng <strong>Lập giải trình</strong> để dựng phần giải trình, và <strong>Đẩy [37]/[38] kỳ phát hiện</strong> khi số điều chỉnh phải đưa vào kỳ phát hiện ra sai sót.</p>
-  <p>Muốn sửa tờ khai đã lập nhưng chưa nộp: <strong>Về nháp</strong>, sửa sổ nếu cần, rồi <strong>Lập lại số</strong>.</p>
-  <h3>GTGT hàng nhập khẩu và các việc kèm</h3>
-  <ul>
-    <li><strong>GTGT hàng nhập khẩu</strong>: theo dõi thuế GTGT nhập khẩu tách khỏi hóa đơn nội địa, để bảng kê mua vào không gộp nhầm.</li>
-    <li><strong>Điều chỉnh trả chậm GTGT</strong>: các khoản thuế đầu vào chưa đến hạn khấu trừ.</li>
-    <li><strong>Rà soát đổi mục đích GTGT</strong>: hàng đã khấu trừ rồi chuyển sang dùng cho hoạt động không chịu thuế, hoặc ngược lại.</li>
-    <li><strong>Tổng hợp GTGT năm</strong>: đối chiếu cả năm trước khi khóa sổ.</li>
-  </ul>
-</section>
-
-<section id="gia-thanh">
-  <h2>15. Giá thành</h2>
-  <p>Dùng khi doanh nghiệp sản xuất hoặc gia công và cần tập hợp chi phí theo đối tượng, phân bổ chi phí chung, xác định dở dang và giá thành phẩm.</p>
-  <ol class="steps">
-    <li><strong>Nghiệp vụ → Sản xuất &amp; Giá thành</strong>. Khai <strong>Khoản mục chi phí</strong>: nguyên vật liệu, nhân công, sản xuất chung. Hệ thống có sẵn khoản mục chuẩn theo công ty.</li>
-    <li>Khai <strong>Đối tượng tập hợp chi phí</strong>: đơn hàng, công trình, phân xưởng hoặc thành phẩm, tùy cách doanh nghiệp tập hợp.</li>
-    <li><strong>Cấu hình kho giá thành</strong> nếu kho thành phẩm và kho sản xuất cần tách tài khoản.</li>
-    <li>Khai <strong>Cấu hình phân bổ</strong>: chi phí chung phân bổ theo tiêu thức nào, hệ số từng đối tượng. Có thể nhập hệ số từ file.</li>
-    <li>Nhập <strong>Dở dang đầu kỳ</strong> một lần khi đưa sổ cũ vào.</li>
-    <li>Tạo <strong>Kỳ tính giá thành</strong> trùng kỳ kế toán. Chạy lượt phân bổ. Kiểm tra bảng kết quả trên <strong>Kết quả kỳ tính giá thành</strong>.</li>
-    <li>Nhập <strong>Dở dang cuối kỳ</strong> trước khi chốt giá thành phẩm.</li>
-    <li>Khi có người duyệt giá thành: chuyển kỳ sang chờ duyệt, người có quyền duyệt mới cho ghi sổ.</li>
-  </ol>
-  <p><strong>Phiếu xử lý vượt định mức</strong> dùng khi doanh nghiệp so sánh định mức và thực tế. Có thể gợi ý từ BOM nếu có phân hệ sản xuất. Xác nhận số chênh lệch, ghi sổ, và tạo phiếu theo dõi nếu khoản phải xử lý tiếp. Tài khoản hạch toán phần vượt lấy từ <strong>TK xử lý vượt định mức</strong>.</p>
-  <p><strong>Dự phòng giảm giá hàng tồn kho</strong> lập cuối kỳ khi giá trị thuần có thể thực hiện thấp hơn giá gốc. Ghi sổ dự phòng trước khi kết chuyển chi phí.</p>
-</section>
-
-<section id="tai-san">
-  <h2>16. Tài sản, vay, vốn, công nợ</h2>
-  <h3>Tài sản và phân bổ</h3>
-  <p><strong>Nghiệp vụ → Tài sản / Phân bổ</strong>. Mỗi thẻ có nguyên giá, thời gian, ngày bắt đầu, tài khoản nguyên giá, tài khoản hao mòn và tài khoản chi phí. Xác nhận thẻ khi thông tin đủ. Cuối kỳ, trên <strong>Kỳ kế toán</strong>, chạy hành động <strong>Sinh khấu hao &amp; phân bổ kỳ</strong>. Bút toán vào sổ KC hoặc sổ được khai trên thẻ.</p>
-  <p>Công cụ dụng cụ phân bổ một lần hoặc nhiều kỳ khai trên cùng loại thẻ, chọn cách phân bổ tương ứng. Không vừa khấu hao trên phân hệ tài sản của Odoo vừa chạy thẻ VAS cho cùng một tài sản.</p>
-  <h3>Vay</h3>
-  <p><strong>Nghiệp vụ → Khoản vay</strong>. Nhập gốc, lãi suất, ngày, cách tính ngày. Trả gốc và trả lãi bằng tiền thì dùng phiếu trong <strong>Nghiệp vụ VN</strong>. Lãi dự chi cuối kỳ: mở kỳ kế toán, chạy <strong>Sinh lãi vay kỳ</strong>. Đối chiếu 341 và chi phí lãi trên sổ chi tiết trước khi kết chuyển.</p>
-  <h3>Vốn</h3>
-  <p><strong>Góp vốn bằng hiện vật</strong> ghi nhận tài sản đưa vào và vốn góp, có biên bản định giá. <strong>Phân phối lợi nhuận / quỹ</strong> làm sau khi kết chuyển năm và đã xác định lợi nhuận: trích quỹ, chia lợi nhuận. Ghi sổ phiếu khi hội đồng đã quyết định số tiền.</p>
-  <h3>Công nợ</h3>
-  <p><strong>Tuổi nợ phải thu (131)</strong> và <strong>Tuổi nợ phải trả (331)</strong> nhóm số dư theo hạn. Dùng để đòi nợ và cân đối thanh toán, không thay sổ chi tiết.</p>
-  <p><strong>Bù trừ công nợ</strong> khi cùng một đối tác vừa là khách vừa là nhà cung cấp. Lập phiếu bù trừ, ghi sổ, rồi đối chiếu lại 131 và 331 của đối tác đó. Số còn lại mới là số phải thu hoặc phải trả thật.</p>
-</section>
-
-<section id="bctc">
-  <h2>17. Báo cáo tài chính</h2>
-  <p>Lập khi kỳ đã kết chuyển và F01 cân. Mỗi báo cáo có ba cửa trên menu <strong>Sổ &amp; Báo cáo</strong>: màn xem, lập bản mới, và danh sách bản đã lập.</p>
-  <table>
-    <thead><tr><th>Báo cáo</th><th>Menu xem</th><th>Ý nghĩa với kế toán</th></tr></thead>
-    <tbody>
-      <tr><td>B01a</td><td>Bảng cân đối kế toán (B01a)</td><td>Tài sản bằng nguồn vốn. Số cuối kỳ khớp sổ các tài khoản loại 1, 2, 3, 4 sau kết chuyển.</td></tr>
-      <tr><td>B02</td><td>Báo cáo KQKD (B02)</td><td>Doanh thu, giá vốn, chi phí, lợi nhuận trong kỳ. Khớp các tài khoản loại 5, 6, 7, 8 trước khi kết chuyển, và khớp kết quả sau kết chuyển.</td></tr>
-      <tr><td>B03</td><td>Báo cáo LCTT (B03)</td><td>Tiền vào, tiền ra theo hoạt động. Số tiền đầu kỳ và cuối kỳ khớp 111 và 112 trên B01a.</td></tr>
-      <tr><td>B09</td><td>Bản thuyết minh (B09)</td><td>Thuyết minh số liệu và chính sách. Một phần lấy từ sổ, một phần do kế toán điền.</td></tr>
-    </tbody>
-  </table>
-  <ol class="steps">
-    <li>Vào <strong>Lập B01a mới</strong> (tương tự với B02, B03, B09). Chọn kỳ, bấm <strong>Lập báo cáo</strong>.</li>
-    <li>Mở bản vừa lập bằng <strong>Xem báo cáo</strong>. Đọc từng chỉ tiêu. Chỉ tiêu nào lệch thì nhảy sang sổ chi tiết của tài khoản tương ứng, đừng sửa số trên mặt báo cáo.</li>
-    <li>Với B09, vào <strong>Nội dung người điền B09</strong> để ghi chính sách kế toán, thuyết minh khoản mục và các thông tin không lấy được từ sổ.</li>
-    <li>Khi bộ bốn báo cáo khớp nhau, bấm <strong>Đánh dấu đã nộp</strong> trên bản đã chốt.</li>
-    <li>Cần làm lại vì sửa sổ: <strong>Lập lại</strong>. Bản cũ vẫn còn để đối chiếu.</li>
-  </ol>
-  <p>Chỉ tiêu báo cáo nằm ở <strong>Danh mục → Chỉ tiêu báo cáo tài chính</strong>. Sửa công thức chỉ khi doanh nghiệp thêm tài khoản chi tiết và đã hiểu chỉ tiêu đó cộng những tài khoản nào. Sai công thức làm báo cáo lệch dù sổ vẫn đúng.</p>
-  <div class="note">
-    <strong>Khớp chéo tối thiểu</strong>
-    Tiền trên B01a bằng tiền cuối kỳ trên B03. Lợi nhuận sau thuế trên B02 đi vào lợi nhuận chưa phân phối trên B01a. Thuế GTGT còn phải nộp hoặc còn được khấu trừ trên B01a khớp tờ khai kỳ cuối cùng của niên độ.
+<section class="oe_container vas-section" id="quyen">
+  <div class="vas-wrap">
+    <h2>3. Ai được vào</h2>
+    <p>Vào <strong>Cài đặt → Người dùng</strong>, mở user, phần quyền <strong>Kế toán VAS</strong>.</p>
+    <table>
+      <thead><tr><th>Nhóm</th><th>Được làm</th></tr></thead>
+      <tbody>
+        <tr><td>Kế toán VAS</td><td>Xem danh mục, ghi bút toán, đồng bộ, lập sổ và tờ khai. Kèm quyền kế toán viên của Odoo.</td></tr>
+        <tr><td>Quản trị Kế toán VAS</td><td>Sửa chế độ, quy tắc, khóa cấu hình, duyệt phần quản trị. Tài khoản quản trị hệ thống được gán nhóm này khi cài module.</td></tr>
+        <tr><td>Người duyệt giá thành</td><td>Duyệt kỳ tính giá thành khi doanh nghiệp bật quy trình duyệt.</td></tr>
+      </tbody>
+    </table>
+    <p>Dữ liệu tách theo công ty. User phải được phép vào đúng công ty trên thanh công ty góc phải. Đổi công ty là đổi toàn bộ sổ đang xem.</p>
   </div>
 </section>
 
-<section id="mau">
-  <h2>18. Dữ liệu mẫu để nhìn cho rõ</h2>
-  <p>Database cài module từ Ứng dụng không tự có bút toán. Danh mục Thông tư 133 vẫn được nạp. Muốn thấy sổ và báo cáo có số, dùng dữ liệu mẫu.</p>
-  <ol class="steps">
-    <li>Nâng cấp module để có nút mới, rồi tải lại trình duyệt.</li>
-    <li>Vào <strong>Connecta VAS → Cấu hình → Thiết lập</strong>.</li>
-    <li>Bấm <strong>Nạp dữ liệu mẫu</strong>.</li>
-    <li>Phần mềm tạo hai công ty và chuyển sang công ty <strong>W11-Thử BCTC</strong>. Nếu thanh công ty chưa hiện tên này, bật công ty đó trong bộ chọn công ty.</li>
-  </ol>
-  <table>
-    <thead><tr><th>Công ty</th><th>Dùng để xem</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>W11-Thử BCTC</td>
-        <td>Sổ năm 2026, Tổng quan, sổ chi tiết, F01 và B01a, B02, B03, B09. Có tiền mặt và tiền gửi đầu kỳ, doanh thu, chi phí, lãi vay, thuế và các bút toán thuyết minh.</td>
-      </tr>
-      <tr>
-        <td>W10-Thử Kết Chuyển</td>
-        <td>Bút toán tháng 6 và tháng 12: doanh thu, giá vốn, chi phí bán hàng, chi phí quản lý, thuế GTGT. Dùng để bấm kết chuyển thử.</td>
-      </tr>
-    </tbody>
-  </table>
-  <p>Trên W11, mở Tổng quan và chọn kỳ trong năm 2026. Rồi mở F01 cùng kỳ, sau đó mở B02. Ba màn phải kể cùng một câu chuyện doanh thu và chi phí. Trên W10, tạo phiếu kết chuyển đến ngày 30/06/2026, bấm Lấy dữ liệu, đọc dòng, rồi ghi sổ nếu muốn thấy sổ KC.</p>
-  <p>Nút nạp mẫu chạy lại không nhân đôi bút toán đã có. Nó không ghi vào công ty đang hạch toán thật. Muốn quay về công ty thật, đổi công ty trên thanh công ty.</p>
-</section>
-
-<section id="thu-tu">
-  <h2>19. Thứ tự cuối tháng và cuối năm</h2>
-  <ol class="steps">
-    <li>Khóa nhập liệu bên bán hàng, mua hàng, kho cho những ngày trong kỳ.</li>
-    <li>Đối chiếu hóa đơn Odoo, phiếu kho, sao kê ngân hàng, sổ quỹ.</li>
-    <li>Đồng bộ VAS. Xử lý hết bút toán nháp.</li>
-    <li>Phân loại thuế đầu vào nếu có hoạt động không chịu thuế.</li>
-    <li>Chạy khấu hao, phân bổ chi phí trả trước, lãi vay, phân bổ giá thành, dự phòng tồn kho, xử lý vượt định mức nếu có.</li>
-    <li>In sổ chi tiết các tài khoản tiền, công nợ, thuế, doanh thu, chi phí. Lập F01 và cân.</li>
-    <li>Kết chuyển đến ngày cuối kỳ. Lập lại F01. Tài khoản doanh thu và chi phí hết số dư.</li>
-    <li>Lập tờ khai 01/GTGT, bảng kê, đối chiếu, đánh dấu đã lập rồi nộp.</li>
-    <li>Lập B01a, B02, B03. Điền phần chữ của B09. Khớp chéo tiền, lợi nhuận và thuế.</li>
-    <li>Đánh dấu báo cáo đã nộp. Khóa kỳ kế toán.</li>
-  </ol>
-  <p>Cuối năm, thêm: kết chuyển năm, phân phối lợi nhuận và quỹ, tổng hợp GTGT cả năm, đối chiếu số dư sang số dư đầu năm sau. Số dư đầu năm sau chính là số cuối năm trên B01a, không nhập lại tay nếu sổ đã khóa đúng.</p>
-</section>
-
-<section id="loi">
-  <h2>20. Khi màn hình trống hoặc số không ra</h2>
-  <table>
-    <thead><tr><th>Hiện tượng</th><th>Việc làm</th></tr></thead>
-    <tbody>
-      <tr><td>Vào Connecta VAS bị lỗi không tìm thấy hành động</td><td>Khởi động lại Odoo sau khi nâng cấp module, rồi tải lại trang bằng Ctrl+Shift+R. Trình duyệt đang giữ file JavaScript cũ.</td></tr>
-      <tr><td>Menu có, danh sách bút toán trống</td><td>Đang đứng nhầm công ty, hoặc chưa đồng bộ, hoặc ngày bắt đầu ghi sổ nằm sau mọi chứng từ.</td></tr>
-      <tr><td>Đồng bộ xong vẫn thiếu hóa đơn</td><td>Hóa đơn chưa vào sổ, ngày hóa đơn trước mốc ghi sổ, hoặc nhóm sản phẩm chưa có ánh xạ nên quy tắc không tạo được dòng.</td></tr>
-      <tr><td>F01 không cân</td><td>Còn bút toán nháp, số dư đầu kỳ chưa xác nhận, hoặc một bút toán bị đảo một vế. Lọc sổ nhật ký chung và sổ kết chuyển trong kỳ.</td></tr>
-      <tr><td>Báo cáo ra số 0</td><td>Chưa kết chuyển, chọn sai kỳ, hoặc đang xem bản snapshot của công ty khác.</td></tr>
-      <tr><td>Không khóa được kỳ</td><td>Còn cờ tài khoản mặc định ở quỹ POS hoặc tài khoản hủy hàng. Vào Thiết lập, chọn tài khoản thật.</td></tr>
-      <tr><td>Icon menu bị ô trống</td><td>Ảnh hưởng hiển thị. Số liệu và nút bấm vẫn dùng được.</td></tr>
-    </tbody>
-  </table>
-  <div class="warn">
-    <strong>Số trên báo cáo là số của sổ VAS</strong>
-    Hướng dẫn này mô tả cách vận hành đúng trình tự. Trước khi nộp cơ quan thuế hoặc phát hành báo cáo chính thức, kế toán phụ trách vẫn phải đối chiếu sổ chi tiết, tờ khai và bốn báo cáo với chứng từ gốc của doanh nghiệp.
+<section class="oe_container vas-section" id="bat-dau">
+  <div class="vas-wrap">
+    <h2>4. Bắt đầu lần đầu</h2>
+    <ol class="vas-steps">
+      <li>Cài module <strong>Connecta VAS</strong> từ danh sách Ứng dụng. Cần các module Kế toán, Kho, Bán hàng, Mua hàng, Chi phí.</li>
+      <li>Gán nhóm <strong>Kế toán VAS</strong> cho người làm sổ.</li>
+      <li>Chọn đúng công ty làm việc.</li>
+      <li>Mở <strong>Connecta VAS → Cấu hình → Thiết lập</strong>. Chọn chế độ kế toán và khai ngày bắt đầu ghi sổ. Lưu.</li>
+      <li>Mở <strong>Cấu hình → Năm tài chính</strong> và <strong>Kỳ kế toán</strong>. Tạo năm, sinh các kỳ tháng. Kỳ đang dùng phải ở trạng thái mở.</li>
+      <li>Mở <strong>Danh mục &amp; Số dư đầu kỳ → Sổ nhật ký</strong>. Mỗi công ty cần đủ sổ BH, MH, THU, NH, KHO, LUONG, TH, KC, MOSO. Nếu danh sách trống, nhờ quản trị chạy tạo sổ cho công ty hoặc nạp dữ liệu mẫu để xem cách sổ được dựng.</li>
+      <li>Nhập số dư đầu kỳ trước ngày bắt đầu ghi sổ, xác nhận khi tổng nợ bằng tổng có.</li>
+      <li>Khai ánh xạ tài khoản cho nhóm hàng hóa, dịch vụ đang bán và đang mua.</li>
+      <li>Bấm <strong>Đồng bộ ngay</strong> cho khoảng ngày đã phát sinh chứng từ.</li>
+      <li>Mở sổ chi tiết và F01. Khi cân, mới lập tờ khai và báo cáo.</li>
+    </ol>
+    <div class="vas-warn">
+      <strong>Làm trên dữ liệu thật</strong>
+      Ngày bắt đầu ghi sổ chỉ khai một lần, trước lần đồng bộ đầu. Đổi mốc sau khi đã có bút toán sẽ làm lệch số đầu kỳ và số phát sinh. <a href="#mau">Dữ liệu mẫu</a> dùng để học, không trộn vào công ty đang hạch toán thật.
+    </div>
   </div>
 </section>
 
-<footer>
-  <p>Connecta VAS · Thông tư 133/2016/TT-BTC · tài liệu dùng cho Odoo 20. Mở file này bằng trình duyệt. In từ trình duyệt nếu cần bản giấy cho bộ phận kế toán.</p>
-</footer>
-</main>
+<section class="oe_container vas-section" id="menu">
+  <div class="vas-wrap">
+    <h2>5. Bản đồ menu</h2>
+    <p>App nằm ở menu gốc <strong>Connecta VAS</strong>.</p>
+    <table>
+      <thead><tr><th>Menu</th><th>Dùng khi</th></tr></thead>
+      <tbody>
+        <tr><td>Tổng quan</td><td>Xem nhanh doanh thu, chi phí, tiền, cơ cấu giá thành theo kỳ.</td></tr>
+        <tr><td>Nghiệp vụ</td><td>Lối vào theo quy trình: tiền, mua, bán, kho, tổng hợp, giá thành, thuế, vay, vốn. Có thêm danh sách <strong>Bút toán</strong> và <strong>Kết chuyển</strong>.</td></tr>
+        <tr><td>Sổ &amp; Báo cáo</td><td>Sổ chi tiết, F01, B01a, B02, B03, B09 và các bản đã lập.</td></tr>
+        <tr><td>Danh mục &amp; Số dư đầu kỳ</td><td>Tài khoản, sổ nhật ký, số dư đầu kỳ, điều kiện khấu trừ, chỉ tiêu báo cáo.</td></tr>
+        <tr><td>Cấu hình</td><td>Thiết lập công ty, chế độ, năm, kỳ, quy tắc định khoản, quy tắc kết chuyển, ánh xạ, đăng ký tờ khai.</td></tr>
+      </tbody>
+    </table>
+    <p>Trên app Kế toán của Odoo còn menu <strong>Nghiệp vụ VN</strong>: chuyển quỹ, ký quỹ, tạm ứng, trả nợ người lao động, nộp thuế nhập khẩu, trả lãi và trả gốc vay. Phiếu này ghi trên thanh toán Odoo, sau đó đồng bộ sang sổ VAS.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="thiet-lap">
+  <div class="vas-wrap">
+    <h2>6. Thiết lập công ty</h2>
+    <p>Đường dẫn: <strong>Connecta VAS → Cấu hình → Thiết lập</strong>. Các ô dưới đây theo từng công ty.</p>
+    <table>
+      <thead><tr><th>Ô</th><th>Cách chọn</th></tr></thead>
+      <tbody>
+        <tr><td>Chế độ kế toán</td><td>Thông tư 133. Mọi bút toán của công ty đóng dấu chế độ này.</td></tr>
+        <tr><td>Ngày bắt đầu ghi sổ</td><td>Mốc cắt. Chỉ chứng từ có ngày từ mốc này trở đi mới được đồng bộ.</td></tr>
+        <tr><td>Theo dõi hàng đi đường (TK 151)</td><td>Bật khi hóa đơn mua về trước, hàng về sau. Hóa đơn chưa nhập kho: Nợ 151 / Có 331. Khi phiếu nhập hoàn thành: Nợ 156 / Có 151. Tắt thì 156 chỉ ghi lúc nhận hàng.</td></tr>
+        <tr><td>Bóc tách khấu hao trong hàng tồn kho</td><td>Chính sách của doanh nghiệp, phải thuyết minh trên B09. Mặc định tắt. Khi bật, nhập số khấu hao đang nằm trong tồn kho cuối kỳ.</td></tr>
+        <tr><td>Có bán hàng không chịu thuế GTGT</td><td>Tắt: thuế đầu vào coi là dùng cho hoạt động chịu thuế. Bật: phải phân loại mục đích từng dòng thuế và phân bổ phần dùng chung.</td></tr>
+        <tr><td>TK quỹ nộp tiền quầy</td><td>Bên Nợ khi kết ca tiền mặt POS. Để trống thì hệ thống dùng 1111 và gắn cờ mặc định. Cờ này chặn khóa kỳ cho đến khi kế toán chọn tài khoản thật.</td></tr>
+        <tr><td>TK tạm rút/nộp két POS</td><td>Đối ứng phiếu rút hoặc nộp giữa ca. Để trống thì dùng 1388. Không dùng 131.</td></tr>
+        <tr><td>TK đối ứng hủy hàng</td><td>Bên Nợ phiếu hủy. Để trống thì dùng 811 và gắn cờ mặc định, chặn khóa kỳ. Phần mềm không tự chọn 632, 154 hay 138.</td></tr>
+      </tbody>
+    </table>
+    <p>Nút <strong>Đồng bộ ngay</strong> quét hóa đơn, xuất kho bán và thu tiền rồi sinh bút toán VAS theo quy tắc. Nút <strong>Nạp dữ liệu mẫu</strong> tạo hai công ty học, nói ở mục <a href="#mau">Dữ liệu mẫu</a>.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="danh-muc">
+  <div class="vas-wrap">
+    <h2>7. Danh mục và số dư đầu kỳ</h2>
+    <h3>Chế độ, năm, kỳ</h3>
+    <p><strong>Cấu hình → Chế độ kế toán</strong> xem chế độ đã cài. <strong>Năm tài chính</strong> khai từ ngày, đến ngày, trạng thái mở. <strong>Kỳ kế toán</strong> là từng tháng trong năm. Khóa kỳ khi đã kết chuyển, đã đối chiếu sổ và không còn sửa chứng từ trong kỳ.</p>
+    <h3>Tài khoản</h3>
+    <p><strong>Danh mục &amp; Số dư đầu kỳ → Danh mục tài khoản</strong> là hệ thống tài khoản VAS, không phải tài khoản kế toán gốc của Odoo. Tài khoản cha dùng để nhóm. Bút toán ghi vào tài khoản lá, ví dụ 5111 thay vì ghi thẳng vào 511 khi doanh nghiệp theo dõi chi tiết.</p>
+    <h3>Sổ nhật ký</h3>
+    <table>
+      <thead><tr><th>Mã</th><th>Tên</th><th>Việc</th></tr></thead>
+      <tbody>
+        <tr><td>BH</td><td>Sổ nhật ký bán hàng</td><td>Doanh thu, giảm trừ, thuế đầu ra từ bán hàng.</td></tr>
+        <tr><td>MH</td><td>Sổ nhật ký mua hàng</td><td>Mua hàng, thuế đầu vào.</td></tr>
+        <tr><td>THU</td><td>Sổ quỹ tiền mặt 111</td><td>Thu, chi tiền mặt.</td></tr>
+        <tr><td>NH</td><td>Sổ tiền gửi ngân hàng 112</td><td>Thu, chi qua ngân hàng.</td></tr>
+        <tr><td>KHO</td><td>Sổ nhật ký kho</td><td>Nhập, xuất, chuyển kho.</td></tr>
+        <tr><td>LUONG</td><td>Sổ nhật ký lương</td><td>Lương và các khoản theo lương khi có phân hệ lương.</td></tr>
+        <tr><td>TH</td><td>Sổ nhật ký chung</td><td>Bút toán tổng hợp, bút toán tay.</td></tr>
+        <tr><td>KC</td><td>Sổ kết chuyển cuối kỳ</td><td>Bút toán kết chuyển doanh thu, chi phí.</td></tr>
+        <tr><td>MOSO</td><td>Sổ mở sổ</td><td>Số dư đầu kỳ.</td></tr>
+      </tbody>
+    </table>
+    <h3>Số dư đầu kỳ</h3>
+    <ol class="vas-steps">
+      <li>Vào <strong>Danh mục &amp; Số dư đầu kỳ → Số dư đầu kỳ</strong>, tạo bộ số dư. Ngày là ngày mở sổ, trước hoặc bằng ngày bắt đầu ghi sổ.</li>
+      <li>Nhập từng dòng: tài khoản, đối tác nếu là 131 hoặc 331, số dư nợ hoặc số dư có. Có thể bấm <strong>Import Excel/CSV</strong> khi phiếu còn nháp.</li>
+      <li>Xem <strong>Chênh lệch</strong>. Chỉ xác nhận khi chênh lệch bằng 0.</li>
+      <li>Bấm <strong>Xác nhận</strong>. Hệ thống ghi một bút toán mở sổ trên sổ MOSO.</li>
+    </ol>
+    <p>Muốn sửa sau khi đã xác nhận: bấm <strong>Mở lại</strong>. Phần mềm đảo bút toán mở sổ cũ và trả bộ số dư về nháp.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="anh-xa">
+  <div class="vas-wrap">
+    <h2>8. Ánh xạ tài khoản và quy tắc định khoản</h2>
+    <h3>Ánh xạ theo hàng hóa</h3>
+    <p><strong>Cấu hình → Ánh xạ tài khoản → Sản phẩm &amp; nhóm sản phẩm</strong>. Mỗi nhóm hàng khai tài khoản doanh thu, giá vốn, kho, thuế tương ứng trên danh mục VAS. Khi đồng bộ hóa đơn, dòng hàng lấy tài khoản từ ánh xạ này.</p>
+    <p><strong>Rà soát cấu hình</strong> liệt kê nhóm sản phẩm đang có hàng nhưng chưa khai ánh xạ. Bộ lọc mặc định chỉ hiện nhóm còn thiếu. Bỏ lọc để xem cả nhóm đã khai.</p>
+    <h3>Quy tắc định khoản</h3>
+    <p><strong>Cấu hình → Quy tắc định khoản</strong>. Mỗi quy tắc gắn một loại sự kiện, ví dụ hóa đơn bán, phiếu xuất, thanh toán, và một điều kiện. Các dòng quy tắc chỉ tài khoản nợ, tài khoản có và cách lấy số tiền.</p>
+    <p>Thứ tự quy tắc có ý nghĩa: quy tắc đứng trước được xét trước. Tắt quy tắc bằng cách bỏ active, đừng xóa quy tắc chuẩn nếu chưa có quy tắc thay.</p>
+    <h3>Quy tắc kết chuyển</h3>
+    <p><strong>Cấu hình → Quy tắc kết chuyển</strong> đã có bộ Thông tư 133: kết chuyển doanh thu, giá vốn, chi phí vào xác định kết quả. Sửa khi doanh nghiệp thêm tài khoản chi tiết. Phiếu kết chuyển cuối kỳ đọc đúng danh sách này.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="dong-bo">
+  <div class="vas-wrap">
+    <h2>9. Đồng bộ chứng từ từ Odoo sang sổ VAS</h2>
+    <p>Nguồn thường gặp: hóa đơn bán, hóa đơn mua, phiếu xuất kho bán, phiếu nhập kho mua, thanh toán, chi phí, chi phí mua hàng phân bổ, và khi có cài thêm thì cả POS và bảng lương.</p>
+    <ol class="vas-steps">
+      <li>Trên Odoo, chứng từ nguồn phải đã vào sổ. Hóa đơn nháp không đồng bộ.</li>
+      <li>Ngày chứng từ phải từ ngày bắt đầu ghi sổ trở đi, và kỳ VAS của ngày đó đang mở.</li>
+      <li>Vào <strong>Nghiệp vụ → Bút toán</strong>, bấm <strong>Đồng bộ ngay</strong> trên đầu danh sách, hoặc bấm nút cùng tên trong Thiết lập.</li>
+      <li>Mở bút toán mới. Cột <strong>Tham chiếu nguồn</strong> trỏ về hóa đơn hoặc phiếu kho. Diễn giải và số tiền phải khớp chứng từ gốc.</li>
+      <li>Bút toán đồng bộ thường đã ghi sổ. Nếu một dòng còn nháp, mở phiếu và bấm <strong>Ghi sổ</strong> sau khi sửa cho cân.</li>
+    </ol>
+    <p>Hủy hoặc đảo chứng từ gốc thì lần đồng bộ sau tạo bút toán đảo bên VAS. Không sửa tay số tiền trên bút toán đã đồng bộ nếu chứng từ gốc vẫn còn: lần đồng bộ sau sẽ lệch. Sửa chứng từ gốc, rồi đồng bộ lại.</p>
+    <p>Bút toán tay dùng khi việc không có chứng từ Odoo: mở <strong>Bút toán</strong>, tạo mới, chọn sổ TH, ngày, diễn giải, hai dòng nợ và có. Tổng nợ bằng tổng có thì bấm <strong>Ghi sổ</strong>.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="nghiep-vu">
+  <div class="vas-wrap">
+    <h2>10. Làm việc theo menu Nghiệp vụ</h2>
+    <p><strong>Nghiệp vụ → Tất cả nghiệp vụ</strong> là bàn tổng: từng ô là một quy trình, bấm vào để mở đúng màn hình. Các menu con là lối tắt.</p>
+    <table>
+      <thead><tr><th>Menu</th><th>Việc kế toán làm ở đây</th></tr></thead>
+      <tbody>
+        <tr><td>Tiền mặt</td><td>Thu, chi quỹ 111. Đối chiếu với sổ THU và sổ quỹ.</td></tr>
+        <tr><td>Tiền gửi</td><td>Thu, chi 112. Đối chiếu sổ phụ ngân hàng với sổ NH.</td></tr>
+        <tr><td>Mua hàng</td><td>Hóa đơn mua, nhập kho, thuế đầu vào, hàng đi đường 151 nếu đã bật.</td></tr>
+        <tr><td>Bán hàng</td><td>Hóa đơn bán, giá vốn, thuế đầu ra, giảm trừ doanh thu.</td></tr>
+        <tr><td>Kho</td><td>Nhập, xuất, chuyển, hủy hàng. Hủy hàng đi vào tài khoản đã khai ở Thiết lập.</td></tr>
+        <tr><td>Tổng hợp</td><td>Bút toán khác, chi phí trả trước, bù trừ công nợ, và bước sang kết chuyển.</td></tr>
+        <tr><td>Sản xuất &amp; Giá thành</td><td>Khoản mục, đối tượng tập hợp, kỳ tính giá, phân bổ, dở dang.</td></tr>
+        <tr><td>Thuế</td><td>Tờ khai 01/GTGT, bảng kê, phân loại thuế đầu vào.</td></tr>
+        <tr><td>Vay</td><td>Khế ước, lãi dự chi, trả lãi, trả gốc.</td></tr>
+        <tr><td>Vốn</td><td>Góp vốn, góp vốn bằng hiện vật, phân phối lợi nhuận và các quỹ.</td></tr>
+      </tbody>
+    </table>
+    <h3>Một vòng bán hàng</h3>
+    <ol class="vas-steps">
+      <li>Xác nhận đơn và xuất kho trên Odoo. Phiếu xuất hoàn thành thì giá vốn có căn cứ.</li>
+      <li>Xuất hóa đơn và vào sổ hóa đơn.</li>
+      <li>Thu tiền, vào sổ thanh toán.</li>
+      <li>Đồng bộ VAS.</li>
+      <li>Trên sổ chi tiết, kiểm tra 131, 511, 33311, 632, 156 và 111 hoặc 112. Số thuế đầu ra khớp tiền thuế trên hóa đơn.</li>
+    </ol>
+    <h3>Một vòng mua hàng</h3>
+    <ol class="vas-steps">
+      <li>Nhận hóa đơn nhà cung cấp. Nếu hàng chưa về và đã bật theo dõi 151, bút toán đi qua 151.</li>
+      <li>Xác nhận phiếu nhập khi hàng về. Bút toán chuyển 151 sang 156, hoặc ghi thẳng 156 nếu không theo dõi hàng đi đường.</li>
+      <li>Nếu có chi phí vận chuyển, bảo hiểm, thuế nhập khẩu: ghi landed cost trên Odoo, khai thêm <strong>Landed cost — thuế phải nộp</strong> khi khoản đó là thuế phải nộp chứ không phải chi phí cộng vào giá.</li>
+      <li>Đồng bộ, rồi đối chiếu 331, 1331, 156.</li>
+    </ol>
+    <h3>Chi phí trả trước trên hóa đơn mua</h3>
+    <p>Trên hóa đơn mua của Odoo, dòng hàng có ô <strong>Chi phí trả trước</strong> và <strong>Số tháng phân bổ</strong>. Bật khi khoản phải đưa vào 242 rồi phân bổ dần, ví dụ bảo hiểm, thuê nhà trả trước. Sau khi đồng bộ, theo dõi trên <strong>Nghiệp vụ → Tài sản / Phân bổ</strong>.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="nghiep-vu-vn">
+  <div class="vas-wrap">
+    <h2>11. Nghiệp vụ VN trên app Kế toán</h2>
+    <p>Menu <strong>Nghiệp vụ VN</strong> nằm trong Kế toán Odoo, không nằm trong Connecta VAS. Mỗi mục là một danh sách phiếu thu hoặc phiếu chi đã gắn nhãn nghiệp vụ. Tạo phiếu, chọn đối tác, số tiền, nhật ký tiền, rồi vào sổ. Sau đó đồng bộ sang VAS.</p>
+    <table>
+      <thead><tr><th>Phiếu</th><th>Nội dung</th></tr></thead>
+      <tbody>
+        <tr><td>Chuyển quỹ nội bộ</td><td>Tiền mặt sang ngân hàng hoặc ngược lại. Không phát sinh doanh thu, chi phí.</td></tr>
+        <tr><td>Ký quỹ mang đi</td><td>Đặt cọc, ký quỹ chi ra.</td></tr>
+        <tr><td>Nhận ký quỹ, ký cược</td><td>Nhận đặt cọc của khách hoặc đối tác.</td></tr>
+        <tr><td>Tạm ứng nhân viên</td><td>Chi tạm ứng, theo dõi trên 141.</td></tr>
+        <tr><td>Hoàn tạm ứng</td><td>Nhân viên nộp lại tiền thừa.</td></tr>
+        <tr><td>Trả nợ người lao động</td><td>Chi trả các khoản phải trả người lao động.</td></tr>
+        <tr><td>Nộp GTGT hàng nhập khẩu</td><td>Nộp thuế GTGT hàng nhập đã kê khai.</td></tr>
+        <tr><td>Trả lãi vay</td><td>Chi tiền lãi. Khác với bút toán dự chi lãi cuối kỳ.</td></tr>
+        <tr><td>Trả gốc vay</td><td>Nợ 341 / Có 111 hoặc 112.</td></tr>
+      </tbody>
+    </table>
+    <p>Chi phí nhân viên trên phân hệ Chi phí có thêm thông tin tạm ứng VAS. Quyết toán tạm ứng gắn phiếu chi phí với khoản đã ứng, tránh ghi hai lần.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="so">
+  <div class="vas-wrap">
+    <h2>12. Sổ chi tiết và bảng cân đối số phát sinh</h2>
+    <h3>Sổ chi tiết tài khoản</h3>
+    <p><strong>Sổ &amp; Báo cáo → Sổ chi tiết tài khoản</strong>. Chọn tài khoản, từ ngày, đến ngày. Có thể ẩn bút toán đã đảo. Dòng đầu là số dư đầu, giữa là phát sinh, cuối là số dư cuối. Bấm một dòng để mở bút toán.</p>
+    <p>In PDF hoặc xuất Excel từ màn sổ khi cần lưu hồ sơ. Sổ chi tiết là chỗ đối chiếu khi một chỉ tiêu báo cáo nhìn lạ: mở đúng tài khoản, đúng kỳ, cộng lại.</p>
+    <h3>F01</h3>
+    <p><strong>Sổ &amp; Báo cáo → Bảng cân đối số phát sinh (F01)</strong>. Chọn kỳ. Bốn cột số dư đầu, phát sinh nợ, phát sinh có, số dư cuối phải cân: tổng nợ bằng tổng có ở cả số dư và phát sinh. F01 lệch thì chưa lập BCTC.</p>
+    <p>Nguyên nhân lệch hay gặp: bút toán nháp chưa ghi, đồng bộ thiếu một vế, số dư đầu kỳ chưa xác nhận, hoặc kỳ bị trộn chứng từ của công ty khác. Kiểm tra thanh công ty trước khi tìm lệch trong sổ.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="ket-chuyen">
+  <div class="vas-wrap">
+    <h2>13. Kết chuyển cuối kỳ</h2>
+    <p>Kết chuyển đưa doanh thu và chi phí sang tài khoản xác định kết quả, theo quy tắc Thông tư 133. Làm sau khi F01 đã cân và các bút toán khấu hao, phân bổ, giá thành, lãi vay của kỳ đã ghi sổ.</p>
+    <ol class="vas-steps">
+      <li>Vào <strong>Nghiệp vụ → Kết chuyển</strong>, tạo phiếu.</li>
+      <li>Chọn <strong>Kết chuyển đến ngày</strong>, thường là ngày cuối tháng. Cuối năm thì bật thêm cờ kết chuyển năm.</li>
+      <li>Điền diễn giải, ngày hạch toán, ngày chứng từ.</li>
+      <li>Bấm <strong>Lấy dữ liệu</strong>. Các dòng hiện theo quy tắc kết chuyển: tài khoản nguồn, tài khoản đích, số tiền.</li>
+      <li>Đọc cảnh báo trên phiếu. Sửa sổ nếu một tài khoản doanh thu hoặc chi phí chưa có quy tắc.</li>
+      <li>Bấm <strong>Ghi sổ</strong>. Bút toán nằm trên sổ KC.</li>
+    </ol>
+    <p>Phiếu đã ghi muốn hủy: bấm <strong>Đảo</strong>. Thao tác đảo cả chứng từ trong lô và hủy phiếu. Phiếu đang sẵn sàng nhưng chưa ghi thì dùng <strong>Hủy (về nháp)</strong>.</p>
+    <p>Sau kết chuyển, mở lại F01. Các tài khoản loại 5, 6, 7, 8 trong kỳ phải hết số dư, trừ tài khoản doanh nghiệp chủ đích để lại. Lợi nhuận trong kỳ nằm ở tài khoản xác định kết quả, chờ phân phối nếu là cuối năm.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="thue">
+  <div class="vas-wrap">
+    <h2>14. Thuế GTGT</h2>
+    <h3>Chuẩn bị</h3>
+    <ol class="vas-steps">
+      <li><strong>Cấu hình → Đăng ký tờ khai sử dụng</strong>: kỳ kê khai tháng hoặc quý, mẫu đang dùng.</li>
+      <li><strong>Cấu hình → Phương pháp tính thuế GTGT</strong>: khấu trừ hoặc trực tiếp trên doanh thu. Doanh nghiệp nhỏ theo Thông tư 133 vẫn phải khớp với đăng ký thuế thật.</li>
+      <li>Nếu có hàng hóa thuộc diện giảm thuế: kiểm tra <strong>Danh mục không được giảm (NQ 204)</strong> và cờ trên sản phẩm.</li>
+      <li>Nếu có bán hàng không chịu thuế: bật ô tương ứng ở Thiết lập, rồi phân loại từng dòng thuế đầu vào.</li>
+    </ol>
+    <h3>Phân loại thuế đầu vào</h3>
+    <p>Trong tờ khai, tab <strong>Phân loại thuế đầu vào</strong>, hoặc danh sách điều kiện khấu trừ. Mỗi dòng thuế có kết quả <strong>ĐẠT</strong>, <strong>KHÔNG ĐẠT</strong> hoặc <strong>CHỜ ĐẾN HẠN</strong>. Dòng chưa đủ điều kiện khấu trừ không đưa vào chỉ tiêu được khấu trừ của kỳ.</p>
+    <p>Điều kiện nằm ở <strong>Danh mục → Điều kiện khấu trừ</strong>: ngưỡng tiền, căn cứ so sánh, ngày hiệu lực. Sửa mục đích hàng loạt bằng hành động <strong>Sửa mục đích hàng loạt</strong> trên danh sách dòng thuế.</p>
+    <h3>Lập tờ khai 01/GTGT</h3>
+    <p>Menu <strong>Nghiệp vụ → Thuế → Tờ khai 01/GTGT</strong>.</p>
+    <ol class="vas-steps">
+      <li>Tạo tờ khai, chọn kỳ từ ngày đến ngày đúng kỳ kê khai.</li>
+      <li>Bấm <strong>Lập lại số</strong>. Chỉ tiêu trên mặt tờ khai được tính từ sổ VAS.</li>
+      <li>Mở tab <strong>Bảng kê bán ra</strong> và <strong>Bảng kê mua vào</strong>. Đối chiếu từng hóa đơn với chứng từ gốc: ký hiệu, số, ngày, tên người mua hoặc người bán, doanh thu chưa thuế, tiền thuế.</li>
+      <li>Tab <strong>Phụ lục giảm thuế NQ 204</strong> khi kỳ có hàng được giảm.</li>
+      <li>Khi số đã khớp, bấm <strong>Đánh dấu đã lập</strong>.</li>
+      <li>Sau khi nộp cho cơ quan thuế, bấm <strong>Đã nộp</strong>. Khi có chấp nhận, bấm <strong>CQT chấp nhận</strong>.</li>
+    </ol>
+    <p>Tờ khai đã nộp muốn điều chỉnh: bấm <strong>Khai bổ sung</strong>. Tờ bổ sung có tab giải trình 01-1/KHBS. Dùng <strong>Lập giải trình</strong> để dựng phần giải trình, và <strong>Đẩy [37]/[38] kỳ phát hiện</strong> khi số điều chỉnh phải đưa vào kỳ phát hiện ra sai sót.</p>
+    <p>Muốn sửa tờ khai đã lập nhưng chưa nộp: <strong>Về nháp</strong>, sửa sổ nếu cần, rồi <strong>Lập lại số</strong>.</p>
+    <h3>GTGT hàng nhập khẩu và các việc kèm</h3>
+    <ul>
+      <li><strong>GTGT hàng nhập khẩu</strong>: theo dõi thuế GTGT nhập khẩu tách khỏi hóa đơn nội địa, để bảng kê mua vào không gộp nhầm.</li>
+      <li><strong>Điều chỉnh trả chậm GTGT</strong>: các khoản thuế đầu vào chưa đến hạn khấu trừ.</li>
+      <li><strong>Rà soát đổi mục đích GTGT</strong>: hàng đã khấu trừ rồi chuyển sang dùng cho hoạt động không chịu thuế, hoặc ngược lại.</li>
+      <li><strong>Tổng hợp GTGT năm</strong>: đối chiếu cả năm trước khi khóa sổ.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="gia-thanh">
+  <div class="vas-wrap">
+    <h2>15. Giá thành</h2>
+    <p>Dùng khi doanh nghiệp sản xuất hoặc gia công và cần tập hợp chi phí theo đối tượng, phân bổ chi phí chung, xác định dở dang và giá thành phẩm.</p>
+    <ol class="vas-steps">
+      <li><strong>Nghiệp vụ → Sản xuất &amp; Giá thành</strong>. Khai <strong>Khoản mục chi phí</strong>: nguyên vật liệu, nhân công, sản xuất chung. Hệ thống có sẵn khoản mục chuẩn theo công ty.</li>
+      <li>Khai <strong>Đối tượng tập hợp chi phí</strong>: đơn hàng, công trình, phân xưởng hoặc thành phẩm, tùy cách doanh nghiệp tập hợp.</li>
+      <li><strong>Cấu hình kho giá thành</strong> nếu kho thành phẩm và kho sản xuất cần tách tài khoản.</li>
+      <li>Khai <strong>Cấu hình phân bổ</strong>: chi phí chung phân bổ theo tiêu thức nào, hệ số từng đối tượng. Có thể nhập hệ số từ file.</li>
+      <li>Nhập <strong>Dở dang đầu kỳ</strong> một lần khi đưa sổ cũ vào.</li>
+      <li>Tạo <strong>Kỳ tính giá thành</strong> trùng kỳ kế toán. Chạy lượt phân bổ. Kiểm tra bảng kết quả trên <strong>Kết quả kỳ tính giá thành</strong>.</li>
+      <li>Nhập <strong>Dở dang cuối kỳ</strong> trước khi chốt giá thành phẩm.</li>
+      <li>Khi có người duyệt giá thành: chuyển kỳ sang chờ duyệt, người có quyền duyệt mới cho ghi sổ.</li>
+    </ol>
+    <p><strong>Phiếu xử lý vượt định mức</strong> dùng khi doanh nghiệp so sánh định mức và thực tế. Có thể gợi ý từ BOM nếu có phân hệ sản xuất. Xác nhận số chênh lệch, ghi sổ, và tạo phiếu theo dõi nếu khoản phải xử lý tiếp. Tài khoản hạch toán phần vượt lấy từ <strong>TK xử lý vượt định mức</strong>.</p>
+    <p><strong>Dự phòng giảm giá hàng tồn kho</strong> lập cuối kỳ khi giá trị thuần có thể thực hiện thấp hơn giá gốc. Ghi sổ dự phòng trước khi kết chuyển chi phí.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="tai-san">
+  <div class="vas-wrap">
+    <h2>16. Tài sản, vay, vốn, công nợ</h2>
+    <h3>Tài sản và phân bổ</h3>
+    <p><strong>Nghiệp vụ → Tài sản / Phân bổ</strong>. Mỗi thẻ có nguyên giá, thời gian, ngày bắt đầu, tài khoản nguyên giá, tài khoản hao mòn và tài khoản chi phí. Xác nhận thẻ khi thông tin đủ. Cuối kỳ, trên <strong>Kỳ kế toán</strong>, chạy hành động <strong>Sinh khấu hao &amp; phân bổ kỳ</strong>. Bút toán vào sổ KC hoặc sổ được khai trên thẻ.</p>
+    <p>Công cụ dụng cụ phân bổ một lần hoặc nhiều kỳ khai trên cùng loại thẻ, chọn cách phân bổ tương ứng. Không vừa khấu hao trên phân hệ tài sản của Odoo vừa chạy thẻ VAS cho cùng một tài sản.</p>
+    <h3>Vay</h3>
+    <p><strong>Nghiệp vụ → Khoản vay</strong>. Nhập gốc, lãi suất, ngày, cách tính ngày. Trả gốc và trả lãi bằng tiền thì dùng phiếu trong <strong>Nghiệp vụ VN</strong>. Lãi dự chi cuối kỳ: mở kỳ kế toán, chạy <strong>Sinh lãi vay kỳ</strong>. Đối chiếu 341 và chi phí lãi trên sổ chi tiết trước khi kết chuyển.</p>
+    <h3>Vốn</h3>
+    <p><strong>Góp vốn bằng hiện vật</strong> ghi nhận tài sản đưa vào và vốn góp, có biên bản định giá. <strong>Phân phối lợi nhuận / quỹ</strong> làm sau khi kết chuyển năm và đã xác định lợi nhuận: trích quỹ, chia lợi nhuận. Ghi sổ phiếu khi hội đồng đã quyết định số tiền.</p>
+    <h3>Công nợ</h3>
+    <p><strong>Tuổi nợ phải thu (131)</strong> và <strong>Tuổi nợ phải trả (331)</strong> nhóm số dư theo hạn. Dùng để đòi nợ và cân đối thanh toán, không thay sổ chi tiết.</p>
+    <p><strong>Bù trừ công nợ</strong> khi cùng một đối tác vừa là khách vừa là nhà cung cấp. Lập phiếu bù trừ, ghi sổ, rồi đối chiếu lại 131 và 331 của đối tác đó. Số còn lại mới là số phải thu hoặc phải trả thật.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="bctc">
+  <div class="vas-wrap">
+    <h2>17. Báo cáo tài chính</h2>
+    <p>Lập khi kỳ đã kết chuyển và F01 cân. Mỗi báo cáo có ba cửa trên menu <strong>Sổ &amp; Báo cáo</strong>: màn xem, lập bản mới, và danh sách bản đã lập.</p>
+    <table>
+      <thead><tr><th>Báo cáo</th><th>Menu xem</th><th>Ý nghĩa với kế toán</th></tr></thead>
+      <tbody>
+        <tr><td>B01a</td><td>Bảng cân đối kế toán (B01a)</td><td>Tài sản bằng nguồn vốn. Số cuối kỳ khớp sổ các tài khoản loại 1, 2, 3, 4 sau kết chuyển.</td></tr>
+        <tr><td>B02</td><td>Báo cáo KQKD (B02)</td><td>Doanh thu, giá vốn, chi phí, lợi nhuận trong kỳ. Khớp các tài khoản loại 5, 6, 7, 8 trước khi kết chuyển, và khớp kết quả sau kết chuyển.</td></tr>
+        <tr><td>B03</td><td>Báo cáo LCTT (B03)</td><td>Tiền vào, tiền ra theo hoạt động. Số tiền đầu kỳ và cuối kỳ khớp 111 và 112 trên B01a.</td></tr>
+        <tr><td>B09</td><td>Bản thuyết minh (B09)</td><td>Thuyết minh số liệu và chính sách. Một phần lấy từ sổ, một phần do kế toán điền.</td></tr>
+      </tbody>
+    </table>
+    <ol class="vas-steps">
+      <li>Vào <strong>Lập B01a mới</strong> (tương tự với B02, B03, B09). Chọn kỳ, bấm <strong>Lập báo cáo</strong>.</li>
+      <li>Mở bản vừa lập bằng <strong>Xem báo cáo</strong>. Đọc từng chỉ tiêu. Chỉ tiêu nào lệch thì nhảy sang sổ chi tiết của tài khoản tương ứng, đừng sửa số trên mặt báo cáo.</li>
+      <li>Với B09, vào <strong>Nội dung người điền B09</strong> để ghi chính sách kế toán, thuyết minh khoản mục và các thông tin không lấy được từ sổ.</li>
+      <li>Khi bộ bốn báo cáo khớp nhau, bấm <strong>Đánh dấu đã nộp</strong> trên bản đã chốt.</li>
+      <li>Cần làm lại vì sửa sổ: <strong>Lập lại</strong>. Bản cũ vẫn còn để đối chiếu.</li>
+    </ol>
+    <p>Chỉ tiêu báo cáo nằm ở <strong>Danh mục → Chỉ tiêu báo cáo tài chính</strong>. Sửa công thức chỉ khi doanh nghiệp thêm tài khoản chi tiết và đã hiểu chỉ tiêu đó cộng những tài khoản nào. Sai công thức làm báo cáo lệch dù sổ vẫn đúng.</p>
+    <div class="vas-note">
+      <strong>Khớp chéo tối thiểu</strong>
+      Tiền trên B01a bằng tiền cuối kỳ trên B03. Lợi nhuận sau thuế trên B02 đi vào lợi nhuận chưa phân phối trên B01a. Thuế GTGT còn phải nộp hoặc còn được khấu trừ trên B01a khớp tờ khai kỳ cuối cùng của niên độ.
+    </div>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="mau">
+  <div class="vas-wrap">
+    <h2>18. Dữ liệu mẫu để nhìn cho rõ</h2>
+    <p>Database cài module từ Ứng dụng không tự có bút toán. Danh mục Thông tư 133 vẫn được nạp. Muốn thấy sổ và báo cáo có số, dùng dữ liệu mẫu.</p>
+    <ol class="vas-steps">
+      <li>Nâng cấp module để có nút mới, rồi tải lại trình duyệt.</li>
+      <li>Vào <strong>Connecta VAS → Cấu hình → Thiết lập</strong>.</li>
+      <li>Bấm <strong>Nạp dữ liệu mẫu</strong>.</li>
+      <li>Phần mềm tạo hai công ty và chuyển sang công ty <strong>W11-Thử BCTC</strong>. Nếu thanh công ty chưa hiện tên này, bật công ty đó trong bộ chọn công ty.</li>
+    </ol>
+    <table>
+      <thead><tr><th>Công ty</th><th>Dùng để xem</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>W11-Thử BCTC</td>
+          <td>Sổ năm 2026, Tổng quan, sổ chi tiết, F01 và B01a, B02, B03, B09. Có tiền mặt và tiền gửi đầu kỳ, doanh thu, chi phí, lãi vay, thuế và các bút toán thuyết minh.</td>
+        </tr>
+        <tr>
+          <td>W10-Thử Kết Chuyển</td>
+          <td>Bút toán tháng 6 và tháng 12: doanh thu, giá vốn, chi phí bán hàng, chi phí quản lý, thuế GTGT. Dùng để bấm kết chuyển thử.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Trên W11, mở Tổng quan và chọn kỳ trong năm 2026. Rồi mở F01 cùng kỳ, sau đó mở B02. Ba màn phải kể cùng một câu chuyện doanh thu và chi phí. Trên W10, tạo phiếu kết chuyển đến ngày 30/06/2026, bấm Lấy dữ liệu, đọc dòng, rồi ghi sổ nếu muốn thấy sổ KC.</p>
+    <p>Nút nạp mẫu chạy lại không nhân đôi bút toán đã có. Nó không ghi vào công ty đang hạch toán thật. Muốn quay về công ty thật, đổi công ty trên thanh công ty.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="thu-tu">
+  <div class="vas-wrap">
+    <h2>19. Thứ tự cuối tháng và cuối năm</h2>
+    <ol class="vas-steps">
+      <li>Khóa nhập liệu bên bán hàng, mua hàng, kho cho những ngày trong kỳ.</li>
+      <li>Đối chiếu hóa đơn Odoo, phiếu kho, sao kê ngân hàng, sổ quỹ.</li>
+      <li>Đồng bộ VAS. Xử lý hết bút toán nháp.</li>
+      <li>Phân loại thuế đầu vào nếu có hoạt động không chịu thuế.</li>
+      <li>Chạy khấu hao, phân bổ chi phí trả trước, lãi vay, phân bổ giá thành, dự phòng tồn kho, xử lý vượt định mức nếu có.</li>
+      <li>In sổ chi tiết các tài khoản tiền, công nợ, thuế, doanh thu, chi phí. Lập F01 và cân.</li>
+      <li>Kết chuyển đến ngày cuối kỳ. Lập lại F01. Tài khoản doanh thu và chi phí hết số dư.</li>
+      <li>Lập tờ khai 01/GTGT, bảng kê, đối chiếu, đánh dấu đã lập rồi nộp.</li>
+      <li>Lập B01a, B02, B03. Điền phần chữ của B09. Khớp chéo tiền, lợi nhuận và thuế.</li>
+      <li>Đánh dấu báo cáo đã nộp. Khóa kỳ kế toán.</li>
+    </ol>
+    <p>Cuối năm, thêm: kết chuyển năm, phân phối lợi nhuận và quỹ, tổng hợp GTGT cả năm, đối chiếu số dư sang số dư đầu năm sau. Số dư đầu năm sau chính là số cuối năm trên B01a, không nhập lại tay nếu sổ đã khóa đúng.</p>
+  </div>
+</section>
+
+<section class="oe_container vas-section" id="loi">
+  <div class="vas-wrap">
+    <h2>20. Khi màn hình trống hoặc số không ra</h2>
+    <table>
+      <thead><tr><th>Hiện tượng</th><th>Việc làm</th></tr></thead>
+      <tbody>
+        <tr><td>Vào Connecta VAS bị lỗi không tìm thấy hành động</td><td>Khởi động lại Odoo sau khi nâng cấp module, rồi tải lại trang bằng Ctrl+Shift+R. Trình duyệt đang giữ file JavaScript cũ.</td></tr>
+        <tr><td>Menu có, danh sách bút toán trống</td><td>Đang đứng nhầm công ty, hoặc chưa đồng bộ, hoặc ngày bắt đầu ghi sổ nằm sau mọi chứng từ.</td></tr>
+        <tr><td>Đồng bộ xong vẫn thiếu hóa đơn</td><td>Hóa đơn chưa vào sổ, ngày hóa đơn trước mốc ghi sổ, hoặc nhóm sản phẩm chưa có ánh xạ nên quy tắc không tạo được dòng.</td></tr>
+        <tr><td>F01 không cân</td><td>Còn bút toán nháp, số dư đầu kỳ chưa xác nhận, hoặc một bút toán bị đảo một vế. Lọc sổ nhật ký chung và sổ kết chuyển trong kỳ.</td></tr>
+        <tr><td>Báo cáo ra số 0</td><td>Chưa kết chuyển, chọn sai kỳ, hoặc đang xem bản snapshot của công ty khác.</td></tr>
+        <tr><td>Không khóa được kỳ</td><td>Còn cờ tài khoản mặc định ở quỹ POS hoặc tài khoản hủy hàng. Vào Thiết lập, chọn tài khoản thật.</td></tr>
+        <tr><td>Icon menu bị ô trống</td><td>Ảnh hưởng hiển thị. Số liệu và nút bấm vẫn dùng được.</td></tr>
+      </tbody>
+    </table>
+    <div class="vas-warn">
+      <strong>Số trên báo cáo là số của sổ VAS</strong>
+      Hướng dẫn này mô tả cách vận hành đúng trình tự. Trước khi nộp cơ quan thuế hoặc phát hành báo cáo chính thức, kế toán phụ trách vẫn phải đối chiếu sổ chi tiết, tờ khai và bốn báo cáo với chứng từ gốc của doanh nghiệp.
+    </div>
+    <p class="vas-foot">Connecta VAS · Thông tư 133/2016/TT-BTC · Odoo 20. Hỗ trợ: support@connecta.vn</p>
+  </div>
+</section>
 </div>
 </body>
 </html>
