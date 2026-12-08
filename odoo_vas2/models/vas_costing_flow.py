@@ -3,6 +3,7 @@
 
 
 from odoo import _, api, fields, models
+from odoo.tools.binary import BinaryBytes
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_compare, float_is_zero
 
@@ -140,7 +141,6 @@ class VasOpeningWip(models.Model):
 
     def action_export_csv(self):
         self.ensure_one()
-        import base64
         import io
 
         buf = io.StringIO()
@@ -158,7 +158,7 @@ class VasOpeningWip(models.Model):
             {
                 "name": "do_dang_dau_ky_%s.csv" % self.id,
                 "type": "binary",
-                "datas": base64.b64encode(buf.getvalue().encode("utf-8")),
+                "raw": BinaryBytes(buf.getvalue().encode("utf-8")),
                 "mimetype": "text/csv",
                 "res_model": self._name,
                 "res_id": self.id,

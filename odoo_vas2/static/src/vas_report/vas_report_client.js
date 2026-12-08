@@ -1,10 +1,10 @@
 /** @odoo-module **/
 
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { RPCError } from "@web/core/network/rpc";
 import { useService } from "@web/core/utils/hooks";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { Layout } from "@web/search/layout";
 import { _t } from "@web/core/l10n/translation";
 
@@ -35,7 +35,7 @@ function rpcErrorKind(error) {
 export class VasReportClient extends Component {
     static template = "odoo_vas2.VasReportClient";
     static components = { Layout };
-    static props = { ...standardActionServiceProps };
+    props = useProps({ ...standardActionServiceProps });
 
     setup() {
         this.orm = useService("orm");
@@ -53,7 +53,7 @@ export class VasReportClient extends Component {
             ctx.hide_reversed === undefined ? null : Boolean(ctx.hide_reversed);
         this.ctxCompanyId = ctx.company_id || false;
 
-        this.state = useState({
+        this.state = proxy({
             loading: true,
             loaded: false,
             error: false,

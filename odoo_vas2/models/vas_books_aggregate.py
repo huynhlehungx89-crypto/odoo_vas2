@@ -53,57 +53,44 @@ class VasBooksAggregate(models.AbstractModel):
             return (account_id, partner_id or False)
 
         # 1) PS trước date_from → góp vào SD đầu
-        for row in Line.read_group(
+        for acc, partner, deb, cre in Line.read_group(
             base + [('date', '<', date_from)],
-            ['debit:sum', 'credit:sum', 'account_id', 'partner_id'],
             ['account_id', 'partner_id'],
-            lazy=False,
+            ['debit:sum', 'credit:sum'],
         ):
-            acc = row['account_id'][0] if row.get('account_id') else False
             if not acc:
                 continue
-            partner = row['partner_id'][0] if row.get('partner_id') else False
-            deb = row.get('debit') or 0.0
-            cre = row.get('credit') or 0.0
-            opening_net[_key(acc, partner)] += deb - cre
+            opening_net[_key(acc, partner)] += (deb or 0.0) - (cre or 0.0)
 
         # 2) move_kind=opening trong khoảng → góp vào SD đầu
-        for row in Line.read_group(
+        for acc, partner, deb, cre in Line.read_group(
             base + [
                 ('date', '>=', date_from),
                 ('date', '<=', date_to),
                 ('move_id.move_kind', '=', 'opening'),
             ],
-            ['debit:sum', 'credit:sum', 'account_id', 'partner_id'],
             ['account_id', 'partner_id'],
-            lazy=False,
+            ['debit:sum', 'credit:sum'],
         ):
-            acc = row['account_id'][0] if row.get('account_id') else False
             if not acc:
                 continue
-            partner = row['partner_id'][0] if row.get('partner_id') else False
-            deb = row.get('debit') or 0.0
-            cre = row.get('credit') or 0.0
-            opening_net[_key(acc, partner)] += deb - cre
+            opening_net[_key(acc, partner)] += (deb or 0.0) - (cre or 0.0)
 
         # 3) PS trong kỳ (không gồm opening)
-        for row in Line.read_group(
+        for acc, partner, deb, cre in Line.read_group(
             base + [
                 ('date', '>=', date_from),
                 ('date', '<=', date_to),
                 ('move_id.move_kind', '!=', 'opening'),
             ],
-            ['debit:sum', 'credit:sum', 'account_id', 'partner_id'],
             ['account_id', 'partner_id'],
-            lazy=False,
+            ['debit:sum', 'credit:sum'],
         ):
-            acc = row['account_id'][0] if row.get('account_id') else False
             if not acc:
                 continue
-            partner = row['partner_id'][0] if row.get('partner_id') else False
             key = _key(acc, partner)
-            ps_debit[key] += row.get('debit') or 0.0
-            ps_credit[key] += row.get('credit') or 0.0
+            ps_debit[key] += deb or 0.0
+            ps_credit[key] += cre or 0.0
 
         all_keys = set(opening_net) | set(ps_debit) | set(ps_credit)
         buckets = {}

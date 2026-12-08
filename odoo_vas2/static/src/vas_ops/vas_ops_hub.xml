@@ -5,26 +5,26 @@
             <Layout display="{controlPanel: false}">
                 <div class="o_vas_ops_toolbar d-flex justify-content-between align-items-center px-3 py-2 border-bottom">
                     <h2 class="m-0 fs-4">Tất cả nghiệp vụ</h2>
-                    <button class="btn btn-secondary btn-sm" t-on-click="onSync">
+                    <button class="btn btn-secondary btn-sm" t-on-click="this.onSync">
                         Đồng bộ ngay
                     </button>
                 </div>
                 <div class="o_content p-3">
-                    <t t-if="state.loading">
+                    <t t-if="this.state.loading">
                         <div class="text-muted">Đang tải…</div>
                     </t>
-                    <t t-elif="state.error">
-                        <div class="alert alert-danger" t-esc="state.error"/>
+                    <t t-elif="this.state.error">
+                        <div class="alert alert-danger" t-out="this.state.error"/>
                     </t>
-                    <t t-elif="!state.tiles.length">
+                    <t t-elif="!this.state.tiles.length">
                         <div class="text-muted">Chưa có nhóm nghiệp vụ nào để hiển thị.</div>
                     </t>
                     <t t-else="">
                         <div class="o_vas_ops_grid">
-                            <t t-foreach="state.tiles" t-as="tile" t-key="tile.id">
+                            <t t-foreach="this.state.tiles" t-as="tile" t-key="tile.id">
                                 <button type="button" class="o_vas_ops_tile btn btn-light" t-on-click="() => this.onTileClick(tile)">
                                     <i t-attf-class="fa {{ tile.icon }} fa-2x mb-2"/>
-                                    <div class="o_vas_ops_tile_name" t-esc="tile.name"/>
+                                    <div class="o_vas_ops_tile_name" t-out="tile.name"/>
                                 </button>
                             </t>
                         </div>

@@ -14,12 +14,12 @@ Hợp đồng get_report_data(options) → {
 OWL chỉ đọc columns + lines (+ meta). Số liệu vẫn từ vas.books.mixin.
 """
 
-import base64
 import io
 import json
 from collections import defaultdict
 
 from odoo import _, api, fields, models
+from odoo.tools.binary import BinaryBytes
 from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_round
 from odoo.tools.safe_eval import safe_eval
@@ -289,7 +289,7 @@ class VasReportEngine(models.AbstractModel):
             {
                 "name": filename,
                 "type": "binary",
-                "datas": base64.b64encode(content),
+                "raw": BinaryBytes(content),
                 "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
             }
         )

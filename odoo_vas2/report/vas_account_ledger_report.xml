@@ -5,7 +5,6 @@
         <field name="model">vas.account.ledger.wizard</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">odoo_vas2.report_vas_account_ledger</field>
-        <field name="report_file">odoo_vas2.report_vas_account_ledger</field>
         <field name="print_report_name">'So_chi_tiet_%s' % (object.account_id.code or 'TK')</field>
     </record>
 

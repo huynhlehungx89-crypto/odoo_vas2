@@ -5,7 +5,6 @@
         <field name="model">vas.report.print.wizard</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">odoo_vas2.report_vas_fs</field>
-        <field name="report_file">odoo_vas2.report_vas_fs</field>
         <field name="print_report_name">object.filename or 'BCTC_VAS.pdf'</field>
     </record>
 

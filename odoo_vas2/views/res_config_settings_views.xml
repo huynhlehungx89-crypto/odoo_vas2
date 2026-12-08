@@ -39,6 +39,9 @@
                         <setting string="Đồng bộ định khoản" help="Quét hóa đơn bán / xuất kho bán / thu tiền và sinh vas.move theo quy tắc.">
                             <button name="action_vas_sync_now" type="object" string="Đồng bộ ngay" class="btn-primary" icon="fa-refresh"/>
                         </setting>
+                        <setting string="Dữ liệu mẫu" help="Tạo hai công ty thử, không ghi vào công ty hiện tại. W11 có sổ và báo cáo năm 2026. W10 có bút toán để bấm kết chuyển.">
+                            <button name="action_vas_load_sample" type="object" string="Nạp dữ liệu mẫu" class="btn-secondary"/>
+                        </setting>
                     </block>
                 </app>
             </xpath>

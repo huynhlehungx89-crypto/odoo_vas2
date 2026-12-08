@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-import base64
 import csv
 import io
 
 from odoo import Command, _, api, fields, models
+from odoo.tools.binary import BinaryBytes
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_compare, float_is_zero
 
@@ -251,7 +251,7 @@ class VasOpeningBalanceImportWizard(models.TransientModel):
     @api.depends()
     def _compute_template(self):
         content = 'Mã TK,Đối tác,Nợ,Có\n111,,0,0\n131,Ten doi tac,0,0\n'
-        data = base64.b64encode(content.encode('utf-8-sig'))
+        data = BinaryBytes(content.encode('utf-8-sig'))
         for wiz in self:
             wiz.template_file = data
 
@@ -268,7 +268,7 @@ class VasOpeningBalanceImportWizard(models.TransientModel):
 
     def _parse_rows(self):
         self.ensure_one()
-        raw = base64.b64decode(self.data_file)
+        raw = bytes(self.data_file)
         name = (self.filename or '').lower()
         if name.endswith('.xlsx'):
             return self._parse_xlsx(raw)
@@ -325,7 +325,7 @@ class VasOpeningBalanceImportWizard(models.TransientModel):
             writer.writerow([('' if c is None else c) for c in row])
         fake.seek(0)
         # Reuse CSV parser via temporary binary
-        self.data_file = base64.b64encode(fake.getvalue().encode('utf-8-sig'))
+        self.data_file = BinaryBytes(fake.getvalue().encode('utf-8-sig'))
         self.filename = (self.filename or 'import') + '.csv'
         return self._parse_rows()
 

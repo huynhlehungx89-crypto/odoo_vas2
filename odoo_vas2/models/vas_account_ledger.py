@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """Sổ chi tiết một tài khoản — mẫu S19-DNN / S12-DNN (TT133)."""
 
-import base64
 import io
 from collections import defaultdict
 
 from odoo import _, api, fields, models
+from odoo.tools.binary import BinaryBytes
 from odoo.exceptions import UserError
 from odoo.tools.float_utils import float_is_zero, float_round
 
@@ -547,7 +547,7 @@ class VasAccountLedgerWizard(models.TransientModel):
             {
                 "name": filename,
                 "type": "binary",
-                "datas": base64.b64encode(content),
+                "raw": BinaryBytes(content),
                 "mimetype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 "res_model": self._name,
                 "res_id": self.id,

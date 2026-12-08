@@ -1,10 +1,10 @@
 /** @odoo-module **/
 
-import { Component, onWillStart, useEffect, useRef, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy, signal, useEffect, useProps } from "@odoo/owl";
 import { loadBundle } from "@web/core/assets";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { Layout } from "@web/search/layout";
 import { _t } from "@web/core/l10n/translation";
 import { formatMonetary } from "@web/views/fields/formatters";
@@ -12,17 +12,17 @@ import { formatMonetary } from "@web/views/fields/formatters";
 export class VasDashboard extends Component {
     static template = "odoo_vas2.VasDashboard";
     static components = { Layout };
-    static props = { ...standardActionServiceProps };
+    props = useProps({ ...standardActionServiceProps });
+    pnlCanvas = signal.ref();
+    cashCanvas = signal.ref();
+    costCanvas = signal.ref();
 
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
         this.notification = useService("notification");
-        this.pnlCanvas = useRef("pnlChart");
-        this.cashCanvas = useRef("cashChart");
-        this.costCanvas = useRef("costChart");
         this.charts = { pnl: null, cash: null, cost: null };
-        this.state = useState({
+        this.state = proxy({
             loading: true,
             error: false,
             periods: [],
@@ -43,13 +43,10 @@ export class VasDashboard extends Component {
                 this.state.loading = false;
             }
         });
-        useEffect(
-            () => {
-                this.renderCharts();
-                return () => this.destroyCharts();
-            },
-            () => [this.state.data, this.state.chartReady, this.state.loading],
-        );
+        useEffect(() => {
+            this.renderCharts();
+            return () => this.destroyCharts();
+        });
     }
 
     async reload() {
@@ -113,11 +110,11 @@ export class VasDashboard extends Component {
     }
 
     _renderPnlChart(tile) {
-        if (!tile || tile.empty || !tile.months?.length || !this.pnlCanvas.el) {
+        if (!tile || tile.empty || !tile.months?.length || !this.pnlCanvas()) {
             return;
         }
         const labels = tile.months.map((m) => m.label);
-        this.charts.pnl = new Chart(this.pnlCanvas.el, {
+        this.charts.pnl = new Chart(this.pnlCanvas(), {
             type: "bar",
             data: {
                 labels,
@@ -149,10 +146,10 @@ export class VasDashboard extends Component {
     }
 
     _renderCashChart(tile) {
-        if (!tile || tile.empty || !tile.months?.length || !this.cashCanvas.el) {
+        if (!tile || tile.empty || !tile.months?.length || !this.cashCanvas()) {
             return;
         }
-        this.charts.cash = new Chart(this.cashCanvas.el, {
+        this.charts.cash = new Chart(this.cashCanvas(), {
             type: "bar",
             data: {
                 labels: tile.months.map((m) => m.label),
@@ -179,14 +176,14 @@ export class VasDashboard extends Component {
     }
 
     _renderCostChart(tile) {
-        if (!tile || tile.empty || !tile.slices?.length || !this.costCanvas.el) {
+        if (!tile || tile.empty || !tile.slices?.length || !this.costCanvas()) {
             return;
         }
         const colors = tile.slices.map((_, i) => {
             const hue = (i * 47) % 360;
             return `hsl(${hue} 55% 45%)`;
         });
-        this.charts.cost = new Chart(this.costCanvas.el, {
+        this.charts.cost = new Chart(this.costCanvas(), {
             type: "pie",
             data: {
                 labels: tile.slices.map((s) => s.label),

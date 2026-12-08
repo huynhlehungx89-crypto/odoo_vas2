@@ -780,8 +780,8 @@ class VasReportSnapshot(models.Model):
             domain += self.env["vas.move"].domain_for_amounts(prefix="move_id")
         else:
             domain.append(("move_id.state", "in", ("posted", "reversed")))
-        rows = Line.read_group(domain, ["debit:sum"], [], lazy=False)
-        return float_round((rows[0].get("debit") if rows else 0.0) or 0.0, 2)
+        rows = Line.read_group(domain, [], ["debit:sum"])
+        return float_round((rows[0][0] if rows else 0.0) or 0.0, 2)
 
     def _store_b02_from_ledger(self):
         """Gom sổ cố định → ghi chỉ tiêu B02 (amount_closing = số kỳ này)."""
@@ -1744,29 +1744,27 @@ class VasReportSnapshot(models.Model):
             base.append(("move_id.state", "in", ("posted", "reversed")))
 
         opening = 0.0
-        for row in Line.read_group(
+        for deb, cre in Line.read_group(
             base + [("date", "<", date_from)],
-            ["debit:sum", "credit:sum"],
             [],
-            lazy=False,
+            ["debit:sum", "credit:sum"],
         ):
             opening = float_round(
-                opening + (row.get("debit") or 0.0) - (row.get("credit") or 0.0),
+                opening + (deb or 0.0) - (cre or 0.0),
                 2,
             )
         ps_d = ps_c = 0.0
-        for row in Line.read_group(
+        for deb, cre in Line.read_group(
             base
             + [
                 ("date", ">=", date_from),
                 ("date", "<=", date_to),
             ],
-            ["debit:sum", "credit:sum"],
             [],
-            lazy=False,
+            ["debit:sum", "credit:sum"],
         ):
-            ps_d = float_round(ps_d + (row.get("debit") or 0.0), 2)
-            ps_c = float_round(ps_c + (row.get("credit") or 0.0), 2)
+            ps_d = float_round(ps_d + (deb or 0.0), 2)
+            ps_c = float_round(ps_c + (cre or 0.0), 2)
         closing = float_round(opening + ps_d - ps_c, 2)
         return opening, closing
 
@@ -2384,16 +2382,12 @@ class VasReportSnapshot(models.Model):
             base.append(("move_id.state", "in", ("posted", "reversed")))
 
         cash_by_move = {}
-        for row in Line.read_group(
+        for mid, deb, cred in Line.read_group(
             base,
-            ["debit:sum", "credit:sum"],
             ["move_id"],
-            lazy=False,
+            ["debit:sum", "credit:sum"],
         ):
-            mid = row["move_id"][0]
-            deb = row.get("debit") or 0.0
-            cred = row.get("credit") or 0.0
-            cash_by_move[mid] = float_round(deb - cred, 2)
+            cash_by_move[mid] = float_round((deb or 0.0) - (cred or 0.0), 2)
 
         if not cash_by_move:
             return (

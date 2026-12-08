@@ -3,11 +3,11 @@
     "name": "Connecta VAS — Vietnam Accounting Standards (TT133)",
     "summary": "Complete Vietnamese Accounting Standards (VAS / Circular 133) engine: auto-sync, VAT 01/GTGT, costing, fixed assets, and B01a/B02/B03/B09 financial statements.",
     "description": """
-Connecta VAS — Vietnamese Accounting Standards (Circular 133) for Odoo 19
+Connecta VAS — Vietnamese Accounting Standards (Circular 133) for Odoo 20
 =======================================================================
 
 A complete, production-ready Vietnamese Accounting Standards (VAS) accounting
-and statutory reporting suite built natively for Odoo 19.
+and statutory reporting suite built natively for Odoo 20.
 
 Key Highlights:
 - Dual-book VAS engine with automatic real-time & scheduled synchronization from
@@ -28,7 +28,7 @@ Key Highlights:
 - Multi-company ready with dedicated role-based access control (VAS User,
   VAS Manager, Costing Approver).
     """,
-    "version": "19.0.1.102.0",
+    "version": "20.0.1.102.0",
     "post_init_hook": "post_init_hook",
     "category": "Accounting/Accounting",
     "author": "Connecta Solutions",
@@ -64,7 +64,7 @@ Key Highlights:
         "security/vas_import_vat_security.xml",
         "security/vas_costing_security.xml",
         "security/vas_multi_company_security.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "data/vas_regime_data.xml",
         "data/vas_account_tt133.xml",
         "data/vas_journals.xml",

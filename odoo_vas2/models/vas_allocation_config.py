@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Cấu hình phân bổ chi phí chung (W12 Chặng 2 — HM8)."""
 from odoo import _, api, fields, models
+from odoo.tools.binary import BinaryBytes
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_compare
 
@@ -268,7 +269,6 @@ class VasAllocationConfig(models.Model):
     def action_export_factors_xlsx(self):
         """Xuất hệ số ra file Excel (CSV mở được bằng Excel)."""
         self.ensure_one()
-        import base64
         import io
         buf = io.StringIO()
         buf.write('code,name,factor\n')
@@ -280,11 +280,10 @@ class VasAllocationConfig(models.Model):
                 (line.cost_object_id.name or '').replace(',', ' '),
                 line.factor,
             ))
-        data = base64.b64encode(buf.getvalue().encode('utf-8'))
         att = self.env['ir.attachment'].create({
             'name': 'he_so_phan_bo_%s.csv' % (self.cost_item_id.code or self.id),
             'type': 'binary',
-            'datas': data,
+            'raw': BinaryBytes(buf.getvalue().encode('utf-8')),
             'mimetype': 'text/csv',
             'res_model': self._name,
             'res_id': self.id,
@@ -369,10 +368,9 @@ class VasAllocationFactorImportWizard(models.TransientModel):
 
     def action_import(self):
         self.ensure_one()
-        import base64
         import csv
         import io
-        raw = base64.b64decode(self.data_file)
+        raw = bytes(self.data_file)
         text = raw.decode('utf-8-sig')
         reader = csv.DictReader(io.StringIO(text))
         Factor = self.env['vas.allocation.config.factor']

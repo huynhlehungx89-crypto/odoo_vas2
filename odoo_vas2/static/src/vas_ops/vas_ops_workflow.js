@@ -1,16 +1,16 @@
 /** @odoo-module **/
 
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
-import { standardActionServiceProps } from "@web/webclient/actions/action_service";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { Layout } from "@web/search/layout";
 import { _t } from "@web/core/l10n/translation";
 
 export class VasOpsWorkflow extends Component {
     static template = "odoo_vas2.VasOpsWorkflow";
     static components = { Layout };
-    static props = { ...standardActionServiceProps };
+    props = useProps({ ...standardActionServiceProps });
 
     setup() {
         this.orm = useService("orm");
@@ -18,7 +18,7 @@ export class VasOpsWorkflow extends Component {
         this.notification = useService("notification");
         const ctx = this.props.action.context || {};
         this.groupCode = ctx.vas_ops_group_code || "cash";
-        this.state = useState({
+        this.state = proxy({
             loading: true,
             payload: {
                 group: false,

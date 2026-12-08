@@ -627,24 +627,27 @@ class VasDashboard(models.AbstractModel):
             domain.append(("move_id.state", "in", ("posted", "reversed")))
         rows = self.env["vas.move.line"].read_group(
             domain,
-            ["debit:sum", "credit:sum", "cost_item_id"],
             ["cost_item_id"],
-            lazy=False,
+            ["debit:sum", "credit:sum"],
         )
+        item_ids = [item_id for item_id, _deb, _cre in rows if item_id]
+        labels = {
+            item.id: item.display_name
+            for item in self.env["vas.cost.item"].browse(item_ids)
+        }
         slices = []
-        for row in rows:
-            item = row.get("cost_item_id")
-            if not item:
+        for item_id, deb, cre in rows:
+            if not item_id:
                 continue
-            deb = row.get("debit") or 0.0
-            cre = row.get("credit") or 0.0
+            deb = deb or 0.0
+            cre = cre or 0.0
             amount = float_round(deb - cre, 2)
             if float_is_zero(amount, 2):
                 continue
             slices.append(
                 {
-                    "id": item[0],
-                    "label": item[1],
+                    "id": item_id,
+                    "label": labels.get(item_id) or "",
                     "amount": amount,
                 }
             )

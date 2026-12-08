@@ -5,7 +5,6 @@
         <field name="model">vas.trial.balance.wizard</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">odoo_vas2.report_vas_trial_balance</field>
-        <field name="report_file">odoo_vas2.report_vas_trial_balance</field>
         <field name="print_report_name">'BCDPS_F01_%s_%s' % (object.period_from_id.name or '', object.period_to_id.name or '')</field>
     </record>
 
