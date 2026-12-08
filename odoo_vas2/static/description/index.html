@@ -1,709 +1,473 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hướng dẫn sử dụng Connecta VAS — Thông tư 133 trên Odoo 20</title>
-</head>
-<body>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
-  body { margin: 0; background: #f8fafc; }
-  .vas-guide {
-    --ink: #1e293b;
-    --muted: #445568;
-    --line: #e2e8f0;
-    --canvas: #f8fafc;
-    --surface: #ffffff;
-    --teal: #0f5c56;
-    --teal-deep: #142821;
-    --teal-soft: #e7f3f1;
-    --amber: #8a3b12;
-    --amber-soft: #f8f1ea;
-    --amber-line: #e4c3ae;
-    margin: 0;
-    color: var(--ink);
-    background: var(--canvas);
-    font-family: "Be Vietnam Pro", "Segoe UI", "Noto Sans", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
-  }
-  .vas-guide * { box-sizing: border-box; }
-  .vas-guide a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .vas-guide a:hover { color: #0a3f3b; }
-  .vas-guide a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
-  .vas-guide .vas-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  .vas-guide .vas-hero {
-    background: var(--teal-deep);
-    color: #f8fafc;
-    padding: 72px 0 64px;
-  }
-  .vas-guide .vas-hero-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 0.8fr;
-    gap: 48px;
-    align-items: end;
-  }
-  .vas-guide .vas-kicker {
-    margin: 0 0 12px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #9ec9c3;
-  }
-  .vas-guide h1 {
-    margin: 0 0 16px;
-    font-size: 44px;
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: #ffffff;
-  }
-  .vas-guide .vas-lead {
-    margin: 0;
-    max-width: 62ch;
-    font-size: 18px;
-    line-height: 1.6;
-    color: #d5e4e1;
-  }
-  .vas-guide .vas-hero-side {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid rgba(255,255,255,0.18);
-  }
-  .vas-guide .vas-hero-side li {
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.18);
-    color: #f8fafc;
-    font-weight: 500;
-  }
-  .vas-guide .vas-section { padding: 56px 0; border-bottom: 1px solid var(--line); }
-  .vas-guide .vas-section:nth-child(even) { background: var(--surface); }
-  .vas-guide h2 {
-    margin: 0 0 16px;
-    font-size: 28px;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-    color: var(--ink);
-  }
-  .vas-guide h3 {
-    margin: 28px 0 8px;
-    font-size: 18px;
-    line-height: 1.35;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .vas-guide p { margin: 0 0 14px; max-width: 75ch; }
-  .vas-guide .vas-index {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 32px;
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .vas-guide .vas-index a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 8px 0;
-    border-bottom: 1px solid var(--line);
-    color: var(--ink);
-    text-decoration: none;
-    transition: color 200ms ease;
-  }
-  .vas-guide .vas-index a:hover { color: var(--teal); }
-  .vas-guide .vas-num {
-    display: inline-block;
-    width: 2rem;
-    color: var(--teal);
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-  }
-  .vas-guide .vas-split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin: 8px 0 18px;
-  }
-  .vas-guide .vas-panel {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 20px 22px;
-  }
-  .vas-guide .vas-panel h3 { margin-top: 0; }
-  .vas-guide .vas-panel p:last-child { margin-bottom: 0; }
-  .vas-guide .vas-note, .vas-guide .vas-warn {
-    border-radius: 12px;
-    padding: 16px 18px;
-    margin: 18px 0 0;
-    max-width: 75ch;
-  }
-  .vas-guide .vas-note { background: var(--teal-soft); border: 1px solid #b7d6d1; }
-  .vas-guide .vas-warn { background: var(--amber-soft); border: 1px solid var(--amber-line); }
-  .vas-guide .vas-note strong, .vas-guide .vas-warn strong { display: block; margin-bottom: 4px; }
-  .vas-guide ul, .vas-guide ol { margin: 0 0 16px; padding-left: 1.25rem; max-width: 75ch; }
-  .vas-guide li { margin: 0 0 8px; }
-  .vas-guide ol.vas-steps { list-style: none; padding-left: 0; counter-reset: vasstep; }
-  .vas-guide ol.vas-steps > li {
-    counter-increment: vasstep;
-    display: block;
-    position: relative;
-    padding: 4px 0 4px 48px;
-    min-height: 36px;
-    margin: 0 0 12px;
-  }
-  .vas-guide ol.vas-steps > li strong { display: inline; font-weight: 700; }
-  .vas-guide ol.vas-steps > li::before {
-    content: counter(vasstep);
-    position: absolute;
-    left: 0;
-    top: 2px;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    background: var(--teal-soft);
-    color: var(--teal);
-    font-weight: 700;
-    line-height: 36px;
-    text-align: center;
-  }
-  .vas-guide table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 8px 0 18px;
-    background: var(--surface);
-    font-size: 16px;
-  }
-  .vas-guide th, .vas-guide td {
-    text-align: left;
-    vertical-align: top;
-    padding: 12px 14px;
-    border-bottom: 1px solid var(--line);
-  }
-  .vas-guide th {
-    background: var(--teal-soft);
-    color: var(--teal-deep);
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-  .vas-guide code {
-    font-family: "Segoe UI Mono", Consolas, monospace;
-    font-size: 0.92em;
-    background: #e8eef3;
-    padding: 1px 6px;
-    border-radius: 4px;
-  }
-  .vas-guide .vas-foot {
-    padding: 28px 0 48px;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  @media (max-width: 800px) {
-    .vas-guide h1 { font-size: 32px; }
-    .vas-guide .vas-hero { padding: 40px 0 32px; }
-    .vas-guide .vas-hero-grid, .vas-guide .vas-split, .vas-guide .vas-index { grid-template-columns: 1fr; }
-    .vas-guide .vas-section { padding: 36px 0; }
-    .vas-guide .vas-wrap { padding: 0 16px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .vas-guide a { transition: none; }
-  }
-  @media print {
-    .vas-guide { background: #fff; }
-    .vas-guide .vas-hero { background: #fff; color: #1e293b; padding: 0 0 16px; }
-    .vas-guide h1, .vas-guide .vas-lead, .vas-guide .vas-kicker, .vas-guide .vas-hero-side li { color: #1e293b; }
-  }
-</style>
-
-<div class="vas-guide">
-<section class="oe_container vas-hero" id="doc">
-  <div class="vas-wrap vas-hero-grid">
-    <div>
-      <p class="vas-kicker">Odoo 20 · Thông tư 133/2016/TT-BTC</p>
-      <h1>Hướng dẫn sử dụng Connecta VAS</h1>
-      <p class="vas-lead">Tài liệu cho kế toán viên Việt Nam. Đọc theo đúng tên menu trên phần mềm. Mỗi mục nói việc cần làm, bấm vào đâu, và kết quả đúng là gì.</p>
+<section class="oe_container" id="doc" style="background-color:#142821;padding:56px 0;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 col-12">
+                <p style="color:#9ec9c3;font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px 0;">Odoo 20 &middot; Th&ocirc;ng t&#432; 133/2016/TT-BTC</p>
+                <h1 style="color:#ffffff;font-size:40px;font-weight:700;line-height:48px;margin:0 0 16px 0;">H&#432;&#7899;ng d&#7851;n s&#7917; d&#7909;ng Connecta VAS</h1>
+                <p style="color:#d5e4e1;font-size:18px;line-height:28px;margin:0;">T&agrave;i li&#7879;u cho k&#7871; to&aacute;n vi&ecirc;n Vi&#7879;t Nam. &#272;&#7885;c theo &#273;&uacute;ng t&ecirc;n menu tr&ecirc;n ph&#7847;n m&#7873;m. M&#7895;i m&#7909;c n&oacute;i vi&#7879;c c&#7847;n l&agrave;m, b&#7845;m v&agrave;o &#273;&acirc;u, v&agrave; k&#7871;t qu&#7843; &#273;&uacute;ng l&agrave; g&igrave;.</p>
+            </div>
+            <div class="col-lg-5 col-12" style="margin-top:8px;">
+                <p style="color:#ffffff;font-size:16px;line-height:24px;margin:0;padding:10px 0;border-bottom:1px solid #3d5c56;">B01a &mdash; B&#7843;ng c&acirc;n &#273;&#7889;i k&#7871; to&aacute;n</p>
+                <p style="color:#ffffff;font-size:16px;line-height:24px;margin:0;padding:10px 0;border-bottom:1px solid #3d5c56;">B02 &mdash; K&#7871;t qu&#7843; kinh doanh</p>
+                <p style="color:#ffffff;font-size:16px;line-height:24px;margin:0;padding:10px 0;border-bottom:1px solid #3d5c56;">B03 &mdash; L&#432;u chuy&#7875;n ti&#7873;n t&#7879;</p>
+                <p style="color:#ffffff;font-size:16px;line-height:24px;margin:0;padding:10px 0;border-bottom:1px solid #3d5c56;">B09 &mdash; Thuy&#7871;t minh</p>
+                <p style="color:#ffffff;font-size:16px;line-height:24px;margin:0;padding:10px 0;border-bottom:1px solid #3d5c56;">F01 &mdash; C&acirc;n &#273;&#7889;i s&#7889; ph&aacute;t sinh</p>
+                <p style="color:#ffffff;font-size:16px;line-height:24px;margin:0;padding:10px 0;border-bottom:1px solid #3d5c56;">01/GTGT &mdash; T&#7901; khai thu&#7871;</p>
+            </div>
+        </div>
     </div>
-    <ul class="vas-hero-side">
-      <li>B01a — Bảng cân đối kế toán</li>
-      <li>B02 — Kết quả kinh doanh</li>
-      <li>B03 — Lưu chuyển tiền tệ</li>
-      <li>B09 — Thuyết minh</li>
-      <li>F01 — Cân đối số phát sinh</li>
-      <li>01/GTGT — Tờ khai thuế</li>
-    </ul>
-  </div>
 </section>
 
-<section class="oe_container vas-section" id="muc-luc">
-  <div class="vas-wrap">
-    <h2>Mục lục</h2>
-    <ol class="vas-index">
-      <li><a href="#la-gi"><span class="vas-num">01</span>Module làm gì</a></li>
-      <li><a href="#hai-so"><span class="vas-num">02</span>Hai lớp sổ</a></li>
-      <li><a href="#quyen"><span class="vas-num">03</span>Phân quyền</a></li>
-      <li><a href="#bat-dau"><span class="vas-num">04</span>Bắt đầu lần đầu</a></li>
-      <li><a href="#menu"><span class="vas-num">05</span>Bản đồ menu</a></li>
-      <li><a href="#thiet-lap"><span class="vas-num">06</span>Thiết lập công ty</a></li>
-      <li><a href="#danh-muc"><span class="vas-num">07</span>Danh mục và số dư</a></li>
-      <li><a href="#anh-xa"><span class="vas-num">08</span>Ánh xạ và quy tắc</a></li>
-      <li><a href="#dong-bo"><span class="vas-num">09</span>Đồng bộ chứng từ</a></li>
-      <li><a href="#nghiep-vu"><span class="vas-num">10</span>Nghiệp vụ VAS</a></li>
-      <li><a href="#nghiep-vu-vn"><span class="vas-num">11</span>Nghiệp vụ VN</a></li>
-      <li><a href="#so"><span class="vas-num">12</span>Sổ và F01</a></li>
-      <li><a href="#ket-chuyen"><span class="vas-num">13</span>Kết chuyển</a></li>
-      <li><a href="#thue"><span class="vas-num">14</span>Thuế GTGT</a></li>
-      <li><a href="#gia-thanh"><span class="vas-num">15</span>Giá thành</a></li>
-      <li><a href="#tai-san"><span class="vas-num">16</span>Tài sản, vay, vốn</a></li>
-      <li><a href="#bctc"><span class="vas-num">17</span>Báo cáo tài chính</a></li>
-      <li><a href="#mau"><span class="vas-num">18</span>Dữ liệu mẫu</a></li>
-      <li><a href="#thu-tu"><span class="vas-num">19</span>Cuối tháng, cuối năm</a></li>
-      <li><a href="#loi"><span class="vas-num">20</span>Khi màn hình trống</a></li>
-    </ol>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="la-gi">
-  <div class="vas-wrap">
-    <h2>1. Module này làm gì</h2>
-    <p>Connecta VAS là sổ kế toán Việt Nam chạy song song với kế toán gốc của Odoo. Odoo vẫn ghi hóa đơn, phiếu kho, thanh toán, chi phí. Module này chuyển các chứng từ đó thành bút toán theo hệ thống tài khoản Thông tư 133, rồi lập sổ, tờ khai thuế GTGT và báo cáo tài chính doanh nghiệp nhỏ.</p>
-    <p>Bộ báo cáo theo mẫu doanh nghiệp nhỏ:</p>
-    <ul>
-      <li><strong>B01a-DNN</strong> — Bảng cân đối kế toán.</li>
-      <li><strong>B02-DNN</strong> — Báo cáo kết quả hoạt động kinh doanh.</li>
-      <li><strong>B03-DNN</strong> — Báo cáo lưu chuyển tiền tệ.</li>
-      <li><strong>B09-DNN</strong> — Bản thuyết minh báo cáo tài chính.</li>
-      <li><strong>F01</strong> — Bảng cân đối số phát sinh.</li>
-      <li><strong>01/GTGT</strong> — Tờ khai thuế giá trị gia tăng, kèm bảng kê mua vào, bán ra và phụ lục giảm thuế theo Nghị quyết 204 khi doanh nghiệp thuộc diện.</li>
-    </ul>
-    <div class="vas-note">
-      <strong>Phạm vi chế độ</strong>
-      Module đóng gói danh mục tài khoản, sổ nhật ký và quy tắc kết chuyển của Thông tư 133. Doanh nghiệp áp dụng Thông tư 200 cần rà lại chế độ và danh mục trước khi ghi sổ thật.
+<section class="oe_container" id="muc-luc" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 8px 0;">M&#7909;c l&#7909;c</h2>
+        <div class="row">
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#la-gi" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">01</span> Module l&agrave;m g&igrave;</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#hai-so" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">02</span> Hai l&#7899;p s&#7893;</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#quyen" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">03</span> Ph&acirc;n quy&#7873;n</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#bat-dau" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">04</span> B&#7855;t &#273;&#7847;u l&#7847;n &#273;&#7847;u</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#menu" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">05</span> B&#7843;n &#273;&#7891; menu</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#thiet-lap" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">06</span> Thi&#7871;t l&#7853;p c&ocirc;ng ty</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#danh-muc" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">07</span> Danh m&#7909;c v&agrave; s&#7889; d&#432;</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#anh-xa" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">08</span> &Aacute;nh x&#7841; v&agrave; quy t&#7855;c</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#dong-bo" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">09</span> &#272;&#7891;ng b&#7897; ch&#7913;ng t&#7915;</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#nghiep-vu" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">10</span> Nghi&#7879;p v&#7909; VAS</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#nghiep-vu-vn" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">11</span> Nghi&#7879;p v&#7909; VN</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#so" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">12</span> S&#7893; v&agrave; F01</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#ket-chuyen" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">13</span> K&#7871;t chuy&#7875;n</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#thue" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">14</span> Thu&#7871; GTGT</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#gia-thanh" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">15</span> Gi&aacute; th&agrave;nh</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#tai-san" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">16</span> T&agrave;i s&#7843;n, vay, v&#7889;n</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#bctc" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">17</span> B&aacute;o c&aacute;o t&agrave;i ch&iacute;nh</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#mau" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">18</span> D&#7919; li&#7879;u m&#7851;u</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#thu-tu" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">19</span> Cu&#7889;i th&aacute;ng, cu&#7889;i n&#259;m</a></div>
+            <div class="col-md-6 col-12" style="border-bottom:1px solid #e2e8f0;padding-top:10px;padding-bottom:10px;"><a href="#loi" style="color:#1e293b;text-decoration:none;font-size:16px;"><span style="color:#0f5c56;font-weight:700;">20</span> Khi m&agrave;n h&igrave;nh tr&#7889;ng</a></div>
+        </div>
     </div>
-  </div>
 </section>
 
-<section class="oe_container vas-section" id="hai-so">
-  <div class="vas-wrap">
-    <h2>2. Hai lớp sổ, đừng nhầm</h2>
-    <div class="vas-split">
-      <div class="vas-panel">
-        <h3>Sổ vận hành của Odoo</h3>
-        <p>Hóa đơn bán, hóa đơn mua, phiếu kho, thanh toán, chi phí. Nằm trong app Kế toán của Odoo. Đây là chứng từ gốc.</p>
-      </div>
-      <div class="vas-panel">
-        <h3>Sổ VAS</h3>
-        <p>Bút toán <code>vas.move</code>, tài khoản VAS, sổ nhật ký VAS, kết chuyển, tờ khai và BCTC. Menu <strong>Connecta VAS</strong>. Báo cáo pháp lý lấy số từ lớp này.</p>
-      </div>
+<section class="oe_container" id="la-gi" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">1. Module n&agrave;y l&agrave;m g&igrave;</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">Connecta VAS l&agrave; s&#7893; k&#7871; to&aacute;n Vi&#7879;t Nam ch&#7841;y song song v&#7899;i k&#7871; to&aacute;n g&#7889;c c&#7911;a Odoo. Odoo v&#7851;n ghi h&oacute;a &#273;&#417;n, phi&#7871;u kho, thanh to&aacute;n, chi ph&iacute;. Module n&agrave;y chuy&#7875;n c&aacute;c ch&#7913;ng t&#7915; &#273;&oacute; th&agrave;nh b&uacute;t to&aacute;n theo h&#7879; th&#7889;ng t&agrave;i kho&#7843;n Th&ocirc;ng t&#432; 133, r&#7891;i l&#7853;p s&#7893;, t&#7901; khai thu&#7871; GTGT v&agrave; b&aacute;o c&aacute;o t&agrave;i ch&iacute;nh doanh nghi&#7879;p nh&#7887;.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 8px 0;">B&#7897; b&aacute;o c&aacute;o theo m&#7851;u doanh nghi&#7879;p nh&#7887;:</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 6px 0;"><strong>B01a-DNN</strong> &mdash; B&#7843;ng c&acirc;n &#273;&#7889;i k&#7871; to&aacute;n.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 6px 0;"><strong>B02-DNN</strong> &mdash; B&aacute;o c&aacute;o k&#7871;t qu&#7843; ho&#7841;t &#273;&#7897;ng kinh doanh.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 6px 0;"><strong>B03-DNN</strong> &mdash; B&aacute;o c&aacute;o l&#432;u chuy&#7875;n ti&#7873;n t&#7879;.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 6px 0;"><strong>B09-DNN</strong> &mdash; B&#7843;n thuy&#7871;t minh b&aacute;o c&aacute;o t&agrave;i ch&iacute;nh.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 6px 0;"><strong>F01</strong> &mdash; B&#7843;ng c&acirc;n &#273;&#7889;i s&#7889; ph&aacute;t sinh.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 6px 0;"><strong>01/GTGT</strong> &mdash; T&#7901; khai thu&#7871; gi&aacute; tr&#7883; gia t&#259;ng, k&egrave;m b&#7843;ng k&ecirc; mua v&agrave;o, b&aacute;n ra v&agrave; ph&#7909; l&#7909;c gi&#7843;m thu&#7871; theo Ngh&#7883; quy&#7871;t 204 khi doanh nghi&#7879;p thu&#7897;c di&#7879;n.</p>
+        <div style="background-color:#e7f3f1;border:1px solid #b7d6d1;border-radius:12px;padding:16px 18px;margin-top:18px;">
+            <strong style="display:block;color:#142821;margin-bottom:4px;">Ph&#7841;m vi ch&#7871; &#273;&#7897;</strong>
+            <span style="color:#1e293b;font-size:16px;line-height:26px;">Module &#273;&oacute;ng g&oacute;i danh m&#7909;c t&agrave;i kho&#7843;n, s&#7893; nh&#7853;t k&yacute; v&agrave; quy t&#7855;c k&#7871;t chuy&#7875;n c&#7911;a Th&ocirc;ng t&#432; 133. Doanh nghi&#7879;p &aacute;p d&#7909;ng Th&ocirc;ng t&#432; 200 c&#7847;n r&agrave; l&#7841;i ch&#7871; &#273;&#7897; v&agrave; danh m&#7909;c tr&#432;&#7899;c khi ghi s&#7893; th&#7853;t.</span>
+        </div>
     </div>
-    <p>Hóa đơn đã vào sổ Odoo chưa tự hiện trên B01a. Phải đồng bộ sang bút toán VAS. Ngày trên chứng từ phải từ <strong>Ngày bắt đầu ghi sổ</strong> trở đi. Chứng từ cũ hơn mốc đó bị bỏ qua.</p>
-    <p>Mỗi bút toán VAS có trạng thái <strong>Nháp</strong>, <strong>Đã ghi sổ</strong> hoặc <strong>Đã đảo</strong>. Chỉ bút toán đã ghi sổ đi vào sổ cái và báo cáo. Bút toán sai thì dùng <strong>Đảo bút toán</strong>, không xóa chứng từ đã ghi.</p>
-  </div>
 </section>
 
-<section class="oe_container vas-section" id="quyen">
-  <div class="vas-wrap">
-    <h2>3. Ai được vào</h2>
-    <p>Vào <strong>Cài đặt → Người dùng</strong>, mở user, phần quyền <strong>Kế toán VAS</strong>.</p>
-    <table>
-      <thead><tr><th>Nhóm</th><th>Được làm</th></tr></thead>
-      <tbody>
-        <tr><td>Kế toán VAS</td><td>Xem danh mục, ghi bút toán, đồng bộ, lập sổ và tờ khai. Kèm quyền kế toán viên của Odoo.</td></tr>
-        <tr><td>Quản trị Kế toán VAS</td><td>Sửa chế độ, quy tắc, khóa cấu hình, duyệt phần quản trị. Tài khoản quản trị hệ thống được gán nhóm này khi cài module.</td></tr>
-        <tr><td>Người duyệt giá thành</td><td>Duyệt kỳ tính giá thành khi doanh nghiệp bật quy trình duyệt.</td></tr>
-      </tbody>
-    </table>
-    <p>Dữ liệu tách theo công ty. User phải được phép vào đúng công ty trên thanh công ty góc phải. Đổi công ty là đổi toàn bộ sổ đang xem.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="bat-dau">
-  <div class="vas-wrap">
-    <h2>4. Bắt đầu lần đầu</h2>
-    <ol class="vas-steps">
-      <li>Cài module <strong>Connecta VAS</strong> từ danh sách Ứng dụng. Cần các module Kế toán, Kho, Bán hàng, Mua hàng, Chi phí.</li>
-      <li>Gán nhóm <strong>Kế toán VAS</strong> cho người làm sổ.</li>
-      <li>Chọn đúng công ty làm việc.</li>
-      <li>Mở <strong>Connecta VAS → Cấu hình → Thiết lập</strong>. Chọn chế độ kế toán và khai ngày bắt đầu ghi sổ. Lưu.</li>
-      <li>Mở <strong>Cấu hình → Năm tài chính</strong> và <strong>Kỳ kế toán</strong>. Tạo năm, sinh các kỳ tháng. Kỳ đang dùng phải ở trạng thái mở.</li>
-      <li>Mở <strong>Danh mục &amp; Số dư đầu kỳ → Sổ nhật ký</strong>. Mỗi công ty cần đủ sổ BH, MH, THU, NH, KHO, LUONG, TH, KC, MOSO. Nếu danh sách trống, nhờ quản trị chạy tạo sổ cho công ty hoặc nạp dữ liệu mẫu để xem cách sổ được dựng.</li>
-      <li>Nhập số dư đầu kỳ trước ngày bắt đầu ghi sổ, xác nhận khi tổng nợ bằng tổng có.</li>
-      <li>Khai ánh xạ tài khoản cho nhóm hàng hóa, dịch vụ đang bán và đang mua.</li>
-      <li>Bấm <strong>Đồng bộ ngay</strong> cho khoảng ngày đã phát sinh chứng từ.</li>
-      <li>Mở sổ chi tiết và F01. Khi cân, mới lập tờ khai và báo cáo.</li>
-    </ol>
-    <div class="vas-warn">
-      <strong>Làm trên dữ liệu thật</strong>
-      Ngày bắt đầu ghi sổ chỉ khai một lần, trước lần đồng bộ đầu. Đổi mốc sau khi đã có bút toán sẽ làm lệch số đầu kỳ và số phát sinh. <a href="#mau">Dữ liệu mẫu</a> dùng để học, không trộn vào công ty đang hạch toán thật.
+<section class="oe_container" id="hai-so" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">2. Hai l&#7899;p s&#7893;, &#273;&#7915;ng nh&#7847;m</h2>
+        <div class="row">
+            <div class="col-md-6 col-12" style="margin-bottom:16px;">
+                <div style="background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:20px 22px;">
+                    <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:0 0 8px 0;">S&#7893; v&#7853;n h&agrave;nh c&#7911;a Odoo</h3>
+                    <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">H&oacute;a &#273;&#417;n b&aacute;n, h&oacute;a &#273;&#417;n mua, phi&#7871;u kho, thanh to&aacute;n, chi ph&iacute;. N&#7857;m trong app K&#7871; to&aacute;n c&#7911;a Odoo. &#272;&acirc;y l&agrave; ch&#7913;ng t&#7915; g&#7889;c.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-12" style="margin-bottom:16px;">
+                <div style="background-color:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:20px 22px;">
+                    <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:0 0 8px 0;">S&#7893; VAS</h3>
+                    <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">B&uacute;t to&aacute;n vas.move, t&agrave;i kho&#7843;n VAS, s&#7893; nh&#7853;t k&yacute; VAS, k&#7871;t chuy&#7875;n, t&#7901; khai v&agrave; BCTC. Menu <strong>Connecta VAS</strong>. B&aacute;o c&aacute;o ph&aacute;p l&yacute; l&#7845;y s&#7889; t&#7915; l&#7899;p n&agrave;y.</p>
+                </div>
+            </div>
+        </div>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">H&oacute;a &#273;&#417;n &#273;&atilde; v&agrave;o s&#7893; Odoo ch&#432;a t&#7921; hi&#7879;n tr&ecirc;n B01a. Ph&#7843;i &#273;&#7891;ng b&#7897; sang b&uacute;t to&aacute;n VAS. Ng&agrave;y tr&ecirc;n ch&#7913;ng t&#7915; ph&#7843;i t&#7915; <strong>Ng&agrave;y b&#7855;t &#273;&#7847;u ghi s&#7893;</strong> tr&#7903; &#273;i. Ch&#7913;ng t&#7915; c&#361; h&#417;n m&#7889;c &#273;&oacute; b&#7883; b&#7887; qua.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">M&#7895;i b&uacute;t to&aacute;n VAS c&oacute; tr&#7841;ng th&aacute;i <strong>Nh&aacute;p</strong>, <strong>&#272;&atilde; ghi s&#7893;</strong> ho&#7863;c <strong>&#272;&atilde; &#273;&#7843;o</strong>. Ch&#7881; b&uacute;t to&aacute;n &#273;&atilde; ghi s&#7893; &#273;i v&agrave;o s&#7893; c&aacute;i v&agrave; b&aacute;o c&aacute;o. B&uacute;t to&aacute;n sai th&igrave; d&ugrave;ng <strong>&#272;&#7843;o b&uacute;t to&aacute;n</strong>, kh&ocirc;ng x&oacute;a ch&#7913;ng t&#7915; &#273;&atilde; ghi.</p>
     </div>
-  </div>
 </section>
 
-<section class="oe_container vas-section" id="menu">
-  <div class="vas-wrap">
-    <h2>5. Bản đồ menu</h2>
-    <p>App nằm ở menu gốc <strong>Connecta VAS</strong>.</p>
-    <table>
-      <thead><tr><th>Menu</th><th>Dùng khi</th></tr></thead>
-      <tbody>
-        <tr><td>Tổng quan</td><td>Xem nhanh doanh thu, chi phí, tiền, cơ cấu giá thành theo kỳ.</td></tr>
-        <tr><td>Nghiệp vụ</td><td>Lối vào theo quy trình: tiền, mua, bán, kho, tổng hợp, giá thành, thuế, vay, vốn. Có thêm danh sách <strong>Bút toán</strong> và <strong>Kết chuyển</strong>.</td></tr>
-        <tr><td>Sổ &amp; Báo cáo</td><td>Sổ chi tiết, F01, B01a, B02, B03, B09 và các bản đã lập.</td></tr>
-        <tr><td>Danh mục &amp; Số dư đầu kỳ</td><td>Tài khoản, sổ nhật ký, số dư đầu kỳ, điều kiện khấu trừ, chỉ tiêu báo cáo.</td></tr>
-        <tr><td>Cấu hình</td><td>Thiết lập công ty, chế độ, năm, kỳ, quy tắc định khoản, quy tắc kết chuyển, ánh xạ, đăng ký tờ khai.</td></tr>
-      </tbody>
-    </table>
-    <p>Trên app Kế toán của Odoo còn menu <strong>Nghiệp vụ VN</strong>: chuyển quỹ, ký quỹ, tạm ứng, trả nợ người lao động, nộp thuế nhập khẩu, trả lãi và trả gốc vay. Phiếu này ghi trên thanh toán Odoo, sau đó đồng bộ sang sổ VAS.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="thiet-lap">
-  <div class="vas-wrap">
-    <h2>6. Thiết lập công ty</h2>
-    <p>Đường dẫn: <strong>Connecta VAS → Cấu hình → Thiết lập</strong>. Các ô dưới đây theo từng công ty.</p>
-    <table>
-      <thead><tr><th>Ô</th><th>Cách chọn</th></tr></thead>
-      <tbody>
-        <tr><td>Chế độ kế toán</td><td>Thông tư 133. Mọi bút toán của công ty đóng dấu chế độ này.</td></tr>
-        <tr><td>Ngày bắt đầu ghi sổ</td><td>Mốc cắt. Chỉ chứng từ có ngày từ mốc này trở đi mới được đồng bộ.</td></tr>
-        <tr><td>Theo dõi hàng đi đường (TK 151)</td><td>Bật khi hóa đơn mua về trước, hàng về sau. Hóa đơn chưa nhập kho: Nợ 151 / Có 331. Khi phiếu nhập hoàn thành: Nợ 156 / Có 151. Tắt thì 156 chỉ ghi lúc nhận hàng.</td></tr>
-        <tr><td>Bóc tách khấu hao trong hàng tồn kho</td><td>Chính sách của doanh nghiệp, phải thuyết minh trên B09. Mặc định tắt. Khi bật, nhập số khấu hao đang nằm trong tồn kho cuối kỳ.</td></tr>
-        <tr><td>Có bán hàng không chịu thuế GTGT</td><td>Tắt: thuế đầu vào coi là dùng cho hoạt động chịu thuế. Bật: phải phân loại mục đích từng dòng thuế và phân bổ phần dùng chung.</td></tr>
-        <tr><td>TK quỹ nộp tiền quầy</td><td>Bên Nợ khi kết ca tiền mặt POS. Để trống thì hệ thống dùng 1111 và gắn cờ mặc định. Cờ này chặn khóa kỳ cho đến khi kế toán chọn tài khoản thật.</td></tr>
-        <tr><td>TK tạm rút/nộp két POS</td><td>Đối ứng phiếu rút hoặc nộp giữa ca. Để trống thì dùng 1388. Không dùng 131.</td></tr>
-        <tr><td>TK đối ứng hủy hàng</td><td>Bên Nợ phiếu hủy. Để trống thì dùng 811 và gắn cờ mặc định, chặn khóa kỳ. Phần mềm không tự chọn 632, 154 hay 138.</td></tr>
-      </tbody>
-    </table>
-    <p>Nút <strong>Đồng bộ ngay</strong> quét hóa đơn, xuất kho bán và thu tiền rồi sinh bút toán VAS theo quy tắc. Nút <strong>Nạp dữ liệu mẫu</strong> tạo hai công ty học, nói ở mục <a href="#mau">Dữ liệu mẫu</a>.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="danh-muc">
-  <div class="vas-wrap">
-    <h2>7. Danh mục và số dư đầu kỳ</h2>
-    <h3>Chế độ, năm, kỳ</h3>
-    <p><strong>Cấu hình → Chế độ kế toán</strong> xem chế độ đã cài. <strong>Năm tài chính</strong> khai từ ngày, đến ngày, trạng thái mở. <strong>Kỳ kế toán</strong> là từng tháng trong năm. Khóa kỳ khi đã kết chuyển, đã đối chiếu sổ và không còn sửa chứng từ trong kỳ.</p>
-    <h3>Tài khoản</h3>
-    <p><strong>Danh mục &amp; Số dư đầu kỳ → Danh mục tài khoản</strong> là hệ thống tài khoản VAS, không phải tài khoản kế toán gốc của Odoo. Tài khoản cha dùng để nhóm. Bút toán ghi vào tài khoản lá, ví dụ 5111 thay vì ghi thẳng vào 511 khi doanh nghiệp theo dõi chi tiết.</p>
-    <h3>Sổ nhật ký</h3>
-    <table>
-      <thead><tr><th>Mã</th><th>Tên</th><th>Việc</th></tr></thead>
-      <tbody>
-        <tr><td>BH</td><td>Sổ nhật ký bán hàng</td><td>Doanh thu, giảm trừ, thuế đầu ra từ bán hàng.</td></tr>
-        <tr><td>MH</td><td>Sổ nhật ký mua hàng</td><td>Mua hàng, thuế đầu vào.</td></tr>
-        <tr><td>THU</td><td>Sổ quỹ tiền mặt 111</td><td>Thu, chi tiền mặt.</td></tr>
-        <tr><td>NH</td><td>Sổ tiền gửi ngân hàng 112</td><td>Thu, chi qua ngân hàng.</td></tr>
-        <tr><td>KHO</td><td>Sổ nhật ký kho</td><td>Nhập, xuất, chuyển kho.</td></tr>
-        <tr><td>LUONG</td><td>Sổ nhật ký lương</td><td>Lương và các khoản theo lương khi có phân hệ lương.</td></tr>
-        <tr><td>TH</td><td>Sổ nhật ký chung</td><td>Bút toán tổng hợp, bút toán tay.</td></tr>
-        <tr><td>KC</td><td>Sổ kết chuyển cuối kỳ</td><td>Bút toán kết chuyển doanh thu, chi phí.</td></tr>
-        <tr><td>MOSO</td><td>Sổ mở sổ</td><td>Số dư đầu kỳ.</td></tr>
-      </tbody>
-    </table>
-    <h3>Số dư đầu kỳ</h3>
-    <ol class="vas-steps">
-      <li>Vào <strong>Danh mục &amp; Số dư đầu kỳ → Số dư đầu kỳ</strong>, tạo bộ số dư. Ngày là ngày mở sổ, trước hoặc bằng ngày bắt đầu ghi sổ.</li>
-      <li>Nhập từng dòng: tài khoản, đối tác nếu là 131 hoặc 331, số dư nợ hoặc số dư có. Có thể bấm <strong>Import Excel/CSV</strong> khi phiếu còn nháp.</li>
-      <li>Xem <strong>Chênh lệch</strong>. Chỉ xác nhận khi chênh lệch bằng 0.</li>
-      <li>Bấm <strong>Xác nhận</strong>. Hệ thống ghi một bút toán mở sổ trên sổ MOSO.</li>
-    </ol>
-    <p>Muốn sửa sau khi đã xác nhận: bấm <strong>Mở lại</strong>. Phần mềm đảo bút toán mở sổ cũ và trả bộ số dư về nháp.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="anh-xa">
-  <div class="vas-wrap">
-    <h2>8. Ánh xạ tài khoản và quy tắc định khoản</h2>
-    <h3>Ánh xạ theo hàng hóa</h3>
-    <p><strong>Cấu hình → Ánh xạ tài khoản → Sản phẩm &amp; nhóm sản phẩm</strong>. Mỗi nhóm hàng khai tài khoản doanh thu, giá vốn, kho, thuế tương ứng trên danh mục VAS. Khi đồng bộ hóa đơn, dòng hàng lấy tài khoản từ ánh xạ này.</p>
-    <p><strong>Rà soát cấu hình</strong> liệt kê nhóm sản phẩm đang có hàng nhưng chưa khai ánh xạ. Bộ lọc mặc định chỉ hiện nhóm còn thiếu. Bỏ lọc để xem cả nhóm đã khai.</p>
-    <h3>Quy tắc định khoản</h3>
-    <p><strong>Cấu hình → Quy tắc định khoản</strong>. Mỗi quy tắc gắn một loại sự kiện, ví dụ hóa đơn bán, phiếu xuất, thanh toán, và một điều kiện. Các dòng quy tắc chỉ tài khoản nợ, tài khoản có và cách lấy số tiền.</p>
-    <p>Thứ tự quy tắc có ý nghĩa: quy tắc đứng trước được xét trước. Tắt quy tắc bằng cách bỏ active, đừng xóa quy tắc chuẩn nếu chưa có quy tắc thay.</p>
-    <h3>Quy tắc kết chuyển</h3>
-    <p><strong>Cấu hình → Quy tắc kết chuyển</strong> đã có bộ Thông tư 133: kết chuyển doanh thu, giá vốn, chi phí vào xác định kết quả. Sửa khi doanh nghiệp thêm tài khoản chi tiết. Phiếu kết chuyển cuối kỳ đọc đúng danh sách này.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="dong-bo">
-  <div class="vas-wrap">
-    <h2>9. Đồng bộ chứng từ từ Odoo sang sổ VAS</h2>
-    <p>Nguồn thường gặp: hóa đơn bán, hóa đơn mua, phiếu xuất kho bán, phiếu nhập kho mua, thanh toán, chi phí, chi phí mua hàng phân bổ, và khi có cài thêm thì cả POS và bảng lương.</p>
-    <ol class="vas-steps">
-      <li>Trên Odoo, chứng từ nguồn phải đã vào sổ. Hóa đơn nháp không đồng bộ.</li>
-      <li>Ngày chứng từ phải từ ngày bắt đầu ghi sổ trở đi, và kỳ VAS của ngày đó đang mở.</li>
-      <li>Vào <strong>Nghiệp vụ → Bút toán</strong>, bấm <strong>Đồng bộ ngay</strong> trên đầu danh sách, hoặc bấm nút cùng tên trong Thiết lập.</li>
-      <li>Mở bút toán mới. Cột <strong>Tham chiếu nguồn</strong> trỏ về hóa đơn hoặc phiếu kho. Diễn giải và số tiền phải khớp chứng từ gốc.</li>
-      <li>Bút toán đồng bộ thường đã ghi sổ. Nếu một dòng còn nháp, mở phiếu và bấm <strong>Ghi sổ</strong> sau khi sửa cho cân.</li>
-    </ol>
-    <p>Hủy hoặc đảo chứng từ gốc thì lần đồng bộ sau tạo bút toán đảo bên VAS. Không sửa tay số tiền trên bút toán đã đồng bộ nếu chứng từ gốc vẫn còn: lần đồng bộ sau sẽ lệch. Sửa chứng từ gốc, rồi đồng bộ lại.</p>
-    <p>Bút toán tay dùng khi việc không có chứng từ Odoo: mở <strong>Bút toán</strong>, tạo mới, chọn sổ TH, ngày, diễn giải, hai dòng nợ và có. Tổng nợ bằng tổng có thì bấm <strong>Ghi sổ</strong>.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="nghiep-vu">
-  <div class="vas-wrap">
-    <h2>10. Làm việc theo menu Nghiệp vụ</h2>
-    <p><strong>Nghiệp vụ → Tất cả nghiệp vụ</strong> là bàn tổng: từng ô là một quy trình, bấm vào để mở đúng màn hình. Các menu con là lối tắt.</p>
-    <table>
-      <thead><tr><th>Menu</th><th>Việc kế toán làm ở đây</th></tr></thead>
-      <tbody>
-        <tr><td>Tiền mặt</td><td>Thu, chi quỹ 111. Đối chiếu với sổ THU và sổ quỹ.</td></tr>
-        <tr><td>Tiền gửi</td><td>Thu, chi 112. Đối chiếu sổ phụ ngân hàng với sổ NH.</td></tr>
-        <tr><td>Mua hàng</td><td>Hóa đơn mua, nhập kho, thuế đầu vào, hàng đi đường 151 nếu đã bật.</td></tr>
-        <tr><td>Bán hàng</td><td>Hóa đơn bán, giá vốn, thuế đầu ra, giảm trừ doanh thu.</td></tr>
-        <tr><td>Kho</td><td>Nhập, xuất, chuyển, hủy hàng. Hủy hàng đi vào tài khoản đã khai ở Thiết lập.</td></tr>
-        <tr><td>Tổng hợp</td><td>Bút toán khác, chi phí trả trước, bù trừ công nợ, và bước sang kết chuyển.</td></tr>
-        <tr><td>Sản xuất &amp; Giá thành</td><td>Khoản mục, đối tượng tập hợp, kỳ tính giá, phân bổ, dở dang.</td></tr>
-        <tr><td>Thuế</td><td>Tờ khai 01/GTGT, bảng kê, phân loại thuế đầu vào.</td></tr>
-        <tr><td>Vay</td><td>Khế ước, lãi dự chi, trả lãi, trả gốc.</td></tr>
-        <tr><td>Vốn</td><td>Góp vốn, góp vốn bằng hiện vật, phân phối lợi nhuận và các quỹ.</td></tr>
-      </tbody>
-    </table>
-    <h3>Một vòng bán hàng</h3>
-    <ol class="vas-steps">
-      <li>Xác nhận đơn và xuất kho trên Odoo. Phiếu xuất hoàn thành thì giá vốn có căn cứ.</li>
-      <li>Xuất hóa đơn và vào sổ hóa đơn.</li>
-      <li>Thu tiền, vào sổ thanh toán.</li>
-      <li>Đồng bộ VAS.</li>
-      <li>Trên sổ chi tiết, kiểm tra 131, 511, 33311, 632, 156 và 111 hoặc 112. Số thuế đầu ra khớp tiền thuế trên hóa đơn.</li>
-    </ol>
-    <h3>Một vòng mua hàng</h3>
-    <ol class="vas-steps">
-      <li>Nhận hóa đơn nhà cung cấp. Nếu hàng chưa về và đã bật theo dõi 151, bút toán đi qua 151.</li>
-      <li>Xác nhận phiếu nhập khi hàng về. Bút toán chuyển 151 sang 156, hoặc ghi thẳng 156 nếu không theo dõi hàng đi đường.</li>
-      <li>Nếu có chi phí vận chuyển, bảo hiểm, thuế nhập khẩu: ghi landed cost trên Odoo, khai thêm <strong>Landed cost — thuế phải nộp</strong> khi khoản đó là thuế phải nộp chứ không phải chi phí cộng vào giá.</li>
-      <li>Đồng bộ, rồi đối chiếu 331, 1331, 156.</li>
-    </ol>
-    <h3>Chi phí trả trước trên hóa đơn mua</h3>
-    <p>Trên hóa đơn mua của Odoo, dòng hàng có ô <strong>Chi phí trả trước</strong> và <strong>Số tháng phân bổ</strong>. Bật khi khoản phải đưa vào 242 rồi phân bổ dần, ví dụ bảo hiểm, thuê nhà trả trước. Sau khi đồng bộ, theo dõi trên <strong>Nghiệp vụ → Tài sản / Phân bổ</strong>.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="nghiep-vu-vn">
-  <div class="vas-wrap">
-    <h2>11. Nghiệp vụ VN trên app Kế toán</h2>
-    <p>Menu <strong>Nghiệp vụ VN</strong> nằm trong Kế toán Odoo, không nằm trong Connecta VAS. Mỗi mục là một danh sách phiếu thu hoặc phiếu chi đã gắn nhãn nghiệp vụ. Tạo phiếu, chọn đối tác, số tiền, nhật ký tiền, rồi vào sổ. Sau đó đồng bộ sang VAS.</p>
-    <table>
-      <thead><tr><th>Phiếu</th><th>Nội dung</th></tr></thead>
-      <tbody>
-        <tr><td>Chuyển quỹ nội bộ</td><td>Tiền mặt sang ngân hàng hoặc ngược lại. Không phát sinh doanh thu, chi phí.</td></tr>
-        <tr><td>Ký quỹ mang đi</td><td>Đặt cọc, ký quỹ chi ra.</td></tr>
-        <tr><td>Nhận ký quỹ, ký cược</td><td>Nhận đặt cọc của khách hoặc đối tác.</td></tr>
-        <tr><td>Tạm ứng nhân viên</td><td>Chi tạm ứng, theo dõi trên 141.</td></tr>
-        <tr><td>Hoàn tạm ứng</td><td>Nhân viên nộp lại tiền thừa.</td></tr>
-        <tr><td>Trả nợ người lao động</td><td>Chi trả các khoản phải trả người lao động.</td></tr>
-        <tr><td>Nộp GTGT hàng nhập khẩu</td><td>Nộp thuế GTGT hàng nhập đã kê khai.</td></tr>
-        <tr><td>Trả lãi vay</td><td>Chi tiền lãi. Khác với bút toán dự chi lãi cuối kỳ.</td></tr>
-        <tr><td>Trả gốc vay</td><td>Nợ 341 / Có 111 hoặc 112.</td></tr>
-      </tbody>
-    </table>
-    <p>Chi phí nhân viên trên phân hệ Chi phí có thêm thông tin tạm ứng VAS. Quyết toán tạm ứng gắn phiếu chi phí với khoản đã ứng, tránh ghi hai lần.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="so">
-  <div class="vas-wrap">
-    <h2>12. Sổ chi tiết và bảng cân đối số phát sinh</h2>
-    <h3>Sổ chi tiết tài khoản</h3>
-    <p><strong>Sổ &amp; Báo cáo → Sổ chi tiết tài khoản</strong>. Chọn tài khoản, từ ngày, đến ngày. Có thể ẩn bút toán đã đảo. Dòng đầu là số dư đầu, giữa là phát sinh, cuối là số dư cuối. Bấm một dòng để mở bút toán.</p>
-    <p>In PDF hoặc xuất Excel từ màn sổ khi cần lưu hồ sơ. Sổ chi tiết là chỗ đối chiếu khi một chỉ tiêu báo cáo nhìn lạ: mở đúng tài khoản, đúng kỳ, cộng lại.</p>
-    <h3>F01</h3>
-    <p><strong>Sổ &amp; Báo cáo → Bảng cân đối số phát sinh (F01)</strong>. Chọn kỳ. Bốn cột số dư đầu, phát sinh nợ, phát sinh có, số dư cuối phải cân: tổng nợ bằng tổng có ở cả số dư và phát sinh. F01 lệch thì chưa lập BCTC.</p>
-    <p>Nguyên nhân lệch hay gặp: bút toán nháp chưa ghi, đồng bộ thiếu một vế, số dư đầu kỳ chưa xác nhận, hoặc kỳ bị trộn chứng từ của công ty khác. Kiểm tra thanh công ty trước khi tìm lệch trong sổ.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="ket-chuyen">
-  <div class="vas-wrap">
-    <h2>13. Kết chuyển cuối kỳ</h2>
-    <p>Kết chuyển đưa doanh thu và chi phí sang tài khoản xác định kết quả, theo quy tắc Thông tư 133. Làm sau khi F01 đã cân và các bút toán khấu hao, phân bổ, giá thành, lãi vay của kỳ đã ghi sổ.</p>
-    <ol class="vas-steps">
-      <li>Vào <strong>Nghiệp vụ → Kết chuyển</strong>, tạo phiếu.</li>
-      <li>Chọn <strong>Kết chuyển đến ngày</strong>, thường là ngày cuối tháng. Cuối năm thì bật thêm cờ kết chuyển năm.</li>
-      <li>Điền diễn giải, ngày hạch toán, ngày chứng từ.</li>
-      <li>Bấm <strong>Lấy dữ liệu</strong>. Các dòng hiện theo quy tắc kết chuyển: tài khoản nguồn, tài khoản đích, số tiền.</li>
-      <li>Đọc cảnh báo trên phiếu. Sửa sổ nếu một tài khoản doanh thu hoặc chi phí chưa có quy tắc.</li>
-      <li>Bấm <strong>Ghi sổ</strong>. Bút toán nằm trên sổ KC.</li>
-    </ol>
-    <p>Phiếu đã ghi muốn hủy: bấm <strong>Đảo</strong>. Thao tác đảo cả chứng từ trong lô và hủy phiếu. Phiếu đang sẵn sàng nhưng chưa ghi thì dùng <strong>Hủy (về nháp)</strong>.</p>
-    <p>Sau kết chuyển, mở lại F01. Các tài khoản loại 5, 6, 7, 8 trong kỳ phải hết số dư, trừ tài khoản doanh nghiệp chủ đích để lại. Lợi nhuận trong kỳ nằm ở tài khoản xác định kết quả, chờ phân phối nếu là cuối năm.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="thue">
-  <div class="vas-wrap">
-    <h2>14. Thuế GTGT</h2>
-    <h3>Chuẩn bị</h3>
-    <ol class="vas-steps">
-      <li><strong>Cấu hình → Đăng ký tờ khai sử dụng</strong>: kỳ kê khai tháng hoặc quý, mẫu đang dùng.</li>
-      <li><strong>Cấu hình → Phương pháp tính thuế GTGT</strong>: khấu trừ hoặc trực tiếp trên doanh thu. Doanh nghiệp nhỏ theo Thông tư 133 vẫn phải khớp với đăng ký thuế thật.</li>
-      <li>Nếu có hàng hóa thuộc diện giảm thuế: kiểm tra <strong>Danh mục không được giảm (NQ 204)</strong> và cờ trên sản phẩm.</li>
-      <li>Nếu có bán hàng không chịu thuế: bật ô tương ứng ở Thiết lập, rồi phân loại từng dòng thuế đầu vào.</li>
-    </ol>
-    <h3>Phân loại thuế đầu vào</h3>
-    <p>Trong tờ khai, tab <strong>Phân loại thuế đầu vào</strong>, hoặc danh sách điều kiện khấu trừ. Mỗi dòng thuế có kết quả <strong>ĐẠT</strong>, <strong>KHÔNG ĐẠT</strong> hoặc <strong>CHỜ ĐẾN HẠN</strong>. Dòng chưa đủ điều kiện khấu trừ không đưa vào chỉ tiêu được khấu trừ của kỳ.</p>
-    <p>Điều kiện nằm ở <strong>Danh mục → Điều kiện khấu trừ</strong>: ngưỡng tiền, căn cứ so sánh, ngày hiệu lực. Sửa mục đích hàng loạt bằng hành động <strong>Sửa mục đích hàng loạt</strong> trên danh sách dòng thuế.</p>
-    <h3>Lập tờ khai 01/GTGT</h3>
-    <p>Menu <strong>Nghiệp vụ → Thuế → Tờ khai 01/GTGT</strong>.</p>
-    <ol class="vas-steps">
-      <li>Tạo tờ khai, chọn kỳ từ ngày đến ngày đúng kỳ kê khai.</li>
-      <li>Bấm <strong>Lập lại số</strong>. Chỉ tiêu trên mặt tờ khai được tính từ sổ VAS.</li>
-      <li>Mở tab <strong>Bảng kê bán ra</strong> và <strong>Bảng kê mua vào</strong>. Đối chiếu từng hóa đơn với chứng từ gốc: ký hiệu, số, ngày, tên người mua hoặc người bán, doanh thu chưa thuế, tiền thuế.</li>
-      <li>Tab <strong>Phụ lục giảm thuế NQ 204</strong> khi kỳ có hàng được giảm.</li>
-      <li>Khi số đã khớp, bấm <strong>Đánh dấu đã lập</strong>.</li>
-      <li>Sau khi nộp cho cơ quan thuế, bấm <strong>Đã nộp</strong>. Khi có chấp nhận, bấm <strong>CQT chấp nhận</strong>.</li>
-    </ol>
-    <p>Tờ khai đã nộp muốn điều chỉnh: bấm <strong>Khai bổ sung</strong>. Tờ bổ sung có tab giải trình 01-1/KHBS. Dùng <strong>Lập giải trình</strong> để dựng phần giải trình, và <strong>Đẩy [37]/[38] kỳ phát hiện</strong> khi số điều chỉnh phải đưa vào kỳ phát hiện ra sai sót.</p>
-    <p>Muốn sửa tờ khai đã lập nhưng chưa nộp: <strong>Về nháp</strong>, sửa sổ nếu cần, rồi <strong>Lập lại số</strong>.</p>
-    <h3>GTGT hàng nhập khẩu và các việc kèm</h3>
-    <ul>
-      <li><strong>GTGT hàng nhập khẩu</strong>: theo dõi thuế GTGT nhập khẩu tách khỏi hóa đơn nội địa, để bảng kê mua vào không gộp nhầm.</li>
-      <li><strong>Điều chỉnh trả chậm GTGT</strong>: các khoản thuế đầu vào chưa đến hạn khấu trừ.</li>
-      <li><strong>Rà soát đổi mục đích GTGT</strong>: hàng đã khấu trừ rồi chuyển sang dùng cho hoạt động không chịu thuế, hoặc ngược lại.</li>
-      <li><strong>Tổng hợp GTGT năm</strong>: đối chiếu cả năm trước khi khóa sổ.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="gia-thanh">
-  <div class="vas-wrap">
-    <h2>15. Giá thành</h2>
-    <p>Dùng khi doanh nghiệp sản xuất hoặc gia công và cần tập hợp chi phí theo đối tượng, phân bổ chi phí chung, xác định dở dang và giá thành phẩm.</p>
-    <ol class="vas-steps">
-      <li><strong>Nghiệp vụ → Sản xuất &amp; Giá thành</strong>. Khai <strong>Khoản mục chi phí</strong>: nguyên vật liệu, nhân công, sản xuất chung. Hệ thống có sẵn khoản mục chuẩn theo công ty.</li>
-      <li>Khai <strong>Đối tượng tập hợp chi phí</strong>: đơn hàng, công trình, phân xưởng hoặc thành phẩm, tùy cách doanh nghiệp tập hợp.</li>
-      <li><strong>Cấu hình kho giá thành</strong> nếu kho thành phẩm và kho sản xuất cần tách tài khoản.</li>
-      <li>Khai <strong>Cấu hình phân bổ</strong>: chi phí chung phân bổ theo tiêu thức nào, hệ số từng đối tượng. Có thể nhập hệ số từ file.</li>
-      <li>Nhập <strong>Dở dang đầu kỳ</strong> một lần khi đưa sổ cũ vào.</li>
-      <li>Tạo <strong>Kỳ tính giá thành</strong> trùng kỳ kế toán. Chạy lượt phân bổ. Kiểm tra bảng kết quả trên <strong>Kết quả kỳ tính giá thành</strong>.</li>
-      <li>Nhập <strong>Dở dang cuối kỳ</strong> trước khi chốt giá thành phẩm.</li>
-      <li>Khi có người duyệt giá thành: chuyển kỳ sang chờ duyệt, người có quyền duyệt mới cho ghi sổ.</li>
-    </ol>
-    <p><strong>Phiếu xử lý vượt định mức</strong> dùng khi doanh nghiệp so sánh định mức và thực tế. Có thể gợi ý từ BOM nếu có phân hệ sản xuất. Xác nhận số chênh lệch, ghi sổ, và tạo phiếu theo dõi nếu khoản phải xử lý tiếp. Tài khoản hạch toán phần vượt lấy từ <strong>TK xử lý vượt định mức</strong>.</p>
-    <p><strong>Dự phòng giảm giá hàng tồn kho</strong> lập cuối kỳ khi giá trị thuần có thể thực hiện thấp hơn giá gốc. Ghi sổ dự phòng trước khi kết chuyển chi phí.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="tai-san">
-  <div class="vas-wrap">
-    <h2>16. Tài sản, vay, vốn, công nợ</h2>
-    <h3>Tài sản và phân bổ</h3>
-    <p><strong>Nghiệp vụ → Tài sản / Phân bổ</strong>. Mỗi thẻ có nguyên giá, thời gian, ngày bắt đầu, tài khoản nguyên giá, tài khoản hao mòn và tài khoản chi phí. Xác nhận thẻ khi thông tin đủ. Cuối kỳ, trên <strong>Kỳ kế toán</strong>, chạy hành động <strong>Sinh khấu hao &amp; phân bổ kỳ</strong>. Bút toán vào sổ KC hoặc sổ được khai trên thẻ.</p>
-    <p>Công cụ dụng cụ phân bổ một lần hoặc nhiều kỳ khai trên cùng loại thẻ, chọn cách phân bổ tương ứng. Không vừa khấu hao trên phân hệ tài sản của Odoo vừa chạy thẻ VAS cho cùng một tài sản.</p>
-    <h3>Vay</h3>
-    <p><strong>Nghiệp vụ → Khoản vay</strong>. Nhập gốc, lãi suất, ngày, cách tính ngày. Trả gốc và trả lãi bằng tiền thì dùng phiếu trong <strong>Nghiệp vụ VN</strong>. Lãi dự chi cuối kỳ: mở kỳ kế toán, chạy <strong>Sinh lãi vay kỳ</strong>. Đối chiếu 341 và chi phí lãi trên sổ chi tiết trước khi kết chuyển.</p>
-    <h3>Vốn</h3>
-    <p><strong>Góp vốn bằng hiện vật</strong> ghi nhận tài sản đưa vào và vốn góp, có biên bản định giá. <strong>Phân phối lợi nhuận / quỹ</strong> làm sau khi kết chuyển năm và đã xác định lợi nhuận: trích quỹ, chia lợi nhuận. Ghi sổ phiếu khi hội đồng đã quyết định số tiền.</p>
-    <h3>Công nợ</h3>
-    <p><strong>Tuổi nợ phải thu (131)</strong> và <strong>Tuổi nợ phải trả (331)</strong> nhóm số dư theo hạn. Dùng để đòi nợ và cân đối thanh toán, không thay sổ chi tiết.</p>
-    <p><strong>Bù trừ công nợ</strong> khi cùng một đối tác vừa là khách vừa là nhà cung cấp. Lập phiếu bù trừ, ghi sổ, rồi đối chiếu lại 131 và 331 của đối tác đó. Số còn lại mới là số phải thu hoặc phải trả thật.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="bctc">
-  <div class="vas-wrap">
-    <h2>17. Báo cáo tài chính</h2>
-    <p>Lập khi kỳ đã kết chuyển và F01 cân. Mỗi báo cáo có ba cửa trên menu <strong>Sổ &amp; Báo cáo</strong>: màn xem, lập bản mới, và danh sách bản đã lập.</p>
-    <table>
-      <thead><tr><th>Báo cáo</th><th>Menu xem</th><th>Ý nghĩa với kế toán</th></tr></thead>
-      <tbody>
-        <tr><td>B01a</td><td>Bảng cân đối kế toán (B01a)</td><td>Tài sản bằng nguồn vốn. Số cuối kỳ khớp sổ các tài khoản loại 1, 2, 3, 4 sau kết chuyển.</td></tr>
-        <tr><td>B02</td><td>Báo cáo KQKD (B02)</td><td>Doanh thu, giá vốn, chi phí, lợi nhuận trong kỳ. Khớp các tài khoản loại 5, 6, 7, 8 trước khi kết chuyển, và khớp kết quả sau kết chuyển.</td></tr>
-        <tr><td>B03</td><td>Báo cáo LCTT (B03)</td><td>Tiền vào, tiền ra theo hoạt động. Số tiền đầu kỳ và cuối kỳ khớp 111 và 112 trên B01a.</td></tr>
-        <tr><td>B09</td><td>Bản thuyết minh (B09)</td><td>Thuyết minh số liệu và chính sách. Một phần lấy từ sổ, một phần do kế toán điền.</td></tr>
-      </tbody>
-    </table>
-    <ol class="vas-steps">
-      <li>Vào <strong>Lập B01a mới</strong> (tương tự với B02, B03, B09). Chọn kỳ, bấm <strong>Lập báo cáo</strong>.</li>
-      <li>Mở bản vừa lập bằng <strong>Xem báo cáo</strong>. Đọc từng chỉ tiêu. Chỉ tiêu nào lệch thì nhảy sang sổ chi tiết của tài khoản tương ứng, đừng sửa số trên mặt báo cáo.</li>
-      <li>Với B09, vào <strong>Nội dung người điền B09</strong> để ghi chính sách kế toán, thuyết minh khoản mục và các thông tin không lấy được từ sổ.</li>
-      <li>Khi bộ bốn báo cáo khớp nhau, bấm <strong>Đánh dấu đã nộp</strong> trên bản đã chốt.</li>
-      <li>Cần làm lại vì sửa sổ: <strong>Lập lại</strong>. Bản cũ vẫn còn để đối chiếu.</li>
-    </ol>
-    <p>Chỉ tiêu báo cáo nằm ở <strong>Danh mục → Chỉ tiêu báo cáo tài chính</strong>. Sửa công thức chỉ khi doanh nghiệp thêm tài khoản chi tiết và đã hiểu chỉ tiêu đó cộng những tài khoản nào. Sai công thức làm báo cáo lệch dù sổ vẫn đúng.</p>
-    <div class="vas-note">
-      <strong>Khớp chéo tối thiểu</strong>
-      Tiền trên B01a bằng tiền cuối kỳ trên B03. Lợi nhuận sau thuế trên B02 đi vào lợi nhuận chưa phân phối trên B01a. Thuế GTGT còn phải nộp hoặc còn được khấu trừ trên B01a khớp tờ khai kỳ cuối cùng của niên độ.
+<section class="oe_container" id="quyen" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">3. Ai &#273;&#432;&#7907;c v&agrave;o</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">V&agrave;o <strong>C&agrave;i &#273;&#7863;t &rarr; Ng&#432;&#7901;i d&ugrave;ng</strong>, m&#7903; user, ph&#7847;n quy&#7873;n <strong>K&#7871; to&aacute;n VAS</strong>.</p>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 16px 0;">
+            <tr>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">Nh&oacute;m</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">&#272;&#432;&#7907;c l&agrave;m</th>
+            </tr>
+            <tr>
+                <td style="text-align:left;color:#1e293b;font-size:16px;line-height:24px;padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;">K&#7871; to&aacute;n VAS</td>
+                <td style="text-align:left;color:#1e293b;font-size:16px;line-height:24px;padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;">Xem danh m&#7909;c, ghi b&uacute;t to&aacute;n, &#273;&#7891;ng b&#7897;, l&#7853;p s&#7893; v&agrave; t&#7901; khai. K&egrave;m quy&#7873;n k&#7871; to&aacute;n vi&ecirc;n c&#7911;a Odoo.</td>
+            </tr>
+            <tr>
+                <td style="text-align:left;color:#1e293b;font-size:16px;line-height:24px;padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;">Qu&#7843;n tr&#7883; K&#7871; to&aacute;n VAS</td>
+                <td style="text-align:left;color:#1e293b;font-size:16px;line-height:24px;padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;">S&#7917;a ch&#7871; &#273;&#7897;, quy t&#7855;c, kh&oacute;a c&#7845;u h&igrave;nh, duy&#7879;t ph&#7847;n qu&#7843;n tr&#7883;. T&agrave;i kho&#7843;n qu&#7843;n tr&#7883; h&#7879; th&#7889;ng &#273;&#432;&#7907;c g&aacute;n nh&oacute;m n&agrave;y khi c&agrave;i module.</td>
+            </tr>
+            <tr>
+                <td style="text-align:left;color:#1e293b;font-size:16px;line-height:24px;padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;">Ng&#432;&#7901;i duy&#7879;t gi&aacute; th&agrave;nh</td>
+                <td style="text-align:left;color:#1e293b;font-size:16px;line-height:24px;padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;">Duy&#7879;t k&#7923; t&iacute;nh gi&aacute; th&agrave;nh khi doanh nghi&#7879;p b&#7853;t quy tr&igrave;nh duy&#7879;t.</td>
+            </tr>
+        </table>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">D&#7919; li&#7879;u t&aacute;ch theo c&ocirc;ng ty. User ph&#7843;i &#273;&#432;&#7907;c ph&eacute;p v&agrave;o &#273;&uacute;ng c&ocirc;ng ty tr&ecirc;n thanh c&ocirc;ng ty g&oacute;c ph&#7843;i. &#272;&#7893;i c&ocirc;ng ty l&agrave; &#273;&#7893;i to&agrave;n b&#7897; s&#7893; &#273;ang xem.</p>
     </div>
-  </div>
 </section>
 
-<section class="oe_container vas-section" id="mau">
-  <div class="vas-wrap">
-    <h2>18. Dữ liệu mẫu để nhìn cho rõ</h2>
-    <p>Database cài module từ Ứng dụng không tự có bút toán. Danh mục Thông tư 133 vẫn được nạp. Muốn thấy sổ và báo cáo có số, dùng dữ liệu mẫu.</p>
-    <ol class="vas-steps">
-      <li>Nâng cấp module để có nút mới, rồi tải lại trình duyệt.</li>
-      <li>Vào <strong>Connecta VAS → Cấu hình → Thiết lập</strong>.</li>
-      <li>Bấm <strong>Nạp dữ liệu mẫu</strong>.</li>
-      <li>Phần mềm tạo hai công ty và chuyển sang công ty <strong>W11-Thử BCTC</strong>. Nếu thanh công ty chưa hiện tên này, bật công ty đó trong bộ chọn công ty.</li>
-    </ol>
-    <table>
-      <thead><tr><th>Công ty</th><th>Dùng để xem</th></tr></thead>
-      <tbody>
-        <tr>
-          <td>W11-Thử BCTC</td>
-          <td>Sổ năm 2026, Tổng quan, sổ chi tiết, F01 và B01a, B02, B03, B09. Có tiền mặt và tiền gửi đầu kỳ, doanh thu, chi phí, lãi vay, thuế và các bút toán thuyết minh.</td>
-        </tr>
-        <tr>
-          <td>W10-Thử Kết Chuyển</td>
-          <td>Bút toán tháng 6 và tháng 12: doanh thu, giá vốn, chi phí bán hàng, chi phí quản lý, thuế GTGT. Dùng để bấm kết chuyển thử.</td>
-        </tr>
-      </tbody>
-    </table>
-    <p>Trên W11, mở Tổng quan và chọn kỳ trong năm 2026. Rồi mở F01 cùng kỳ, sau đó mở B02. Ba màn phải kể cùng một câu chuyện doanh thu và chi phí. Trên W10, tạo phiếu kết chuyển đến ngày 30/06/2026, bấm Lấy dữ liệu, đọc dòng, rồi ghi sổ nếu muốn thấy sổ KC.</p>
-    <p>Nút nạp mẫu chạy lại không nhân đôi bút toán đã có. Nó không ghi vào công ty đang hạch toán thật. Muốn quay về công ty thật, đổi công ty trên thanh công ty.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="thu-tu">
-  <div class="vas-wrap">
-    <h2>19. Thứ tự cuối tháng và cuối năm</h2>
-    <ol class="vas-steps">
-      <li>Khóa nhập liệu bên bán hàng, mua hàng, kho cho những ngày trong kỳ.</li>
-      <li>Đối chiếu hóa đơn Odoo, phiếu kho, sao kê ngân hàng, sổ quỹ.</li>
-      <li>Đồng bộ VAS. Xử lý hết bút toán nháp.</li>
-      <li>Phân loại thuế đầu vào nếu có hoạt động không chịu thuế.</li>
-      <li>Chạy khấu hao, phân bổ chi phí trả trước, lãi vay, phân bổ giá thành, dự phòng tồn kho, xử lý vượt định mức nếu có.</li>
-      <li>In sổ chi tiết các tài khoản tiền, công nợ, thuế, doanh thu, chi phí. Lập F01 và cân.</li>
-      <li>Kết chuyển đến ngày cuối kỳ. Lập lại F01. Tài khoản doanh thu và chi phí hết số dư.</li>
-      <li>Lập tờ khai 01/GTGT, bảng kê, đối chiếu, đánh dấu đã lập rồi nộp.</li>
-      <li>Lập B01a, B02, B03. Điền phần chữ của B09. Khớp chéo tiền, lợi nhuận và thuế.</li>
-      <li>Đánh dấu báo cáo đã nộp. Khóa kỳ kế toán.</li>
-    </ol>
-    <p>Cuối năm, thêm: kết chuyển năm, phân phối lợi nhuận và quỹ, tổng hợp GTGT cả năm, đối chiếu số dư sang số dư đầu năm sau. Số dư đầu năm sau chính là số cuối năm trên B01a, không nhập lại tay nếu sổ đã khóa đúng.</p>
-  </div>
-</section>
-
-<section class="oe_container vas-section" id="loi">
-  <div class="vas-wrap">
-    <h2>20. Khi màn hình trống hoặc số không ra</h2>
-    <table>
-      <thead><tr><th>Hiện tượng</th><th>Việc làm</th></tr></thead>
-      <tbody>
-        <tr><td>Vào Connecta VAS bị lỗi không tìm thấy hành động</td><td>Khởi động lại Odoo sau khi nâng cấp module, rồi tải lại trang bằng Ctrl+Shift+R. Trình duyệt đang giữ file JavaScript cũ.</td></tr>
-        <tr><td>Menu có, danh sách bút toán trống</td><td>Đang đứng nhầm công ty, hoặc chưa đồng bộ, hoặc ngày bắt đầu ghi sổ nằm sau mọi chứng từ.</td></tr>
-        <tr><td>Đồng bộ xong vẫn thiếu hóa đơn</td><td>Hóa đơn chưa vào sổ, ngày hóa đơn trước mốc ghi sổ, hoặc nhóm sản phẩm chưa có ánh xạ nên quy tắc không tạo được dòng.</td></tr>
-        <tr><td>F01 không cân</td><td>Còn bút toán nháp, số dư đầu kỳ chưa xác nhận, hoặc một bút toán bị đảo một vế. Lọc sổ nhật ký chung và sổ kết chuyển trong kỳ.</td></tr>
-        <tr><td>Báo cáo ra số 0</td><td>Chưa kết chuyển, chọn sai kỳ, hoặc đang xem bản snapshot của công ty khác.</td></tr>
-        <tr><td>Không khóa được kỳ</td><td>Còn cờ tài khoản mặc định ở quỹ POS hoặc tài khoản hủy hàng. Vào Thiết lập, chọn tài khoản thật.</td></tr>
-        <tr><td>Icon menu bị ô trống</td><td>Ảnh hưởng hiển thị. Số liệu và nút bấm vẫn dùng được.</td></tr>
-      </tbody>
-    </table>
-    <div class="vas-warn">
-      <strong>Số trên báo cáo là số của sổ VAS</strong>
-      Hướng dẫn này mô tả cách vận hành đúng trình tự. Trước khi nộp cơ quan thuế hoặc phát hành báo cáo chính thức, kế toán phụ trách vẫn phải đối chiếu sổ chi tiết, tờ khai và bốn báo cáo với chứng từ gốc của doanh nghiệp.
+<section class="oe_container" id="bat-dau" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">4. B&#7855;t &#273;&#7847;u l&#7847;n &#273;&#7847;u</h2>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">C&agrave;i module <strong>Connecta VAS</strong> t&#7915; danh s&aacute;ch &#7912;ng d&#7909;ng. C&#7847;n c&aacute;c module K&#7871; to&aacute;n, Kho, B&aacute;n h&agrave;ng, Mua h&agrave;ng, Chi ph&iacute;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">G&aacute;n nh&oacute;m <strong>K&#7871; to&aacute;n VAS</strong> cho ng&#432;&#7901;i l&agrave;m s&#7893;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Ch&#7885;n &#273;&uacute;ng c&ocirc;ng ty l&agrave;m vi&#7879;c.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">M&#7903; <strong>Connecta VAS &rarr; C&#7845;u h&igrave;nh &rarr; Thi&#7871;t l&#7853;p</strong>. Ch&#7885;n ch&#7871; &#273;&#7897; k&#7871; to&aacute;n v&agrave; khai ng&agrave;y b&#7855;t &#273;&#7847;u ghi s&#7893;. L&#432;u.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">5</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">M&#7903; <strong>C&#7845;u h&igrave;nh &rarr; N&#259;m t&agrave;i ch&iacute;nh</strong> v&agrave; <strong>K&#7923; k&#7871; to&aacute;n</strong>. T&#7841;o n&#259;m, sinh c&aacute;c k&#7923; th&aacute;ng. K&#7923; &#273;ang d&ugrave;ng ph&#7843;i &#7903; tr&#7841;ng th&aacute;i m&#7903;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">6</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">M&#7903; <strong>Danh m&#7909;c &amp; S&#7889; d&#432; &#273;&#7847;u k&#7923; &rarr; S&#7893; nh&#7853;t k&yacute;</strong>. M&#7895;i c&ocirc;ng ty c&#7847;n &#273;&#7911; s&#7893; BH, MH, THU, NH, KHO, LUONG, TH, KC, MOSO. N&#7871;u danh s&aacute;ch tr&#7889;ng, nh&#7901; qu&#7843;n tr&#7883; ch&#7841;y t&#7841;o s&#7893; cho c&ocirc;ng ty ho&#7863;c n&#7841;p d&#7919; li&#7879;u m&#7851;u &#273;&#7875; xem c&aacute;ch s&#7893; &#273;&#432;&#7907;c d&#7921;ng.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">7</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Nh&#7853;p s&#7889; d&#432; &#273;&#7847;u k&#7923; tr&#432;&#7899;c ng&agrave;y b&#7855;t &#273;&#7847;u ghi s&#7893;, x&aacute;c nh&#7853;n khi t&#7893;ng n&#7907; b&#7857;ng t&#7893;ng c&oacute;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">8</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Khai &aacute;nh x&#7841; t&agrave;i kho&#7843;n cho nh&oacute;m h&agrave;ng h&oacute;a, d&#7883;ch v&#7909; &#273;ang b&aacute;n v&agrave; &#273;ang mua.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">9</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">B&#7845;m <strong>&#272;&#7891;ng b&#7897; ngay</strong> cho kho&#7843;ng ng&agrave;y &#273;&atilde; ph&aacute;t sinh ch&#7913;ng t&#7915;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">10</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">M&#7903; s&#7893; chi ti&#7871;t v&agrave; F01. Khi c&acirc;n, m&#7899;i l&#7853;p t&#7901; khai v&agrave; b&aacute;o c&aacute;o.</div></div>
+        <div style="background-color:#f8f1ea;border:1px solid #e4c3ae;border-radius:12px;padding:16px 18px;margin-top:18px;">
+            <strong style="display:block;color:#8a3b12;margin-bottom:4px;">L&agrave;m tr&ecirc;n d&#7919; li&#7879;u th&#7853;t</strong>
+            <span style="color:#1e293b;font-size:16px;line-height:26px;">Ng&agrave;y b&#7855;t &#273;&#7847;u ghi s&#7893; ch&#7881; khai m&#7897;t l&#7847;n, tr&#432;&#7899;c l&#7847;n &#273;&#7891;ng b&#7897; &#273;&#7847;u. &#272;&#7893;i m&#7889;c sau khi &#273;&atilde; c&oacute; b&uacute;t to&aacute;n s&#7869; l&agrave;m l&#7879;ch s&#7889; &#273;&#7847;u k&#7923; v&agrave; s&#7889; ph&aacute;t sinh. <a href="#mau" style="color:#0f5c56;">D&#7919; li&#7879;u m&#7851;u</a> d&ugrave;ng &#273;&#7875; h&#7885;c, kh&ocirc;ng tr&#7897;n v&agrave;o c&ocirc;ng ty &#273;ang h&#7841;ch to&aacute;n th&#7853;t.</span>
+        </div>
     </div>
-    <p class="vas-foot">Connecta VAS · Thông tư 133/2016/TT-BTC · Odoo 20. Hỗ trợ: support@connecta.vn</p>
-  </div>
 </section>
-</div>
-</body>
-</html>
+
+<section class="oe_container" id="menu" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">5. B&#7843;n &#273;&#7891; menu</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">App n&#7857;m &#7903; menu g&#7889;c <strong>Connecta VAS</strong>.</p>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 16px 0;">
+            <tr>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">Menu</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">D&ugrave;ng khi</th>
+            </tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">T&#7893;ng quan</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">Xem nhanh doanh thu, chi ph&iacute;, ti&#7873;n, c&#417; c&#7845;u gi&aacute; th&agrave;nh theo k&#7923;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">Nghi&#7879;p v&#7909;</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">L&#7889;i v&agrave;o theo quy tr&igrave;nh: ti&#7873;n, mua, b&aacute;n, kho, t&#7893;ng h&#7907;p, gi&aacute; th&agrave;nh, thu&#7871;, vay, v&#7889;n. C&oacute; th&ecirc;m danh s&aacute;ch <strong>B&uacute;t to&aacute;n</strong> v&agrave; <strong>K&#7871;t chuy&#7875;n</strong>.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">S&#7893; &amp; B&aacute;o c&aacute;o</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">S&#7893; chi ti&#7871;t, F01, B01a, B02, B03, B09 v&agrave; c&aacute;c b&#7843;n &#273;&atilde; l&#7853;p.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">Danh m&#7909;c &amp; S&#7889; d&#432; &#273;&#7847;u k&#7923;</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">T&agrave;i kho&#7843;n, s&#7893; nh&#7853;t k&yacute;, s&#7889; d&#432; &#273;&#7847;u k&#7923;, &#273;i&#7873;u ki&#7879;n kh&#7845;u tr&#7915;, ch&#7881; ti&ecirc;u b&aacute;o c&aacute;o.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">C&#7845;u h&igrave;nh</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">Thi&#7871;t l&#7853;p c&ocirc;ng ty, ch&#7871; &#273;&#7897;, n&#259;m, k&#7923;, quy t&#7855;c &#273;&#7883;nh kho&#7843;n, quy t&#7855;c k&#7871;t chuy&#7875;n, &aacute;nh x&#7841;, &#273;&#259;ng k&yacute; t&#7901; khai.</td></tr>
+        </table>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">Tr&ecirc;n app K&#7871; to&aacute;n c&#7911;a Odoo c&ograve;n menu <strong>Nghi&#7879;p v&#7909; VN</strong>: chuy&#7875;n qu&#7929;, k&yacute; qu&#7929;, t&#7841;m &#7913;ng, tr&#7843; n&#7907; ng&#432;&#7901;i lao &#273;&#7897;ng, n&#7897;p thu&#7871; nh&#7853;p kh&#7849;u, tr&#7843; l&atilde;i v&agrave; tr&#7843; g&#7889;c vay. Phi&#7871;u n&agrave;y ghi tr&ecirc;n thanh to&aacute;n Odoo, sau &#273;&oacute; &#273;&#7891;ng b&#7897; sang s&#7893; VAS.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="thiet-lap" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">6. Thi&#7871;t l&#7853;p c&ocirc;ng ty</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">&#272;&#432;&#7901;ng d&#7851;n: <strong>Connecta VAS &rarr; C&#7845;u h&igrave;nh &rarr; Thi&#7871;t l&#7853;p</strong>. C&aacute;c &ocirc; d&#432;&#7899;i &#273;&acirc;y theo t&#7915;ng c&ocirc;ng ty.</p>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 16px 0;">
+            <tr>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">&Ocirc;</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">C&aacute;ch ch&#7885;n</th>
+            </tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">Ch&#7871; &#273;&#7897; k&#7871; to&aacute;n</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">Th&ocirc;ng t&#432; 133. M&#7885;i b&uacute;t to&aacute;n c&#7911;a c&ocirc;ng ty &#273;&oacute;ng d&#7845;u ch&#7871; &#273;&#7897; n&agrave;y.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">Ng&agrave;y b&#7855;t &#273;&#7847;u ghi s&#7893;</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">M&#7889;c c&#7855;t. Ch&#7881; ch&#7913;ng t&#7915; c&oacute; ng&agrave;y t&#7915; m&#7889;c n&agrave;y tr&#7903; &#273;i m&#7899;i &#273;&#432;&#7907;c &#273;&#7891;ng b&#7897;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">Theo d&otilde;i h&agrave;ng &#273;i &#273;&#432;&#7901;ng (TK 151)</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">B&#7853;t khi h&oacute;a &#273;&#417;n mua v&#7873; tr&#432;&#7899;c, h&agrave;ng v&#7873; sau. H&oacute;a &#273;&#417;n ch&#432;a nh&#7853;p kho: N&#7907; 151 / C&oacute; 331. Khi phi&#7871;u nh&#7853;p ho&agrave;n th&agrave;nh: N&#7907; 156 / C&oacute; 151. T&#7855;t th&igrave; 156 ch&#7881; ghi l&uacute;c nh&#7853;n h&agrave;ng.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">B&oacute;c t&aacute;ch kh&#7845;u hao trong h&agrave;ng t&#7891;n kho</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">Ch&iacute;nh s&aacute;ch c&#7911;a doanh nghi&#7879;p, ph&#7843;i thuy&#7871;t minh tr&ecirc;n B09. M&#7863;c &#273;&#7883;nh t&#7855;t. Khi b&#7853;t, nh&#7853;p s&#7889; kh&#7845;u hao &#273;ang n&#7857;m trong t&#7891;n kho cu&#7889;i k&#7923;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">C&oacute; b&aacute;n h&agrave;ng kh&ocirc;ng ch&#7883;u thu&#7871; GTGT</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">T&#7855;t: thu&#7871; &#273;&#7847;u v&agrave;o coi l&agrave; d&ugrave;ng cho ho&#7841;t &#273;&#7897;ng ch&#7883;u thu&#7871;. B&#7853;t: ph&#7843;i ph&acirc;n lo&#7841;i m&#7909;c &#273;&iacute;ch t&#7915;ng d&ograve;ng thu&#7871; v&agrave; ph&acirc;n b&#7893; ph&#7847;n d&ugrave;ng chung.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">TK qu&#7929; n&#7897;p ti&#7873;n qu&#7847;y</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">B&ecirc;n N&#7907; khi k&#7871;t ca ti&#7873;n m&#7863;t POS. &#272;&#7875; tr&#7889;ng th&igrave; h&#7879; th&#7889;ng d&ugrave;ng 1111 v&agrave; g&#7855;n c&#7901; m&#7863;c &#273;&#7883;nh. C&#7901; n&agrave;y ch&#7863;n kh&oacute;a k&#7923; cho &#273;&#7871;n khi k&#7871; to&aacute;n ch&#7885;n t&agrave;i kho&#7843;n th&#7853;t.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">TK t&#7841;m r&uacute;t/n&#7897;p k&eacute;t POS</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">&#272;&#7889;i &#7913;ng phi&#7871;u r&uacute;t ho&#7863;c n&#7897;p gi&#7919;a ca. &#272;&#7875; tr&#7889;ng th&igrave; d&ugrave;ng 1388. Kh&ocirc;ng d&ugrave;ng 131.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;">TK &#273;&#7889;i &#7913;ng h&#7911;y h&agrave;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;font-size:16px;line-height:24px;">B&ecirc;n N&#7907; phi&#7871;u h&#7911;y. &#272;&#7875; tr&#7889;ng th&igrave; d&ugrave;ng 811 v&agrave; g&#7855;n c&#7901; m&#7863;c &#273;&#7883;nh, ch&#7863;n kh&oacute;a k&#7923;. Ph&#7847;n m&#7873;m kh&ocirc;ng t&#7921; ch&#7885;n 632, 154 hay 138.</td></tr>
+        </table>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">N&uacute;t <strong>&#272;&#7891;ng b&#7897; ngay</strong> qu&eacute;t h&oacute;a &#273;&#417;n, xu&#7845;t kho b&aacute;n v&agrave; thu ti&#7873;n r&#7891;i sinh b&uacute;t to&aacute;n VAS theo quy t&#7855;c. N&uacute;t <strong>N&#7841;p d&#7919; li&#7879;u m&#7851;u</strong> t&#7841;o hai c&ocirc;ng ty h&#7885;c, n&oacute;i &#7903; m&#7909;c <a href="#mau" style="color:#0f5c56;">D&#7919; li&#7879;u m&#7851;u</a>.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="danh-muc" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">7. Danh m&#7909;c v&agrave; s&#7889; d&#432; &#273;&#7847;u k&#7923;</h2>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:8px 0 8px 0;">Ch&#7871; &#273;&#7897;, n&#259;m, k&#7923;</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>C&#7845;u h&igrave;nh &rarr; Ch&#7871; &#273;&#7897; k&#7871; to&aacute;n</strong> xem ch&#7871; &#273;&#7897; &#273;&atilde; c&agrave;i. <strong>N&#259;m t&agrave;i ch&iacute;nh</strong> khai t&#7915; ng&agrave;y, &#273;&#7871;n ng&agrave;y, tr&#7841;ng th&aacute;i m&#7903;. <strong>K&#7923; k&#7871; to&aacute;n</strong> l&agrave; t&#7915;ng th&aacute;ng trong n&#259;m. Kh&oacute;a k&#7923; khi &#273;&atilde; k&#7871;t chuy&#7875;n, &#273;&atilde; &#273;&#7889;i chi&#7871;u s&#7893; v&agrave; kh&ocirc;ng c&ograve;n s&#7917;a ch&#7913;ng t&#7915; trong k&#7923;.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:20px 0 8px 0;">T&agrave;i kho&#7843;n</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>Danh m&#7909;c &amp; S&#7889; d&#432; &#273;&#7847;u k&#7923; &rarr; Danh m&#7909;c t&agrave;i kho&#7843;n</strong> l&agrave; h&#7879; th&#7889;ng t&agrave;i kho&#7843;n VAS, kh&ocirc;ng ph&#7843;i t&agrave;i kho&#7843;n k&#7871; to&aacute;n g&#7889;c c&#7911;a Odoo. T&agrave;i kho&#7843;n cha d&ugrave;ng &#273;&#7875; nh&oacute;m. B&uacute;t to&aacute;n ghi v&agrave;o t&agrave;i kho&#7843;n l&aacute;, v&iacute; d&#7909; 5111 thay v&igrave; ghi th&#7859;ng v&agrave;o 511 khi doanh nghi&#7879;p theo d&otilde;i chi ti&#7871;t.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:20px 0 8px 0;">S&#7893; nh&#7853;t k&yacute;</h3>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 16px 0;">
+            <tr>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">M&atilde;</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">T&ecirc;n</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">Vi&#7879;c</th>
+            </tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">BH</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7893; nh&#7853;t k&yacute; b&aacute;n h&agrave;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Doanh thu, gi&#7843;m tr&#7915;, thu&#7871; &#273;&#7847;u ra t&#7915; b&aacute;n h&agrave;ng.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">MH</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7893; nh&#7853;t k&yacute; mua h&agrave;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Mua h&agrave;ng, thu&#7871; &#273;&#7847;u v&agrave;o.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">THU</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7893; qu&#7929; ti&#7873;n m&#7863;t 111</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Thu, chi ti&#7873;n m&#7863;t.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">NH</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7893; ti&#7873;n g&#7917;i ng&acirc;n h&agrave;ng 112</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Thu, chi qua ng&acirc;n h&agrave;ng.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">KHO</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7893; nh&#7853;t k&yacute; kho</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Nh&#7853;p, xu&#7845;t, chuy&#7875;n kho.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">LUONG</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7893; nh&#7853;t k&yacute; l&#432;&#417;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">L&#432;&#417;ng v&agrave; c&aacute;c kho&#7843;n theo l&#432;&#417;ng khi c&oacute; ph&acirc;n h&#7879; l&#432;&#417;ng.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">TH</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7893; nh&#7853;t k&yacute; chung</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B&uacute;t to&aacute;n t&#7893;ng h&#7907;p, b&uacute;t to&aacute;n tay.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">KC</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7893; k&#7871;t chuy&#7875;n cu&#7889;i k&#7923;</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B&uacute;t to&aacute;n k&#7871;t chuy&#7875;n doanh thu, chi ph&iacute;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">MOSO</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7893; m&#7903; s&#7893;</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7889; d&#432; &#273;&#7847;u k&#7923;.</td></tr>
+        </table>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:20px 0 8px 0;">S&#7889; d&#432; &#273;&#7847;u k&#7923;</h3>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">V&agrave;o <strong>Danh m&#7909;c &amp; S&#7889; d&#432; &#273;&#7847;u k&#7923; &rarr; S&#7889; d&#432; &#273;&#7847;u k&#7923;</strong>, t&#7841;o b&#7897; s&#7889; d&#432;. Ng&agrave;y l&agrave; ng&agrave;y m&#7903; s&#7893;, tr&#432;&#7899;c ho&#7863;c b&#7857;ng ng&agrave;y b&#7855;t &#273;&#7847;u ghi s&#7893;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Nh&#7853;p t&#7915;ng d&ograve;ng: t&agrave;i kho&#7843;n, &#273;&#7889;i t&aacute;c n&#7871;u l&agrave; 131 ho&#7863;c 331, s&#7889; d&#432; n&#7907; ho&#7863;c s&#7889; d&#432; c&oacute;. C&oacute; th&#7875; b&#7845;m <strong>Import Excel/CSV</strong> khi phi&#7871;u c&ograve;n nh&aacute;p.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Xem <strong>Ch&ecirc;nh l&#7879;ch</strong>. Ch&#7881; x&aacute;c nh&#7853;n khi ch&ecirc;nh l&#7879;ch b&#7857;ng 0.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">B&#7845;m <strong>X&aacute;c nh&#7853;n</strong>. H&#7879; th&#7889;ng ghi m&#7897;t b&uacute;t to&aacute;n m&#7903; s&#7893; tr&ecirc;n s&#7893; MOSO.</div></div>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:8px 0 0 0;">Mu&#7889;n s&#7917;a sau khi &#273;&atilde; x&aacute;c nh&#7853;n: b&#7845;m <strong>M&#7903; l&#7841;i</strong>. Ph&#7847;n m&#7873;m &#273;&#7843;o b&uacute;t to&aacute;n m&#7903; s&#7893; c&#361; v&agrave; tr&#7843; b&#7897; s&#7889; d&#432; v&#7873; nh&aacute;p.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="anh-xa" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">8. &Aacute;nh x&#7841; t&agrave;i kho&#7843;n v&agrave; quy t&#7855;c &#273;&#7883;nh kho&#7843;n</h2>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:8px 0 8px 0;">&Aacute;nh x&#7841; theo h&agrave;ng h&oacute;a</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>C&#7845;u h&igrave;nh &rarr; &Aacute;nh x&#7841; t&agrave;i kho&#7843;n &rarr; S&#7843;n ph&#7849;m &amp; nh&oacute;m s&#7843;n ph&#7849;m</strong>. M&#7895;i nh&oacute;m h&agrave;ng khai t&agrave;i kho&#7843;n doanh thu, gi&aacute; v&#7889;n, kho, thu&#7871; t&#432;&#417;ng &#7913;ng tr&ecirc;n danh m&#7909;c VAS. Khi &#273;&#7891;ng b&#7897; h&oacute;a &#273;&#417;n, d&ograve;ng h&agrave;ng l&#7845;y t&agrave;i kho&#7843;n t&#7915; &aacute;nh x&#7841; n&agrave;y.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>R&agrave; so&aacute;t c&#7845;u h&igrave;nh</strong> li&#7879;t k&ecirc; nh&oacute;m s&#7843;n ph&#7849;m &#273;ang c&oacute; h&agrave;ng nh&#432;ng ch&#432;a khai &aacute;nh x&#7841;. B&#7897; l&#7885;c m&#7863;c &#273;&#7883;nh ch&#7881; hi&#7879;n nh&oacute;m c&ograve;n thi&#7871;u. B&#7887; l&#7885;c &#273;&#7875; xem c&#7843; nh&oacute;m &#273;&atilde; khai.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:20px 0 8px 0;">Quy t&#7855;c &#273;&#7883;nh kho&#7843;n</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>C&#7845;u h&igrave;nh &rarr; Quy t&#7855;c &#273;&#7883;nh kho&#7843;n</strong>. M&#7895;i quy t&#7855;c g&#7855;n m&#7897;t lo&#7841;i s&#7921; ki&#7879;n, v&iacute; d&#7909; h&oacute;a &#273;&#417;n b&aacute;n, phi&#7871;u xu&#7845;t, thanh to&aacute;n, v&agrave; m&#7897;t &#273;i&#7873;u ki&#7879;n. C&aacute;c d&ograve;ng quy t&#7855;c ch&#7881; t&agrave;i kho&#7843;n n&#7907;, t&agrave;i kho&#7843;n c&oacute; v&agrave; c&aacute;ch l&#7845;y s&#7889; ti&#7873;n.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">Th&#7913; t&#7921; quy t&#7855;c c&oacute; &yacute; ngh&#297;a: quy t&#7855;c &#273;&#7913;ng tr&#432;&#7899;c &#273;&#432;&#7907;c x&eacute;t tr&#432;&#7899;c. T&#7855;t quy t&#7855;c b&#7857;ng c&aacute;ch b&#7887; active, &#273;&#7915;ng x&oacute;a quy t&#7855;c chu&#7849;n n&#7871;u ch&#432;a c&oacute; quy t&#7855;c thay.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:20px 0 8px 0;">Quy t&#7855;c k&#7871;t chuy&#7875;n</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;"><strong>C&#7845;u h&igrave;nh &rarr; Quy t&#7855;c k&#7871;t chuy&#7875;n</strong> &#273;&atilde; c&oacute; b&#7897; Th&ocirc;ng t&#432; 133: k&#7871;t chuy&#7875;n doanh thu, gi&aacute; v&#7889;n, chi ph&iacute; v&agrave;o x&aacute;c &#273;&#7883;nh k&#7871;t qu&#7843;. S&#7917;a khi doanh nghi&#7879;p th&ecirc;m t&agrave;i kho&#7843;n chi ti&#7871;t. Phi&#7871;u k&#7871;t chuy&#7875;n cu&#7889;i k&#7923; &#273;&#7885;c &#273;&uacute;ng danh s&aacute;ch n&agrave;y.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="dong-bo" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">9. &#272;&#7891;ng b&#7897; ch&#7913;ng t&#7915; t&#7915; Odoo sang s&#7893; VAS</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">Ngu&#7891;n th&#432;&#7901;ng g&#7863;p: h&oacute;a &#273;&#417;n b&aacute;n, h&oacute;a &#273;&#417;n mua, phi&#7871;u xu&#7845;t kho b&aacute;n, phi&#7871;u nh&#7853;p kho mua, thanh to&aacute;n, chi ph&iacute;, chi ph&iacute; mua h&agrave;ng ph&acirc;n b&#7893;, v&agrave; khi c&oacute; c&agrave;i th&ecirc;m th&igrave; c&#7843; POS v&agrave; b&#7843;ng l&#432;&#417;ng.</p>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Tr&ecirc;n Odoo, ch&#7913;ng t&#7915; ngu&#7891;n ph&#7843;i &#273;&atilde; v&agrave;o s&#7893;. H&oacute;a &#273;&#417;n nh&aacute;p kh&ocirc;ng &#273;&#7891;ng b&#7897;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Ng&agrave;y ch&#7913;ng t&#7915; ph&#7843;i t&#7915; ng&agrave;y b&#7855;t &#273;&#7847;u ghi s&#7893; tr&#7903; &#273;i, v&agrave; k&#7923; VAS c&#7911;a ng&agrave;y &#273;&oacute; &#273;ang m&#7903;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">V&agrave;o <strong>Nghi&#7879;p v&#7909; &rarr; B&uacute;t to&aacute;n</strong>, b&#7845;m <strong>&#272;&#7891;ng b&#7897; ngay</strong> tr&ecirc;n &#273;&#7847;u danh s&aacute;ch, ho&#7863;c b&#7845;m n&uacute;t c&ugrave;ng t&ecirc;n trong Thi&#7871;t l&#7853;p.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">M&#7903; b&uacute;t to&aacute;n m&#7899;i. C&#7897;t <strong>Tham chi&#7871;u ngu&#7891;n</strong> tr&#7887; v&#7873; h&oacute;a &#273;&#417;n ho&#7863;c phi&#7871;u kho. Di&#7877;n gi&#7843;i v&agrave; s&#7889; ti&#7873;n ph&#7843;i kh&#7899;p ch&#7913;ng t&#7915; g&#7889;c.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">5</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">B&uacute;t to&aacute;n &#273;&#7891;ng b&#7897; th&#432;&#7901;ng &#273;&atilde; ghi s&#7893;. N&#7871;u m&#7897;t d&ograve;ng c&ograve;n nh&aacute;p, m&#7903; phi&#7871;u v&agrave; b&#7845;m <strong>Ghi s&#7893;</strong> sau khi s&#7917;a cho c&acirc;n.</div></div>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:8px 0 14px 0;">H&#7911;y ho&#7863;c &#273;&#7843;o ch&#7913;ng t&#7915; g&#7889;c th&igrave; l&#7847;n &#273;&#7891;ng b&#7897; sau t&#7841;o b&uacute;t to&aacute;n &#273;&#7843;o b&ecirc;n VAS. Kh&ocirc;ng s&#7917;a tay s&#7889; ti&#7873;n tr&ecirc;n b&uacute;t to&aacute;n &#273;&atilde; &#273;&#7891;ng b&#7897; n&#7871;u ch&#7913;ng t&#7915; g&#7889;c v&#7851;n c&ograve;n: l&#7847;n &#273;&#7891;ng b&#7897; sau s&#7869; l&#7879;ch. S&#7917;a ch&#7913;ng t&#7915; g&#7889;c, r&#7891;i &#273;&#7891;ng b&#7897; l&#7841;i.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">B&uacute;t to&aacute;n tay d&ugrave;ng khi vi&#7879;c kh&ocirc;ng c&oacute; ch&#7913;ng t&#7915; Odoo: m&#7903; <strong>B&uacute;t to&aacute;n</strong>, t&#7841;o m&#7899;i, ch&#7885;n s&#7893; TH, ng&agrave;y, di&#7877;n gi&#7843;i, hai d&ograve;ng n&#7907; v&agrave; c&oacute;. T&#7893;ng n&#7907; b&#7857;ng t&#7893;ng c&oacute; th&igrave; b&#7845;m <strong>Ghi s&#7893;</strong>.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="nghiep-vu" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">10. L&agrave;m vi&#7879;c theo menu Nghi&#7879;p v&#7909;</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>Nghi&#7879;p v&#7909; &rarr; T&#7845;t c&#7843; nghi&#7879;p v&#7909;</strong> l&agrave; b&agrave;n t&#7893;ng: t&#7915;ng &ocirc; l&agrave; m&#7897;t quy tr&igrave;nh, b&#7845;m v&agrave;o &#273;&#7875; m&#7903; &#273;&uacute;ng m&agrave;n h&igrave;nh. C&aacute;c menu con l&agrave; l&#7889;i t&#7855;t.</p>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 16px 0;">
+            <tr>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">Menu</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">Vi&#7879;c k&#7871; to&aacute;n l&agrave;m &#7903; &#273;&acirc;y</th>
+            </tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Ti&#7873;n m&#7863;t</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Thu, chi qu&#7929; 111. &#272;&#7889;i chi&#7871;u v&#7899;i s&#7893; THU v&agrave; s&#7893; qu&#7929;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Ti&#7873;n g&#7917;i</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Thu, chi 112. &#272;&#7889;i chi&#7871;u s&#7893; ph&#7909; ng&acirc;n h&agrave;ng v&#7899;i s&#7893; NH.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Mua h&agrave;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">H&oacute;a &#273;&#417;n mua, nh&#7853;p kho, thu&#7871; &#273;&#7847;u v&agrave;o, h&agrave;ng &#273;i &#273;&#432;&#7901;ng 151 n&#7871;u &#273;&atilde; b&#7853;t.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B&aacute;n h&agrave;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">H&oacute;a &#273;&#417;n b&aacute;n, gi&aacute; v&#7889;n, thu&#7871; &#273;&#7847;u ra, gi&#7843;m tr&#7915; doanh thu.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Kho</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Nh&#7853;p, xu&#7845;t, chuy&#7875;n, h&#7911;y h&agrave;ng. H&#7911;y h&agrave;ng &#273;i v&agrave;o t&agrave;i kho&#7843;n &#273;&atilde; khai &#7903; Thi&#7871;t l&#7853;p.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">T&#7893;ng h&#7907;p</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B&uacute;t to&aacute;n kh&aacute;c, chi ph&iacute; tr&#7843; tr&#432;&#7899;c, b&ugrave; tr&#7915; c&ocirc;ng n&#7907;, v&agrave; b&#432;&#7899;c sang k&#7871;t chuy&#7875;n.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">S&#7843;n xu&#7845;t &amp; Gi&aacute; th&agrave;nh</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Kho&#7843;n m&#7909;c, &#273;&#7889;i t&#432;&#7907;ng t&#7853;p h&#7907;p, k&#7923; t&iacute;nh gi&aacute;, ph&acirc;n b&#7893;, d&#7903; dang.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Thu&#7871;</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">T&#7901; khai 01/GTGT, b&#7843;ng k&ecirc;, ph&acirc;n lo&#7841;i thu&#7871; &#273;&#7847;u v&agrave;o.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Vay</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Kh&#7871; &#432;&#7899;c, l&atilde;i d&#7921; chi, tr&#7843; l&atilde;i, tr&#7843; g&#7889;c.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">V&#7889;n</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">G&oacute;p v&#7889;n, g&oacute;p v&#7889;n b&#7857;ng hi&#7879;n v&#7853;t, ph&acirc;n ph&#7889;i l&#7907;i nhu&#7853;n v&agrave; c&aacute;c qu&#7929;.</td></tr>
+        </table>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:12px 0 8px 0;">M&#7897;t v&ograve;ng b&aacute;n h&agrave;ng</h3>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">X&aacute;c nh&#7853;n &#273;&#417;n v&agrave; xu&#7845;t kho tr&ecirc;n Odoo. Phi&#7871;u xu&#7845;t ho&agrave;n th&agrave;nh th&igrave; gi&aacute; v&#7889;n c&oacute; c&#259;n c&#7913;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Xu&#7845;t h&oacute;a &#273;&#417;n v&agrave; v&agrave;o s&#7893; h&oacute;a &#273;&#417;n.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Thu ti&#7873;n, v&agrave;o s&#7893; thanh to&aacute;n.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">&#272;&#7891;ng b&#7897; VAS.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">5</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Tr&ecirc;n s&#7893; chi ti&#7871;t, ki&#7875;m tra 131, 511, 33311, 632, 156 v&agrave; 111 ho&#7863;c 112. S&#7889; thu&#7871; &#273;&#7847;u ra kh&#7899;p ti&#7873;n thu&#7871; tr&ecirc;n h&oacute;a &#273;&#417;n.</div></div>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:16px 0 8px 0;">M&#7897;t v&ograve;ng mua h&agrave;ng</h3>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Nh&#7853;n h&oacute;a &#273;&#417;n nh&agrave; cung c&#7845;p. N&#7871;u h&agrave;ng ch&#432;a v&#7873; v&agrave; &#273;&atilde; b&#7853;t theo d&otilde;i 151, b&uacute;t to&aacute;n &#273;i qua 151.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">X&aacute;c nh&#7853;n phi&#7871;u nh&#7853;p khi h&agrave;ng v&#7873;. B&uacute;t to&aacute;n chuy&#7875;n 151 sang 156, ho&#7863;c ghi th&#7859;ng 156 n&#7871;u kh&ocirc;ng theo d&otilde;i h&agrave;ng &#273;i &#273;&#432;&#7901;ng.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">N&#7871;u c&oacute; chi ph&iacute; v&#7853;n chuy&#7875;n, b&#7843;o hi&#7875;m, thu&#7871; nh&#7853;p kh&#7849;u: ghi landed cost tr&ecirc;n Odoo, khai th&ecirc;m <strong>Landed cost &mdash; thu&#7871; ph&#7843;i n&#7897;p</strong> khi kho&#7843;n &#273;&oacute; l&agrave; thu&#7871; ph&#7843;i n&#7897;p ch&#7913; kh&ocirc;ng ph&#7843;i chi ph&iacute; c&#7897;ng v&agrave;o gi&aacute;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">&#272;&#7891;ng b&#7897;, r&#7891;i &#273;&#7889;i chi&#7871;u 331, 1331, 156.</div></div>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:16px 0 8px 0;">Chi ph&iacute; tr&#7843; tr&#432;&#7899;c tr&ecirc;n h&oacute;a &#273;&#417;n mua</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">Tr&ecirc;n h&oacute;a &#273;&#417;n mua c&#7911;a Odoo, d&ograve;ng h&agrave;ng c&oacute; &ocirc; <strong>Chi ph&iacute; tr&#7843; tr&#432;&#7899;c</strong> v&agrave; <strong>S&#7889; th&aacute;ng ph&acirc;n b&#7893;</strong>. B&#7853;t khi kho&#7843;n ph&#7843;i &#273;&#432;a v&agrave;o 242 r&#7891;i ph&acirc;n b&#7893; d&#7847;n, v&iacute; d&#7909; b&#7843;o hi&#7875;m, thu&ecirc; nh&agrave; tr&#7843; tr&#432;&#7899;c. Sau khi &#273;&#7891;ng b&#7897;, theo d&otilde;i tr&ecirc;n <strong>Nghi&#7879;p v&#7909; &rarr; T&agrave;i s&#7843;n / Ph&acirc;n b&#7893;</strong>.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="nghiep-vu-vn" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">11. Nghi&#7879;p v&#7909; VN tr&ecirc;n app K&#7871; to&aacute;n</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">Menu <strong>Nghi&#7879;p v&#7909; VN</strong> n&#7857;m trong K&#7871; to&aacute;n Odoo, kh&ocirc;ng n&#7857;m trong Connecta VAS. M&#7895;i m&#7909;c l&agrave; m&#7897;t danh s&aacute;ch phi&#7871;u thu ho&#7863;c phi&#7871;u chi &#273;&atilde; g&#7855;n nh&atilde;n nghi&#7879;p v&#7909;. T&#7841;o phi&#7871;u, ch&#7885;n &#273;&#7889;i t&aacute;c, s&#7889; ti&#7873;n, nh&#7853;t k&yacute; ti&#7873;n, r&#7891;i v&agrave;o s&#7893;. Sau &#273;&oacute; &#273;&#7891;ng b&#7897; sang VAS.</p>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 16px 0;">
+            <tr>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">Phi&#7871;u</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">N&#7897;i dung</th>
+            </tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Chuy&#7875;n qu&#7929; n&#7897;i b&#7897;</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Ti&#7873;n m&#7863;t sang ng&acirc;n h&agrave;ng ho&#7863;c ng&#432;&#7907;c l&#7841;i. Kh&ocirc;ng ph&aacute;t sinh doanh thu, chi ph&iacute;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">K&yacute; qu&#7929; mang &#273;i</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">&#272;&#7863;t c&#7885;c, k&yacute; qu&#7929; chi ra.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Nh&#7853;n k&yacute; qu&#7929;, k&yacute; c&#432;&#7907;c</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Nh&#7853;n &#273;&#7863;t c&#7885;c c&#7911;a kh&aacute;ch ho&#7863;c &#273;&#7889;i t&aacute;c.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">T&#7841;m &#7913;ng nh&acirc;n vi&ecirc;n</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Chi t&#7841;m &#7913;ng, theo d&otilde;i tr&ecirc;n 141.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Ho&agrave;n t&#7841;m &#7913;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Nh&acirc;n vi&ecirc;n n&#7897;p l&#7841;i ti&#7873;n th&#7915;a.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Tr&#7843; n&#7907; ng&#432;&#7901;i lao &#273;&#7897;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Chi tr&#7843; c&aacute;c kho&#7843;n ph&#7843;i tr&#7843; ng&#432;&#7901;i lao &#273;&#7897;ng.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">N&#7897;p GTGT h&agrave;ng nh&#7853;p kh&#7849;u</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">N&#7897;p thu&#7871; GTGT h&agrave;ng nh&#7853;p &#273;&atilde; k&ecirc; khai.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Tr&#7843; l&atilde;i vay</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Chi ti&#7873;n l&atilde;i. Kh&aacute;c v&#7899;i b&uacute;t to&aacute;n d&#7921; chi l&atilde;i cu&#7889;i k&#7923;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">Tr&#7843; g&#7889;c vay</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">N&#7907; 341 / C&oacute; 111 ho&#7863;c 112.</td></tr>
+        </table>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">Chi ph&iacute; nh&acirc;n vi&ecirc;n tr&ecirc;n ph&acirc;n h&#7879; Chi ph&iacute; c&oacute; th&ecirc;m th&ocirc;ng tin t&#7841;m &#7913;ng VAS. Quy&#7871;t to&aacute;n t&#7841;m &#7913;ng g&#7855;n phi&#7871;u chi ph&iacute; v&#7899;i kho&#7843;n &#273;&atilde; &#7913;ng, tr&aacute;nh ghi hai l&#7847;n.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="so" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">12. S&#7893; chi ti&#7871;t v&agrave; b&#7843;ng c&acirc;n &#273;&#7889;i s&#7889; ph&aacute;t sinh</h2>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:8px 0 8px 0;">S&#7893; chi ti&#7871;t t&agrave;i kho&#7843;n</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>S&#7893; &amp; B&aacute;o c&aacute;o &rarr; S&#7893; chi ti&#7871;t t&agrave;i kho&#7843;n</strong>. Ch&#7885;n t&agrave;i kho&#7843;n, t&#7915; ng&agrave;y, &#273;&#7871;n ng&agrave;y. C&oacute; th&#7875; &#7849;n b&uacute;t to&aacute;n &#273;&atilde; &#273;&#7843;o. D&ograve;ng &#273;&#7847;u l&agrave; s&#7889; d&#432; &#273;&#7847;u, gi&#7919;a l&agrave; ph&aacute;t sinh, cu&#7889;i l&agrave; s&#7889; d&#432; cu&#7889;i. B&#7845;m m&#7897;t d&ograve;ng &#273;&#7875; m&#7903; b&uacute;t to&aacute;n.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">In PDF ho&#7863;c xu&#7845;t Excel t&#7915; m&agrave;n s&#7893; khi c&#7847;n l&#432;u h&#7891; s&#417;. S&#7893; chi ti&#7871;t l&agrave; ch&#7895; &#273;&#7889;i chi&#7871;u khi m&#7897;t ch&#7881; ti&ecirc;u b&aacute;o c&aacute;o nh&igrave;n l&#7841;: m&#7903; &#273;&uacute;ng t&agrave;i kho&#7843;n, &#273;&uacute;ng k&#7923;, c&#7897;ng l&#7841;i.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:20px 0 8px 0;">F01</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>S&#7893; &amp; B&aacute;o c&aacute;o &rarr; B&#7843;ng c&acirc;n &#273;&#7889;i s&#7889; ph&aacute;t sinh (F01)</strong>. Ch&#7885;n k&#7923;. B&#7889;n c&#7897;t s&#7889; d&#432; &#273;&#7847;u, ph&aacute;t sinh n&#7907;, ph&aacute;t sinh c&oacute;, s&#7889; d&#432; cu&#7889;i ph&#7843;i c&acirc;n: t&#7893;ng n&#7907; b&#7857;ng t&#7893;ng c&oacute; &#7903; c&#7843; s&#7889; d&#432; v&agrave; ph&aacute;t sinh. F01 l&#7879;ch th&igrave; ch&#432;a l&#7853;p BCTC.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">Nguy&ecirc;n nh&acirc;n l&#7879;ch hay g&#7863;p: b&uacute;t to&aacute;n nh&aacute;p ch&#432;a ghi, &#273;&#7891;ng b&#7897; thi&#7871;u m&#7897;t v&#7871;, s&#7889; d&#432; &#273;&#7847;u k&#7923; ch&#432;a x&aacute;c nh&#7853;n, ho&#7863;c k&#7923; b&#7883; tr&#7897;n ch&#7913;ng t&#7915; c&#7911;a c&ocirc;ng ty kh&aacute;c. Ki&#7875;m tra thanh c&ocirc;ng ty tr&#432;&#7899;c khi t&igrave;m l&#7879;ch trong s&#7893;.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="ket-chuyen" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">13. K&#7871;t chuy&#7875;n cu&#7889;i k&#7923;</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">K&#7871;t chuy&#7875;n &#273;&#432;a doanh thu v&agrave; chi ph&iacute; sang t&agrave;i kho&#7843;n x&aacute;c &#273;&#7883;nh k&#7871;t qu&#7843;, theo quy t&#7855;c Th&ocirc;ng t&#432; 133. L&agrave;m sau khi F01 &#273;&atilde; c&acirc;n v&agrave; c&aacute;c b&uacute;t to&aacute;n kh&#7845;u hao, ph&acirc;n b&#7893;, gi&aacute; th&agrave;nh, l&atilde;i vay c&#7911;a k&#7923; &#273;&atilde; ghi s&#7893;.</p>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">V&agrave;o <strong>Nghi&#7879;p v&#7909; &rarr; K&#7871;t chuy&#7875;n</strong>, t&#7841;o phi&#7871;u.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Ch&#7885;n <strong>K&#7871;t chuy&#7875;n &#273;&#7871;n ng&agrave;y</strong>, th&#432;&#7901;ng l&agrave; ng&agrave;y cu&#7889;i th&aacute;ng. Cu&#7889;i n&#259;m th&igrave; b&#7853;t th&ecirc;m c&#7901; k&#7871;t chuy&#7875;n n&#259;m.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">&#272;i&#7873;n di&#7877;n gi&#7843;i, ng&agrave;y h&#7841;ch to&aacute;n, ng&agrave;y ch&#7913;ng t&#7915;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">B&#7845;m <strong>L&#7845;y d&#7919; li&#7879;u</strong>. C&aacute;c d&ograve;ng hi&#7879;n theo quy t&#7855;c k&#7871;t chuy&#7875;n: t&agrave;i kho&#7843;n ngu&#7891;n, t&agrave;i kho&#7843;n &#273;&iacute;ch, s&#7889; ti&#7873;n.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">5</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">&#272;&#7885;c c&#7843;nh b&aacute;o tr&ecirc;n phi&#7871;u. S&#7917;a s&#7893; n&#7871;u m&#7897;t t&agrave;i kho&#7843;n doanh thu ho&#7863;c chi ph&iacute; ch&#432;a c&oacute; quy t&#7855;c.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">6</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">B&#7845;m <strong>Ghi s&#7893;</strong>. B&uacute;t to&aacute;n n&#7857;m tr&ecirc;n s&#7893; KC.</div></div>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:8px 0 14px 0;">Phi&#7871;u &#273;&atilde; ghi mu&#7889;n h&#7911;y: b&#7845;m <strong>&#272;&#7843;o</strong>. Thao t&aacute;c &#273;&#7843;o c&#7843; ch&#7913;ng t&#7915; trong l&ocirc; v&agrave; h&#7911;y phi&#7871;u. Phi&#7871;u &#273;ang s&#7861;n s&agrave;ng nh&#432;ng ch&#432;a ghi th&igrave; d&ugrave;ng <strong>H&#7911;y (v&#7873; nh&aacute;p)</strong>.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">Sau k&#7871;t chuy&#7875;n, m&#7903; l&#7841;i F01. C&aacute;c t&agrave;i kho&#7843;n lo&#7841;i 5, 6, 7, 8 trong k&#7923; ph&#7843;i h&#7871;t s&#7889; d&#432;, tr&#7915; t&agrave;i kho&#7843;n doanh nghi&#7879;p ch&#7911; &#273;&iacute;ch &#273;&#7875; l&#7841;i. L&#7907;i nhu&#7853;n trong k&#7923; n&#7857;m &#7903; t&agrave;i kho&#7843;n x&aacute;c &#273;&#7883;nh k&#7871;t qu&#7843;, ch&#7901; ph&acirc;n ph&#7889;i n&#7871;u l&agrave; cu&#7889;i n&#259;m.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="thue" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">14. Thu&#7871; GTGT</h2>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:8px 0 8px 0;">Chu&#7849;n b&#7883;</h3>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;"><strong>C&#7845;u h&igrave;nh &rarr; &#272;&#259;ng k&yacute; t&#7901; khai s&#7917; d&#7909;ng</strong>: k&#7923; k&ecirc; khai th&aacute;ng ho&#7863;c qu&yacute;, m&#7851;u &#273;ang d&ugrave;ng.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;"><strong>C&#7845;u h&igrave;nh &rarr; Ph&#432;&#417;ng ph&aacute;p t&iacute;nh thu&#7871; GTGT</strong>: kh&#7845;u tr&#7915; ho&#7863;c tr&#7921;c ti&#7871;p tr&ecirc;n doanh thu. Doanh nghi&#7879;p nh&#7887; theo Th&ocirc;ng t&#432; 133 v&#7851;n ph&#7843;i kh&#7899;p v&#7899;i &#273;&#259;ng k&yacute; thu&#7871; th&#7853;t.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">N&#7871;u c&oacute; h&agrave;ng h&oacute;a thu&#7897;c di&#7879;n gi&#7843;m thu&#7871;: ki&#7875;m tra <strong>Danh m&#7909;c kh&ocirc;ng &#273;&#432;&#7907;c gi&#7843;m (NQ 204)</strong> v&agrave; c&#7901; tr&ecirc;n s&#7843;n ph&#7849;m.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">N&#7871;u c&oacute; b&aacute;n h&agrave;ng kh&ocirc;ng ch&#7883;u thu&#7871;: b&#7853;t &ocirc; t&#432;&#417;ng &#7913;ng &#7903; Thi&#7871;t l&#7853;p, r&#7891;i ph&acirc;n lo&#7841;i t&#7915;ng d&ograve;ng thu&#7871; &#273;&#7847;u v&agrave;o.</div></div>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:16px 0 8px 0;">Ph&acirc;n lo&#7841;i thu&#7871; &#273;&#7847;u v&agrave;o</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">Trong t&#7901; khai, tab <strong>Ph&acirc;n lo&#7841;i thu&#7871; &#273;&#7847;u v&agrave;o</strong>, ho&#7863;c danh s&aacute;ch &#273;i&#7873;u ki&#7879;n kh&#7845;u tr&#7915;. M&#7895;i d&ograve;ng thu&#7871; c&oacute; k&#7871;t qu&#7843; <strong>&#272;&#7840;T</strong>, <strong>KH&Ocirc;NG &#272;&#7840;T</strong> ho&#7863;c <strong>CH&#7900; &#272;&#7870;N H&#7840;N</strong>. D&ograve;ng ch&#432;a &#273;&#7911; &#273;i&#7873;u ki&#7879;n kh&#7845;u tr&#7915; kh&ocirc;ng &#273;&#432;a v&agrave;o ch&#7881; ti&ecirc;u &#273;&#432;&#7907;c kh&#7845;u tr&#7915; c&#7911;a k&#7923;.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">&#272;i&#7873;u ki&#7879;n n&#7857;m &#7903; <strong>Danh m&#7909;c &rarr; &#272;i&#7873;u ki&#7879;n kh&#7845;u tr&#7915;</strong>: ng&#432;&#7905;ng ti&#7873;n, c&#259;n c&#7913; so s&aacute;nh, ng&agrave;y hi&#7879;u l&#7921;c. S&#7917;a m&#7909;c &#273;&iacute;ch h&agrave;ng lo&#7841;t b&#7857;ng h&agrave;nh &#273;&#7897;ng <strong>S&#7917;a m&#7909;c &#273;&iacute;ch h&agrave;ng lo&#7841;t</strong> tr&ecirc;n danh s&aacute;ch d&ograve;ng thu&#7871;.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:16px 0 8px 0;">L&#7853;p t&#7901; khai 01/GTGT</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">Menu <strong>Nghi&#7879;p v&#7909; &rarr; Thu&#7871; &rarr; T&#7901; khai 01/GTGT</strong>.</p>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">T&#7841;o t&#7901; khai, ch&#7885;n k&#7923; t&#7915; ng&agrave;y &#273;&#7871;n ng&agrave;y &#273;&uacute;ng k&#7923; k&ecirc; khai.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">B&#7845;m <strong>L&#7853;p l&#7841;i s&#7889;</strong>. Ch&#7881; ti&ecirc;u tr&ecirc;n m&#7863;t t&#7901; khai &#273;&#432;&#7907;c t&iacute;nh t&#7915; s&#7893; VAS.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">M&#7903; tab <strong>B&#7843;ng k&ecirc; b&aacute;n ra</strong> v&agrave; <strong>B&#7843;ng k&ecirc; mua v&agrave;o</strong>. &#272;&#7889;i chi&#7871;u t&#7915;ng h&oacute;a &#273;&#417;n v&#7899;i ch&#7913;ng t&#7915; g&#7889;c: k&yacute; hi&#7879;u, s&#7889;, ng&agrave;y, t&ecirc;n ng&#432;&#7901;i mua ho&#7863;c ng&#432;&#7901;i b&aacute;n, doanh thu ch&#432;a thu&#7871;, ti&#7873;n thu&#7871;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Tab <strong>Ph&#7909; l&#7909;c gi&#7843;m thu&#7871; NQ 204</strong> khi k&#7923; c&oacute; h&agrave;ng &#273;&#432;&#7907;c gi&#7843;m.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">5</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Khi s&#7889; &#273;&atilde; kh&#7899;p, b&#7845;m <strong>&#272;&aacute;nh d&#7845;u &#273;&atilde; l&#7853;p</strong>.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">6</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Sau khi n&#7897;p cho c&#417; quan thu&#7871;, b&#7845;m <strong>&#272;&atilde; n&#7897;p</strong>. Khi c&oacute; ch&#7845;p nh&#7853;n, b&#7845;m <strong>CQT ch&#7845;p nh&#7853;n</strong>.</div></div>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:8px 0 14px 0;">T&#7901; khai &#273;&atilde; n&#7897;p mu&#7889;n &#273;i&#7873;u ch&#7881;nh: b&#7845;m <strong>Khai b&#7893; sung</strong>. T&#7901; b&#7893; sung c&oacute; tab gi&#7843;i tr&igrave;nh 01-1/KHBS. D&ugrave;ng <strong>L&#7853;p gi&#7843;i tr&igrave;nh</strong> &#273;&#7875; d&#7921;ng ph&#7847;n gi&#7843;i tr&igrave;nh, v&agrave; <strong>&#272;&#7849;y [37]/[38] k&#7923; ph&aacute;t hi&#7879;n</strong> khi s&#7889; &#273;i&#7873;u ch&#7881;nh ph&#7843;i &#273;&#432;a v&agrave;o k&#7923; ph&aacute;t hi&#7879;n ra sai s&oacute;t.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">Mu&#7889;n s&#7917;a t&#7901; khai &#273;&atilde; l&#7853;p nh&#432;ng ch&#432;a n&#7897;p: <strong>V&#7873; nh&aacute;p</strong>, s&#7917;a s&#7893; n&#7871;u c&#7847;n, r&#7891;i <strong>L&#7853;p l&#7841;i s&#7889;</strong>.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:16px 0 8px 0;">GTGT h&agrave;ng nh&#7853;p kh&#7849;u v&agrave; c&aacute;c vi&#7879;c k&egrave;m</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 6px 0;"><strong>GTGT h&agrave;ng nh&#7853;p kh&#7849;u</strong>: theo d&otilde;i thu&#7871; GTGT nh&#7853;p kh&#7849;u t&aacute;ch kh&#7887;i h&oacute;a &#273;&#417;n n&#7897;i &#273;&#7883;a, &#273;&#7875; b&#7843;ng k&ecirc; mua v&agrave;o kh&ocirc;ng g&#7897;p nh&#7847;m.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 6px 0;"><strong>&#272;i&#7873;u ch&#7881;nh tr&#7843; ch&#7853;m GTGT</strong>: c&aacute;c kho&#7843;n thu&#7871; &#273;&#7847;u v&agrave;o ch&#432;a &#273;&#7871;n h&#7841;n kh&#7845;u tr&#7915;.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 6px 0;"><strong>R&agrave; so&aacute;t &#273;&#7893;i m&#7909;c &#273;&iacute;ch GTGT</strong>: h&agrave;ng &#273;&atilde; kh&#7845;u tr&#7915; r&#7891;i chuy&#7875;n sang d&ugrave;ng cho ho&#7841;t &#273;&#7897;ng kh&ocirc;ng ch&#7883;u thu&#7871;, ho&#7863;c ng&#432;&#7907;c l&#7841;i.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;"><strong>T&#7893;ng h&#7907;p GTGT n&#259;m</strong>: &#273;&#7889;i chi&#7871;u c&#7843; n&#259;m tr&#432;&#7899;c khi kh&oacute;a s&#7893;.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="gia-thanh" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">15. Gi&aacute; th&agrave;nh</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">D&ugrave;ng khi doanh nghi&#7879;p s&#7843;n xu&#7845;t ho&#7863;c gia c&ocirc;ng v&agrave; c&#7847;n t&#7853;p h&#7907;p chi ph&iacute; theo &#273;&#7889;i t&#432;&#7907;ng, ph&acirc;n b&#7893; chi ph&iacute; chung, x&aacute;c &#273;&#7883;nh d&#7903; dang v&agrave; gi&aacute; th&agrave;nh ph&#7849;m.</p>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;"><strong>Nghi&#7879;p v&#7909; &rarr; S&#7843;n xu&#7845;t &amp; Gi&aacute; th&agrave;nh</strong>. Khai <strong>Kho&#7843;n m&#7909;c chi ph&iacute;</strong>: nguy&ecirc;n v&#7853;t li&#7879;u, nh&acirc;n c&ocirc;ng, s&#7843;n xu&#7845;t chung. H&#7879; th&#7889;ng c&oacute; s&#7861;n kho&#7843;n m&#7909;c chu&#7849;n theo c&ocirc;ng ty.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Khai <strong>&#272;&#7889;i t&#432;&#7907;ng t&#7853;p h&#7907;p chi ph&iacute;</strong>: &#273;&#417;n h&agrave;ng, c&ocirc;ng tr&igrave;nh, ph&acirc;n x&#432;&#7903;ng ho&#7863;c th&agrave;nh ph&#7849;m, t&ugrave;y c&aacute;ch doanh nghi&#7879;p t&#7853;p h&#7907;p.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;"><strong>C&#7845;u h&igrave;nh kho gi&aacute; th&agrave;nh</strong> n&#7871;u kho th&agrave;nh ph&#7849;m v&agrave; kho s&#7843;n xu&#7845;t c&#7847;n t&aacute;ch t&agrave;i kho&#7843;n.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Khai <strong>C&#7845;u h&igrave;nh ph&acirc;n b&#7893;</strong>: chi ph&iacute; chung ph&acirc;n b&#7893; theo ti&ecirc;u th&#7913;c n&agrave;o, h&#7879; s&#7889; t&#7915;ng &#273;&#7889;i t&#432;&#7907;ng. C&oacute; th&#7875; nh&#7853;p h&#7879; s&#7889; t&#7915; file.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">5</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Nh&#7853;p <strong>D&#7903; dang &#273;&#7847;u k&#7923;</strong> m&#7897;t l&#7847;n khi &#273;&#432;a s&#7893; c&#361; v&agrave;o.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">6</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">T&#7841;o <strong>K&#7923; t&iacute;nh gi&aacute; th&agrave;nh</strong> tr&ugrave;ng k&#7923; k&#7871; to&aacute;n. Ch&#7841;y l&#432;&#7907;t ph&acirc;n b&#7893;. Ki&#7875;m tra b&#7843;ng k&#7871;t qu&#7843; tr&ecirc;n <strong>K&#7871;t qu&#7843; k&#7923; t&iacute;nh gi&aacute; th&agrave;nh</strong>.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">7</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Nh&#7853;p <strong>D&#7903; dang cu&#7889;i k&#7923;</strong> tr&#432;&#7899;c khi ch&#7889;t gi&aacute; th&agrave;nh ph&#7849;m.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">8</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Khi c&oacute; ng&#432;&#7901;i duy&#7879;t gi&aacute; th&agrave;nh: chuy&#7875;n k&#7923; sang ch&#7901; duy&#7879;t, ng&#432;&#7901;i c&oacute; quy&#7873;n duy&#7879;t m&#7899;i cho ghi s&#7893;.</div></div>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:8px 0 14px 0;"><strong>Phi&#7871;u x&#7917; l&yacute; v&#432;&#7907;t &#273;&#7883;nh m&#7913;c</strong> d&ugrave;ng khi doanh nghi&#7879;p so s&aacute;nh &#273;&#7883;nh m&#7913;c v&agrave; th&#7921;c t&#7871;. C&oacute; th&#7875; g&#7907;i &yacute; t&#7915; BOM n&#7871;u c&oacute; ph&acirc;n h&#7879; s&#7843;n xu&#7845;t. X&aacute;c nh&#7853;n s&#7889; ch&ecirc;nh l&#7879;ch, ghi s&#7893;, v&agrave; t&#7841;o phi&#7871;u theo d&otilde;i n&#7871;u kho&#7843;n ph&#7843;i x&#7917; l&yacute; ti&#7871;p. T&agrave;i kho&#7843;n h&#7841;ch to&aacute;n ph&#7847;n v&#432;&#7907;t l&#7845;y t&#7915; <strong>TK x&#7917; l&yacute; v&#432;&#7907;t &#273;&#7883;nh m&#7913;c</strong>.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;"><strong>D&#7921; ph&ograve;ng gi&#7843;m gi&aacute; h&agrave;ng t&#7891;n kho</strong> l&#7853;p cu&#7889;i k&#7923; khi gi&aacute; tr&#7883; thu&#7847;n c&oacute; th&#7875; th&#7921;c hi&#7879;n th&#7845;p h&#417;n gi&aacute; g&#7889;c. Ghi s&#7893; d&#7921; ph&ograve;ng tr&#432;&#7899;c khi k&#7871;t chuy&#7875;n chi ph&iacute;.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="tai-san" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">16. T&agrave;i s&#7843;n, vay, v&#7889;n, c&ocirc;ng n&#7907;</h2>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:8px 0 8px 0;">T&agrave;i s&#7843;n v&agrave; ph&acirc;n b&#7893;</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>Nghi&#7879;p v&#7909; &rarr; T&agrave;i s&#7843;n / Ph&acirc;n b&#7893;</strong>. M&#7895;i th&#7867; c&oacute; nguy&ecirc;n gi&aacute;, th&#7901;i gian, ng&agrave;y b&#7855;t &#273;&#7847;u, t&agrave;i kho&#7843;n nguy&ecirc;n gi&aacute;, t&agrave;i kho&#7843;n hao m&ograve;n v&agrave; t&agrave;i kho&#7843;n chi ph&iacute;. X&aacute;c nh&#7853;n th&#7867; khi th&ocirc;ng tin &#273;&#7911;. Cu&#7889;i k&#7923;, tr&ecirc;n <strong>K&#7923; k&#7871; to&aacute;n</strong>, ch&#7841;y h&agrave;nh &#273;&#7897;ng <strong>Sinh kh&#7845;u hao &amp; ph&acirc;n b&#7893; k&#7923;</strong>. B&uacute;t to&aacute;n v&agrave;o s&#7893; KC ho&#7863;c s&#7893; &#273;&#432;&#7907;c khai tr&ecirc;n th&#7867;.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">C&ocirc;ng c&#7909; d&#7909;ng c&#7909; ph&acirc;n b&#7893; m&#7897;t l&#7847;n ho&#7863;c nhi&#7873;u k&#7923; khai tr&ecirc;n c&ugrave;ng lo&#7841;i th&#7867;, ch&#7885;n c&aacute;ch ph&acirc;n b&#7893; t&#432;&#417;ng &#7913;ng. Kh&ocirc;ng v&#7915;a kh&#7845;u hao tr&ecirc;n ph&acirc;n h&#7879; t&agrave;i s&#7843;n c&#7911;a Odoo v&#7915;a ch&#7841;y th&#7867; VAS cho c&ugrave;ng m&#7897;t t&agrave;i s&#7843;n.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:16px 0 8px 0;">Vay</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>Nghi&#7879;p v&#7909; &rarr; Kho&#7843;n vay</strong>. Nh&#7853;p g&#7889;c, l&atilde;i su&#7845;t, ng&agrave;y, c&aacute;ch t&iacute;nh ng&agrave;y. Tr&#7843; g&#7889;c v&agrave; tr&#7843; l&atilde;i b&#7857;ng ti&#7873;n th&igrave; d&ugrave;ng phi&#7871;u trong <strong>Nghi&#7879;p v&#7909; VN</strong>. L&atilde;i d&#7921; chi cu&#7889;i k&#7923;: m&#7903; k&#7923; k&#7871; to&aacute;n, ch&#7841;y <strong>Sinh l&atilde;i vay k&#7923;</strong>. &#272;&#7889;i chi&#7871;u 341 v&agrave; chi ph&iacute; l&atilde;i tr&ecirc;n s&#7893; chi ti&#7871;t tr&#432;&#7899;c khi k&#7871;t chuy&#7875;n.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:16px 0 8px 0;">V&#7889;n</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>G&oacute;p v&#7889;n b&#7857;ng hi&#7879;n v&#7853;t</strong> ghi nh&#7853;n t&agrave;i s&#7843;n &#273;&#432;a v&agrave;o v&agrave; v&#7889;n g&oacute;p, c&oacute; bi&ecirc;n b&#7843;n &#273;&#7883;nh gi&aacute;. <strong>Ph&acirc;n ph&#7889;i l&#7907;i nhu&#7853;n / qu&#7929;</strong> l&agrave;m sau khi k&#7871;t chuy&#7875;n n&#259;m v&agrave; &#273;&atilde; x&aacute;c &#273;&#7883;nh l&#7907;i nhu&#7853;n: tr&iacute;ch qu&#7929;, chia l&#7907;i nhu&#7853;n. Ghi s&#7893; phi&#7871;u khi h&#7897;i &#273;&#7891;ng &#273;&atilde; quy&#7871;t &#273;&#7883;nh s&#7889; ti&#7873;n.</p>
+        <h3 style="color:#1e293b;font-size:18px;font-weight:600;margin:16px 0 8px 0;">C&ocirc;ng n&#7907;</h3>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;"><strong>Tu&#7893;i n&#7907; ph&#7843;i thu (131)</strong> v&agrave; <strong>Tu&#7893;i n&#7907; ph&#7843;i tr&#7843; (331)</strong> nh&oacute;m s&#7889; d&#432; theo h&#7841;n. D&ugrave;ng &#273;&#7875; &#273;&ograve;i n&#7907; v&agrave; c&acirc;n &#273;&#7889;i thanh to&aacute;n, kh&ocirc;ng thay s&#7893; chi ti&#7871;t.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;"><strong>B&ugrave; tr&#7915; c&ocirc;ng n&#7907;</strong> khi c&ugrave;ng m&#7897;t &#273;&#7889;i t&aacute;c v&#7915;a l&agrave; kh&aacute;ch v&#7915;a l&agrave; nh&agrave; cung c&#7845;p. L&#7853;p phi&#7871;u b&ugrave; tr&#7915;, ghi s&#7893;, r&#7891;i &#273;&#7889;i chi&#7871;u l&#7841;i 131 v&agrave; 331 c&#7911;a &#273;&#7889;i t&aacute;c &#273;&oacute;. S&#7889; c&ograve;n l&#7841;i m&#7899;i l&agrave; s&#7889; ph&#7843;i thu ho&#7863;c ph&#7843;i tr&#7843; th&#7853;t.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="bctc" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">17. B&aacute;o c&aacute;o t&agrave;i ch&iacute;nh</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">L&#7853;p khi k&#7923; &#273;&atilde; k&#7871;t chuy&#7875;n v&agrave; F01 c&acirc;n. M&#7895;i b&aacute;o c&aacute;o c&oacute; ba c&#7917;a tr&ecirc;n menu <strong>S&#7893; &amp; B&aacute;o c&aacute;o</strong>: m&agrave;n xem, l&#7853;p b&#7843;n m&#7899;i, v&agrave; danh s&aacute;ch b&#7843;n &#273;&atilde; l&#7853;p.</p>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 16px 0;">
+            <tr>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">B&aacute;o c&aacute;o</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">Menu xem</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">&Yacute; ngh&#297;a v&#7899;i k&#7871; to&aacute;n</th>
+            </tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B01a</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B&#7843;ng c&acirc;n &#273;&#7889;i k&#7871; to&aacute;n (B01a)</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">T&agrave;i s&#7843;n b&#7857;ng ngu&#7891;n v&#7889;n. S&#7889; cu&#7889;i k&#7923; kh&#7899;p s&#7893; c&aacute;c t&agrave;i kho&#7843;n lo&#7841;i 1, 2, 3, 4 sau k&#7871;t chuy&#7875;n.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B02</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B&aacute;o c&aacute;o KQKD (B02)</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">Doanh thu, gi&aacute; v&#7889;n, chi ph&iacute;, l&#7907;i nhu&#7853;n trong k&#7923;. Kh&#7899;p c&aacute;c t&agrave;i kho&#7843;n lo&#7841;i 5, 6, 7, 8 tr&#432;&#7899;c khi k&#7871;t chuy&#7875;n, v&agrave; kh&#7899;p k&#7871;t qu&#7843; sau k&#7871;t chuy&#7875;n.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B03</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B&aacute;o c&aacute;o LCTT (B03)</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">Ti&#7873;n v&agrave;o, ti&#7873;n ra theo ho&#7841;t &#273;&#7897;ng. S&#7889; ti&#7873;n &#273;&#7847;u k&#7923; v&agrave; cu&#7889;i k&#7923; kh&#7899;p 111 v&agrave; 112 tr&ecirc;n B01a.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B09</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">B&#7843;n thuy&#7871;t minh (B09)</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">Thuy&#7871;t minh s&#7889; li&#7879;u v&agrave; ch&iacute;nh s&aacute;ch. M&#7897;t ph&#7847;n l&#7845;y t&#7915; s&#7893;, m&#7897;t ph&#7847;n do k&#7871; to&aacute;n &#273;i&#7873;n.</td></tr>
+        </table>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">V&agrave;o <strong>L&#7853;p B01a m&#7899;i</strong> (t&#432;&#417;ng t&#7921; v&#7899;i B02, B03, B09). Ch&#7885;n k&#7923;, b&#7845;m <strong>L&#7853;p b&aacute;o c&aacute;o</strong>.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">M&#7903; b&#7843;n v&#7915;a l&#7853;p b&#7857;ng <strong>Xem b&aacute;o c&aacute;o</strong>. &#272;&#7885;c t&#7915;ng ch&#7881; ti&ecirc;u. Ch&#7881; ti&ecirc;u n&agrave;o l&#7879;ch th&igrave; nh&#7843;y sang s&#7893; chi ti&#7871;t c&#7911;a t&agrave;i kho&#7843;n t&#432;&#417;ng &#7913;ng, &#273;&#7915;ng s&#7917;a s&#7889; tr&ecirc;n m&#7863;t b&aacute;o c&aacute;o.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">V&#7899;i B09, v&agrave;o <strong>N&#7897;i dung ng&#432;&#7901;i &#273;i&#7873;n B09</strong> &#273;&#7875; ghi ch&iacute;nh s&aacute;ch k&#7871; to&aacute;n, thuy&#7871;t minh kho&#7843;n m&#7909;c v&agrave; c&aacute;c th&ocirc;ng tin kh&ocirc;ng l&#7845;y &#273;&#432;&#7907;c t&#7915; s&#7893;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Khi b&#7897; b&#7889;n b&aacute;o c&aacute;o kh&#7899;p nhau, b&#7845;m <strong>&#272;&aacute;nh d&#7845;u &#273;&atilde; n&#7897;p</strong> tr&ecirc;n b&#7843;n &#273;&atilde; ch&#7889;t.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">5</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">C&#7847;n l&agrave;m l&#7841;i v&igrave; s&#7917;a s&#7893;: <strong>L&#7853;p l&#7841;i</strong>. B&#7843;n c&#361; v&#7851;n c&ograve;n &#273;&#7875; &#273;&#7889;i chi&#7871;u.</div></div>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:8px 0 14px 0;">Ch&#7881; ti&ecirc;u b&aacute;o c&aacute;o n&#7857;m &#7903; <strong>Danh m&#7909;c &rarr; Ch&#7881; ti&ecirc;u b&aacute;o c&aacute;o t&agrave;i ch&iacute;nh</strong>. S&#7917;a c&ocirc;ng th&#7913;c ch&#7881; khi doanh nghi&#7879;p th&ecirc;m t&agrave;i kho&#7843;n chi ti&#7871;t v&agrave; &#273;&atilde; hi&#7875;u ch&#7881; ti&ecirc;u &#273;&oacute; c&#7897;ng nh&#7919;ng t&agrave;i kho&#7843;n n&agrave;o. Sai c&ocirc;ng th&#7913;c l&agrave;m b&aacute;o c&aacute;o l&#7879;ch d&ugrave; s&#7893; v&#7851;n &#273;&uacute;ng.</p>
+        <div style="background-color:#e7f3f1;border:1px solid #b7d6d1;border-radius:12px;padding:16px 18px;">
+            <strong style="display:block;color:#142821;margin-bottom:4px;">Kh&#7899;p ch&eacute;o t&#7889;i thi&#7875;u</strong>
+            <span style="color:#1e293b;font-size:16px;line-height:26px;">Ti&#7873;n tr&ecirc;n B01a b&#7857;ng ti&#7873;n cu&#7889;i k&#7923; tr&ecirc;n B03. L&#7907;i nhu&#7853;n sau thu&#7871; tr&ecirc;n B02 &#273;i v&agrave;o l&#7907;i nhu&#7853;n ch&#432;a ph&acirc;n ph&#7889;i tr&ecirc;n B01a. Thu&#7871; GTGT c&ograve;n ph&#7843;i n&#7897;p ho&#7863;c c&ograve;n &#273;&#432;&#7907;c kh&#7845;u tr&#7915; tr&ecirc;n B01a kh&#7899;p t&#7901; khai k&#7923; cu&#7889;i c&ugrave;ng c&#7911;a ni&ecirc;n &#273;&#7897;.</span>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container" id="mau" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">18. D&#7919; li&#7879;u m&#7851;u &#273;&#7875; nh&igrave;n cho r&otilde;</h2>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">Database c&agrave;i module t&#7915; &#7912;ng d&#7909;ng kh&ocirc;ng t&#7921; c&oacute; b&uacute;t to&aacute;n. Danh m&#7909;c Th&ocirc;ng t&#432; 133 v&#7851;n &#273;&#432;&#7907;c n&#7841;p. Mu&#7889;n th&#7845;y s&#7893; v&agrave; b&aacute;o c&aacute;o c&oacute; s&#7889;, d&ugrave;ng d&#7919; li&#7879;u m&#7851;u.</p>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">N&acirc;ng c&#7845;p module &#273;&#7875; c&oacute; n&uacute;t m&#7899;i, r&#7891;i t&#7843;i l&#7841;i tr&igrave;nh duy&#7879;t.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">V&agrave;o <strong>Connecta VAS &rarr; C&#7845;u h&igrave;nh &rarr; Thi&#7871;t l&#7853;p</strong>.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">B&#7845;m <strong>N&#7841;p d&#7919; li&#7879;u m&#7851;u</strong>.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Ph&#7847;n m&#7873;m t&#7841;o hai c&ocirc;ng ty v&agrave; chuy&#7875;n sang c&ocirc;ng ty <strong>W11-Th&#7917; BCTC</strong>. N&#7871;u thanh c&ocirc;ng ty ch&#432;a hi&#7879;n t&ecirc;n n&agrave;y, b&#7853;t c&ocirc;ng ty &#273;&oacute; trong b&#7897; ch&#7885;n c&ocirc;ng ty.</div></div>
+        <table style="width:100%;border-collapse:collapse;margin:8px 0 16px 0;">
+            <tr>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">C&ocirc;ng ty</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">D&ugrave;ng &#273;&#7875; xem</th>
+            </tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">W11-Th&#7917; BCTC</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">S&#7893; n&#259;m 2026, T&#7893;ng quan, s&#7893; chi ti&#7871;t, F01 v&agrave; B01a, B02, B03, B09. C&oacute; ti&#7873;n m&#7863;t v&agrave; ti&#7873;n g&#7917;i &#273;&#7847;u k&#7923;, doanh thu, chi ph&iacute;, l&atilde;i vay, thu&#7871; v&agrave; c&aacute;c b&uacute;t to&aacute;n thuy&#7871;t minh.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;">W10-Th&#7917; K&#7871;t Chuy&#7875;n</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">B&uacute;t to&aacute;n th&aacute;ng 6 v&agrave; th&aacute;ng 12: doanh thu, gi&aacute; v&#7889;n, chi ph&iacute; b&aacute;n h&agrave;ng, chi ph&iacute; qu&#7843;n l&yacute;, thu&#7871; GTGT. D&ugrave;ng &#273;&#7875; b&#7845;m k&#7871;t chuy&#7875;n th&#7917;.</td></tr>
+        </table>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0 0 14px 0;">Tr&ecirc;n W11, m&#7903; T&#7893;ng quan v&agrave; ch&#7885;n k&#7923; trong n&#259;m 2026. R&#7891;i m&#7903; F01 c&ugrave;ng k&#7923;, sau &#273;&oacute; m&#7903; B02. Ba m&agrave;n ph&#7843;i k&#7875; c&ugrave;ng m&#7897;t c&acirc;u chuy&#7879;n doanh thu v&agrave; chi ph&iacute;. Tr&ecirc;n W10, t&#7841;o phi&#7871;u k&#7871;t chuy&#7875;n &#273;&#7871;n ng&agrave;y 30/06/2026, b&#7845;m L&#7845;y d&#7919; li&#7879;u, &#273;&#7885;c d&ograve;ng, r&#7891;i ghi s&#7893; n&#7871;u mu&#7889;n th&#7845;y s&#7893; KC.</p>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:0;">N&uacute;t n&#7841;p m&#7851;u ch&#7841;y l&#7841;i kh&ocirc;ng nh&acirc;n &#273;&ocirc;i b&uacute;t to&aacute;n &#273;&atilde; c&oacute;. N&oacute; kh&ocirc;ng ghi v&agrave;o c&ocirc;ng ty &#273;ang h&#7841;ch to&aacute;n th&#7853;t. Mu&#7889;n quay v&#7873; c&ocirc;ng ty th&#7853;t, &#273;&#7893;i c&ocirc;ng ty tr&ecirc;n thanh c&ocirc;ng ty.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="thu-tu" style="background-color:#f8fafc;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">19. Th&#7913; t&#7921; cu&#7889;i th&aacute;ng v&agrave; cu&#7889;i n&#259;m</h2>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">1</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Kh&oacute;a nh&#7853;p li&#7879;u b&ecirc;n b&aacute;n h&agrave;ng, mua h&agrave;ng, kho cho nh&#7919;ng ng&agrave;y trong k&#7923;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">2</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">&#272;&#7889;i chi&#7871;u h&oacute;a &#273;&#417;n Odoo, phi&#7871;u kho, sao k&ecirc; ng&acirc;n h&agrave;ng, s&#7893; qu&#7929;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">3</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">&#272;&#7891;ng b&#7897; VAS. X&#7917; l&yacute; h&#7871;t b&uacute;t to&aacute;n nh&aacute;p.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">4</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Ph&acirc;n lo&#7841;i thu&#7871; &#273;&#7847;u v&agrave;o n&#7871;u c&oacute; ho&#7841;t &#273;&#7897;ng kh&ocirc;ng ch&#7883;u thu&#7871;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">5</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">Ch&#7841;y kh&#7845;u hao, ph&acirc;n b&#7893; chi ph&iacute; tr&#7843; tr&#432;&#7899;c, l&atilde;i vay, ph&acirc;n b&#7893; gi&aacute; th&agrave;nh, d&#7921; ph&ograve;ng t&#7891;n kho, x&#7917; l&yacute; v&#432;&#7907;t &#273;&#7883;nh m&#7913;c n&#7871;u c&oacute;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">6</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">In s&#7893; chi ti&#7871;t c&aacute;c t&agrave;i kho&#7843;n ti&#7873;n, c&ocirc;ng n&#7907;, thu&#7871;, doanh thu, chi ph&iacute;. L&#7853;p F01 v&agrave; c&acirc;n.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">7</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">K&#7871;t chuy&#7875;n &#273;&#7871;n ng&agrave;y cu&#7889;i k&#7923;. L&#7853;p l&#7841;i F01. T&agrave;i kho&#7843;n doanh thu v&agrave; chi ph&iacute; h&#7871;t s&#7889; d&#432;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">8</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">L&#7853;p t&#7901; khai 01/GTGT, b&#7843;ng k&ecirc;, &#273;&#7889;i chi&#7871;u, &#273;&aacute;nh d&#7845;u &#273;&atilde; l&#7853;p r&#7891;i n&#7897;p.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">9</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">L&#7853;p B01a, B02, B03. &#272;i&#7873;n ph&#7847;n ch&#7919; c&#7911;a B09. Kh&#7899;p ch&eacute;o ti&#7873;n, l&#7907;i nhu&#7853;n v&agrave; thu&#7871;.</div></div>
+        <div class="row" style="margin-bottom:12px;"><div class="col-auto"><div class="text-center" style="width:36px;height:36px;line-height:36px;border-radius:8px;background-color:#e7f3f1;color:#0f5c56;font-weight:700;">10</div></div><div class="col" style="color:#1e293b;font-size:16px;line-height:26px;padding-top:4px;">&#272;&aacute;nh d&#7845;u b&aacute;o c&aacute;o &#273;&atilde; n&#7897;p. Kh&oacute;a k&#7923; k&#7871; to&aacute;n.</div></div>
+        <p style="color:#1e293b;font-size:16px;line-height:26px;margin:8px 0 0 0;">Cu&#7889;i n&#259;m, th&ecirc;m: k&#7871;t chuy&#7875;n n&#259;m, ph&acirc;n ph&#7889;i l&#7907;i nhu&#7853;n v&agrave; qu&#7929;, t&#7893;ng h&#7907;p GTGT c&#7843; n&#259;m, &#273;&#7889;i chi&#7871;u s&#7889; d&#432; sang s&#7889; d&#432; &#273;&#7847;u n&#259;m sau. S&#7889; d&#432; &#273;&#7847;u n&#259;m sau ch&iacute;nh l&agrave; s&#7889; cu&#7889;i n&#259;m tr&ecirc;n B01a, kh&ocirc;ng nh&#7853;p l&#7841;i tay n&#7871;u s&#7893; &#273;&atilde; kh&oacute;a &#273;&uacute;ng.</p>
+    </div>
+</section>
+
+<section class="oe_container" id="loi" style="background-color:#ffffff;padding:48px 0;">
+    <div class="container">
+        <h2 style="color:#1e293b;font-size:28px;font-weight:700;line-height:36px;margin:0 0 16px 0;">20. Khi m&agrave;n h&igrave;nh tr&#7889;ng ho&#7863;c s&#7889; kh&ocirc;ng ra</h2>
+        <table style="width:100%;border-collapse:collapse;margin:0 0 16px 0;">
+            <tr>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">Hi&#7879;n t&#432;&#7907;ng</th>
+                <th style="text-align:left;background-color:#e7f3f1;color:#142821;font-size:13px;font-weight:700;padding:12px 14px;border-bottom:1px solid #e2e8f0;">Vi&#7879;c l&agrave;m</th>
+            </tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">V&agrave;o Connecta VAS b&#7883; l&#7895;i kh&ocirc;ng t&igrave;m th&#7845;y h&agrave;nh &#273;&#7897;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">Kh&#7903;i &#273;&#7897;ng l&#7841;i Odoo sau khi n&acirc;ng c&#7845;p module, r&#7891;i t&#7843;i l&#7841;i trang b&#7857;ng Ctrl+Shift+R. Tr&igrave;nh duy&#7879;t &#273;ang gi&#7919; file JavaScript c&#361;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">Menu c&oacute;, danh s&aacute;ch b&uacute;t to&aacute;n tr&#7889;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">&#272;ang &#273;&#7913;ng nh&#7847;m c&ocirc;ng ty, ho&#7863;c ch&#432;a &#273;&#7891;ng b&#7897;, ho&#7863;c ng&agrave;y b&#7855;t &#273;&#7847;u ghi s&#7893; n&#7857;m sau m&#7885;i ch&#7913;ng t&#7915;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">&#272;&#7891;ng b&#7897; xong v&#7851;n thi&#7871;u h&oacute;a &#273;&#417;n</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">H&oacute;a &#273;&#417;n ch&#432;a v&agrave;o s&#7893;, ng&agrave;y h&oacute;a &#273;&#417;n tr&#432;&#7899;c m&#7889;c ghi s&#7893;, ho&#7863;c nh&oacute;m s&#7843;n ph&#7849;m ch&#432;a c&oacute; &aacute;nh x&#7841; n&ecirc;n quy t&#7855;c kh&ocirc;ng t&#7841;o &#273;&#432;&#7907;c d&ograve;ng.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">F01 kh&ocirc;ng c&acirc;n</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">C&ograve;n b&uacute;t to&aacute;n nh&aacute;p, s&#7889; d&#432; &#273;&#7847;u k&#7923; ch&#432;a x&aacute;c nh&#7853;n, ho&#7863;c m&#7897;t b&uacute;t to&aacute;n b&#7883; &#273;&#7843;o m&#7897;t v&#7871;. L&#7885;c s&#7893; nh&#7853;t k&yacute; chung v&agrave; s&#7893; k&#7871;t chuy&#7875;n trong k&#7923;.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">B&aacute;o c&aacute;o ra s&#7889; 0</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">Ch&#432;a k&#7871;t chuy&#7875;n, ch&#7885;n sai k&#7923;, ho&#7863;c &#273;ang xem b&#7843;n snapshot c&#7911;a c&ocirc;ng ty kh&aacute;c.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">Kh&ocirc;ng kh&oacute;a &#273;&#432;&#7907;c k&#7923;</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">C&ograve;n c&#7901; t&agrave;i kho&#7843;n m&#7863;c &#273;&#7883;nh &#7903; qu&#7929; POS ho&#7863;c t&agrave;i kho&#7843;n h&#7911;y h&agrave;ng. V&agrave;o Thi&#7871;t l&#7853;p, ch&#7885;n t&agrave;i kho&#7843;n th&#7853;t.</td></tr>
+            <tr><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">Icon menu b&#7883; &ocirc; tr&#7889;ng</td><td style="padding:12px 14px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;color:#1e293b;line-height:24px;">&#7842;nh h&#432;&#7903;ng hi&#7875;n th&#7883;. S&#7889; li&#7879;u v&agrave; n&uacute;t b&#7845;m v&#7851;n d&ugrave;ng &#273;&#432;&#7907;c.</td></tr>
+        </table>
+        <div style="background-color:#f8f1ea;border:1px solid #e4c3ae;border-radius:12px;padding:16px 18px;margin-bottom:28px;">
+            <strong style="display:block;color:#8a3b12;margin-bottom:4px;">S&#7889; tr&ecirc;n b&aacute;o c&aacute;o l&agrave; s&#7889; c&#7911;a s&#7893; VAS</strong>
+            <span style="color:#1e293b;font-size:16px;line-height:26px;">H&#432;&#7899;ng d&#7851;n n&agrave;y m&ocirc; t&#7843; c&aacute;ch v&#7853;n h&agrave;nh &#273;&uacute;ng tr&igrave;nh t&#7921;. Tr&#432;&#7899;c khi n&#7897;p c&#417; quan thu&#7871; ho&#7863;c ph&aacute;t h&agrave;nh b&aacute;o c&aacute;o ch&iacute;nh th&#7913;c, k&#7871; to&aacute;n ph&#7909; tr&aacute;ch v&#7851;n ph&#7843;i &#273;&#7889;i chi&#7871;u s&#7893; chi ti&#7871;t, t&#7901; khai v&agrave; b&#7889;n b&aacute;o c&aacute;o v&#7899;i ch&#7913;ng t&#7915; g&#7889;c c&#7911;a doanh nghi&#7879;p.</span>
+        </div>
+        <p style="color:#445568;font-size:14px;line-height:22px;margin:0;">Connecta VAS &middot; Th&ocirc;ng t&#432; 133/2016/TT-BTC &middot; Odoo 20. H&#7895; tr&#7907;: <a href="mailto:support@connecta.vn" style="color:#0f5c56;">support@connecta.vn</a></p>
+    </div>
+</section>
